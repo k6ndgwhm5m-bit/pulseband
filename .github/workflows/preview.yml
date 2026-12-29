@@ -1,32 +1,53 @@
-name: Preview pictures
+name: Glass preview
 
 on:
   push:
     branches: [preview]
-  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  preview:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+  glass:
+    runs-on: xcode-27
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Select the newest Xcode
+        run: |
+          pick=$(for x in /Applications/Xcode*.app; do
+            v=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' \
+              "$x/Contents/Info.plist" 2>/dev/null) && echo "$v $x"
+          done | sort -V | tail -1)
+          sudo xcode-select -s "${pick#* }/Contents/Developer"
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: 3.41.6
-          channel: stable
+          flutter-version: '3.41.6'
           cache: true
-      - run: flutter pub get
-      - name: Draw the screens with sample data
-        run: PREVIEW_DIR="$RUNNER_TEMP/preview" flutter test --no-pub tool/guides/capture_pulseband.dart
+      - run: |
+          echo "COMPANION_URL=" > .env
+          dart pub global activate flutterfire_cli 1.4.0
+          flutter pub get
+      - run: flutter build ios --simulator --debug -t tool/glass_preview.dart --dart-define-from-file=.env
+      - name: Take the picture
+        run: |
+          set -eux
+          id=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          k=sorted((k for k in d if 'iOS' in k and d[k]), key=lambda k:[int(x) for x in k.split('iOS-')[1].split('-')])[-1]
+          print(next(x['udid'] for x in d[k] if 'iPhone' in x['name']))")
+          xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b
+          app=build/ios/iphonesimulator/Runner.app
+          rm -rf "$app/Watch"
+          xcrun simctl install "$id" "$app"
+          xcrun simctl launch "$id" "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' $app/Info.plist)"
+          sleep 45
+          xcrun simctl io "$id" screenshot "$RUNNER_TEMP/glass.png"
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: preview
-          path: ${{ runner.temp }}/preview
+          name: glass
+          path: ${{ runner.temp }}/glass.png
           retention-days: 7
