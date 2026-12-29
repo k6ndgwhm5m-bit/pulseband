@@ -2314,6 +2314,8 @@
   "settingsZoneAlertTargetRowTitle": "Zielzone",
   "settingsZoneAlertTargetRowValue": "Zone {zone}",
   "settingsGroupThisPhone": "Dieses Smartphone",
+  "settingsBandStepsRowTitle": "Bandschritte den ganzen Tag",
+  "settingsBandStepsRowSub": "Zählt, solange das Band mit diesem Smartphone verbunden ist. Verbraucht mehr Bandakku",
   "settingsStepsRowTitle": "Schritte",
   "settingsStepsRowSub": "Der Schrittzähler deines Smartphones, für die Stunden, in denen du das Band nicht trägst",
   "settingsGroupNotifications": "Benachrichtigungen",

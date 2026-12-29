@@ -114,6 +114,10 @@ import 'sleep_live_tap.dart' show SleepLiveTap;
 /// Page padding. The bottom inset clears the shell's floating nav.
 const pad = EdgeInsets.fromLTRB(S.x4, 0, S.x4, S.x16 + S.x8);
 
+/// [pad] for a tab's own list: also clears a tab bar the list runs underneath.
+EdgeInsets tabPad(BuildContext c) =>
+    pad + EdgeInsets.only(bottom: MediaQuery.paddingOf(c).bottom);
+
 /// Push a detail screen. Every drill-down in ui2 goes through here.
 ///
 /// This was a raw `PageRouteBuilder` with its own fade+slide, which silently
@@ -3389,7 +3393,7 @@ class _HomeScreenState extends State<HomeScreen>
     final g = _greeting(widget.hour ?? DateTime.now().hour, l);
 
     if (d == null) {
-      return _refreshable(ListView(padding: pad, children: [
+      return _refreshable(ListView(padding: tabPad(c), children: [
         const SizedBox(height: S.x8),
         // No day on screen ⇒ no `todayId`, so this renders the dated form.
         // Shown here TOO: a first run, a failed read and a sync in flight are
@@ -3485,7 +3489,7 @@ class _HomeScreenState extends State<HomeScreen>
     final rebuilt = dbRebuiltCard(rebuild, l,
         rebuild == null ? null : () => unawaited(shareRebuiltDb(c, rebuild)));
 
-    return _refreshable(ListView(padding: pad, children: [
+    return _refreshable(ListView(padding: tabPad(c), children: [
       if (rebuilt != null) ...[const SizedBox(height: S.x3), rebuilt],
 
       // ── the one observation Home is allowed to make ──

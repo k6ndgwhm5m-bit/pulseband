@@ -25,6 +25,7 @@
 		5A0C00000000000000000003 /* LongSyncDataIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0C00000000000000000004 /* LongSyncDataIntent.swift */; };
 		5A0C00000000000000000005 /* LongSyncDataIntentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0C00000000000000000006 /* LongSyncDataIntentTests.swift */; };
 		60DE9D949573401269D6DF2E /* HealthRoutes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46A2B400A52A2CA90242C195 /* HealthRoutes.swift */; };
+		6A1C5E0B7F2D4C3895A0B1D2 /* GlassTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A1C5E0B7F2D4C3895A0B1D3 /* GlassTabBar.swift */; };
 		1CA4F649E4E115C8B259B823 /* HealthAuthBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = F04D841A4616CA41FCBCD482 /* HealthAuthBridge.swift */; };
 		5C1A9E72D4B8406FA3E17B21 /* HealthKitHeartRateWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C1A9E72D4B8406FA3E17B22 /* HealthKitHeartRateWriter.swift */; };
 		A7E3D1F0C2B4958E6F1D2A3B /* HealthKitRmssdWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8F4E2A1D3C5069F7A2E3B4C /* HealthKitRmssdWriter.swift */; };
@@ -121,6 +122,7 @@
 		331C8081294A63A400263BE5 /* RunnerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RunnerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = AppFrameworkInfo.plist; path = Flutter/AppFrameworkInfo.plist; sourceTree = "<group>"; };
 		46A2B400A52A2CA90242C195 /* HealthRoutes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HealthRoutes.swift; sourceTree = "<group>"; };
+		6A1C5E0B7F2D4C3895A0B1D3 /* GlassTabBar.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GlassTabBar.swift; sourceTree = "<group>"; };
 		F04D841A4616CA41FCBCD482 /* HealthAuthBridge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HealthAuthBridge.swift; sourceTree = "<group>"; };
 		5C1A9E72D4B8406FA3E17B22 /* HealthKitHeartRateWriter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HealthKitHeartRateWriter.swift; sourceTree = "<group>"; };
 		B8F4E2A1D3C5069F7A2E3B4C /* HealthKitRmssdWriter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HealthKitRmssdWriter.swift; sourceTree = "<group>"; };
@@ -358,6 +360,7 @@
 				5A0C00000000000000000002 /* ShortcutSyncBridge.swift */,
 				5A0C00000000000000000004 /* LongSyncDataIntent.swift */,
 				46A2B400A52A2CA90242C195 /* HealthRoutes.swift */,
+				6A1C5E0B7F2D4C3895A0B1D3 /* GlassTabBar.swift */,
 				F04D841A4616CA41FCBCD482 /* HealthAuthBridge.swift */,
 				5C1A9E72D4B8406FA3E17B22 /* HealthKitHeartRateWriter.swift */,
 				B8F4E2A1D3C5069F7A2E3B4C /* HealthKitRmssdWriter.swift */,
@@ -802,6 +805,7 @@
 				5A0C00000000000000000001 /* ShortcutSyncBridge.swift in Sources */,
 				5A0C00000000000000000003 /* LongSyncDataIntent.swift in Sources */,
 				60DE9D949573401269D6DF2E /* HealthRoutes.swift in Sources */,
+				6A1C5E0B7F2D4C3895A0B1D2 /* GlassTabBar.swift in Sources */,
 				1CA4F649E4E115C8B259B823 /* HealthAuthBridge.swift in Sources */,
 				5C1A9E72D4B8406FA3E17B21 /* HealthKitHeartRateWriter.swift in Sources */,
 				A7E3D1F0C2B4958E6F1D2A3B /* HealthKitRmssdWriter.swift in Sources */,

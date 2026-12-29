@@ -161,6 +161,7 @@ class _OpenStrapAppState extends State<OpenStrapApp> with WidgetsBindingObserver
       unawaited(LocalDb.setForeground(true));
       armNights();
       app.resumeDerivationRetention();
+      app.refreshBandSteps();
       // The user may have flipped our notification switch either way in OS
       // Settings while we were backgrounded. Drop the cached authorization
       // decision so the next present/schedule re-reads reality — a denial used

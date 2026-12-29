@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:openstrap_edge/ui2/profile/settings.dart';
 import 'package:openstrap_edge/ui2/ui2.dart';
 
-Future<void> _pump(WidgetTester t, {required bool hasBand}) async {
+Future<void> _pump(WidgetTester t, {required bool hasBand, bool showBandSteps = false}) async {
   // Tall enough that the lazy list builds every group.
   t.view.physicalSize = const Size(390 * 3, 3000 * 3);
   t.view.devicePixelRatio = 3;
@@ -15,7 +15,8 @@ Future<void> _pump(WidgetTester t, {required bool hasBand}) async {
   await t.pumpWidget(MaterialApp(
     theme: buildTheme(Brightness.light),
     home: MoreSettingsView(
-        units: 'Metric', appearance: 'Dark', phoneSteps: true, hasBand: hasBand),
+        units: 'Metric', appearance: 'Dark', phoneSteps: true, hasBand: hasBand,
+        showBandSteps: showBandSteps),
   ));
   await t.pump();
 }
@@ -33,5 +34,13 @@ void main() {
     for (final row in ['Alarm', 'HR zone alert', 'Double-tap', 'Step calibration']) {
       expect(find.text(row, skipOffstage: false), findsOneWidget, reason: row);
     }
+  });
+
+  testWidgets('all-day band steps is offered only for a band without a counter',
+      (t) async {
+    await _pump(t, hasBand: true);
+    expect(find.text('All-day band steps', skipOffstage: false), findsNothing);
+    await _pump(t, hasBand: true, showBandSteps: true);
+    expect(find.text('All-day band steps', skipOffstage: false), findsOneWidget);
   });
 }

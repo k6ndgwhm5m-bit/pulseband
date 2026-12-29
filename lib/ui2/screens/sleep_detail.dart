@@ -698,7 +698,8 @@ class _SleepDetailState extends State<SleepDetail> with RevisionReload {
       onRefresh: () => _model.refresh(LoadCause.pullToRefresh),
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(S.x4, S.x4, S.x4, S.x16),
+        padding: EdgeInsets.fromLTRB(
+            S.x4, S.x4, S.x4, S.x16 + MediaQuery.paddingOf(c).bottom),
         children: [
           ScreenTitle(title,
               trailing: const ProfileAvatar(accent: C.domSleep),

@@ -10866,6 +10866,8 @@
   "@settingsGroupThisPhone": {
     "description": "Settings group heading for phone-side sensing rows"
   },
+  "settingsBandStepsRowTitle": "นับก้าวจากสายรัดตลอดวัน",
+  "settingsBandStepsRowSub": "นับขณะที่สายรัดเชื่อมต่อกับโทรศัพท์เครื่องนี้ ใช้แบตเตอรี่สายรัดมากขึ้น",
   "settingsStepsRowTitle": "ก้าว",
   "@settingsStepsRowTitle": {
     "description": "Settings row title for the phone's own step counter"

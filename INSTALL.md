@@ -29,7 +29,7 @@ They are on the **Health** page, under **Body signals**.
 
 | Signal | What makes it work |
 |---|---|
-| Steps | Tap **Turn on** and allow Motion access. The iPhone counts; a WHOOP 4.0 counts only during workouts. |
+| Steps | A WHOOP 4.0 counts all day while it is connected to the iPhone. Keep Bluetooth on and don't force-quit the app; steps taken out of range can't be recovered. This uses more band battery; **All-day band steps** in Settings turns it off. For the gaps, turn on **Steps** in Settings and allow Motion access, and the iPhone fills them in. |
 | Skin temperature | Wear the band overnight. After enough nights it shows how far you are from your own normal, not an absolute temperature. |
 | Body age (estimate) | Add your age and sex, then record a few outdoor runs. It is a fitness-based estimate, not WHOOP Age. |
 | Blood oxygen | Needs an oximeter or watch that saves to Apple Health, or a value you add there by hand. Then import it. |

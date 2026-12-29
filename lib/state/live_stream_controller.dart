@@ -9,15 +9,21 @@ class LiveStreamController {
     required String? Function() activeWorkoutType,
     required bool Function() breathing,
     required Future<void> Function() reconcileLiveStreams,
+    bool Function()? passiveStrapSteps,
   })  : _background = background,
         _activeWorkoutType = activeWorkoutType,
         _breathing = breathing,
-        _reconcileLiveStreams = reconcileLiveStreams;
+        _reconcileLiveStreams = reconcileLiveStreams,
+        _passiveStrapSteps = passiveStrapSteps;
 
   final bool Function() _background;
   final String? Function() _activeWorkoutType;
   final bool Function() _breathing;
   final Future<void> Function() _reconcileLiveStreams;
+
+  /// All-day step counting from the band is on AND the paired band has no
+  /// step counter of its own (gen4). Null means nobody asked for it.
+  final bool Function()? _passiveStrapSteps;
 
   // ── live HR / IMU ownership (#287) ──────────────────────────────────────────
   //
@@ -36,7 +42,8 @@ class LiveStreamController {
   //         HIGH_FREQ_SYNC prompt is the wake source now — see
   //         BandPromptPolicy and _refreshHighFreqWakeWindow.
   //   IMU ← a gait workout in the FOREGROUND, a bounded movement-sampling
-  //         window, or the passive strap-step opt-in (off).
+  //         window, or passive strap steps (never requested on gen5, whose
+  //         own chip counts all day).
   //   An ordinary foreground connection owns nothing on gen5: the on-chip daily
   //   counter is the step fallback and the phone can supply windowed steps.
   //   Backgrounded with no owner is fully OFF on both platforms — on Android
@@ -49,6 +56,8 @@ class LiveStreamController {
   //   nothing owns HR.
   // gen4 keeps its previous behaviour: a foreground connection owns HR plus
   // the R10/R11 + IMU + optical bundle (see `LiveStreamOwners.foreground`).
+  // A gen4 has no step counter, so with all-day band steps on the motion stream
+  // also stays on in the BACKGROUND (HR stays off there).
 
   /// Screens showing the live BPM that are mounted right now.
   int _liveHrViewers = 0;
@@ -109,10 +118,6 @@ class LiveStreamController {
 
   bool _repCounting = false;
 
-  /// Passive strap-step collection: OFF by default on gen5 (#287 decision 1).
-  /// A future explicit opt-in requests IMU through this same owner.
-  static const bool _passiveStrapSteps = false;
-
   LiveStreamOwners get owners {
     final workoutType = _activeWorkoutType();
     return LiveStreamOwners(
@@ -127,7 +132,7 @@ class LiveStreamController {
       breathing: _breathing(),
       hrHold: _hrHolds > 0,
       movementSampling: _movementSampling,
-      passiveStrapSteps: _passiveStrapSteps,
+      passiveStrapSteps: _passiveStrapSteps?.call() ?? false,
       foreground: !_background(),
     );
   }

@@ -2224,6 +2224,8 @@
   "settingsAlarmRowTitle": "अलार्म",
   "settingsAlarmRowSub": "आपकी कलाई पर बजता है",
   "settingsGroupThisPhone": "यह फ़ोन",
+  "settingsBandStepsRowTitle": "पूरे दिन बैंड से कदम",
+  "settingsBandStepsRowSub": "बैंड के इस फ़ोन से जुड़े रहने तक गिनता है। बैंड की बैटरी ज़्यादा खर्च होती है",
   "settingsStepsRowTitle": "कदम",
   "settingsStepsRowSub": "इस फ़ोन का अपना कदम काउंटर, उन घंटों के लिए जिन्हें बैंड कवर नहीं करता",
   "settingsGroupNotifications": "सूचनाएं",

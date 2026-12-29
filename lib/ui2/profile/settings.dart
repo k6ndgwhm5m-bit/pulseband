@@ -296,6 +296,8 @@ class _MoreSettingsState extends State<MoreSettings>
           a.phoneStepsEnabled,
           a.sleepHmmStagesEnabled,
           a.countRepsEnabled,
+          a.bandStepsAllDay,
+          a.paired?.generation ?? a.device.generation,
           a.telemetryConsent,
           a.healthShareConsent,
           a.updateChecksAvailable,
@@ -380,6 +382,8 @@ class _MoreSettingsState extends State<MoreSettings>
       phoneSteps: app.phoneStepsEnabled,
       sleepHmm: app.sleepHmmStagesEnabled,
       countReps: app.countRepsEnabled,
+      bandStepsAllDay: app.bandStepsAllDay,
+      showBandSteps: pairedBandHasNoCounter(c),
       showCountReps: !app.isConnected || app.engine.isWhoopLink,
       barcodeLookup: offLookupAllowed,
       // Shown when the build has the feature OR when this install already
@@ -448,6 +452,8 @@ class _MoreSettingsState extends State<MoreSettings>
       onToggleSleepHmm: () =>
           app.setSleepHmmStages(!app.sleepHmmStagesEnabled),
       onToggleCountReps: () => app.setCountReps(!app.countRepsEnabled),
+      onToggleBandSteps: () =>
+          app.setBandStepsAllDay(!app.bandStepsAllDay),
       onToggleBarcodeLookup: () => _toggleBarcode(c),
       appLock: AppLock.instance.enabled,
       onToggleAppLock: () => _toggleAppLock(c),
@@ -960,6 +966,9 @@ class MoreSettingsView extends StatelessWidget {
   final bool sleepHmm;
   final bool countReps, showCountReps;
 
+  /// Shown only for a band with no step counter of its own (WHOOP 4.0).
+  final bool bandStepsAllDay, showBandSteps;
+
   /// The live-workout HR-zone-crossing haptic. Off by default; [zoneAlertZone]
   /// (1..5) is only meaningful — and only drawn — while this is on.
   final bool zoneAlertEnabled;
@@ -1039,6 +1048,7 @@ class MoreSettingsView extends StatelessWidget {
       onTogglePhoneSteps,
       onToggleSleepHmm,
       onToggleCountReps,
+      onToggleBandSteps,
       onToggleBarcodeLookup,
       onToggleAppLock,
       onToggleCycleTracking,
@@ -1074,6 +1084,8 @@ class MoreSettingsView extends StatelessWidget {
     this.sleepHmm = false,
     this.countReps = false,
     this.showCountReps = true,
+    this.bandStepsAllDay = false,
+    this.showBandSteps = false,
     this.barcodeLookup = true,
     this.cycleTracking = false,
     this.workoutMap = false,
@@ -1112,6 +1124,7 @@ class MoreSettingsView extends StatelessWidget {
     this.onTogglePhoneSteps,
     this.onToggleSleepHmm,
     this.onToggleCountReps,
+    this.onToggleBandSteps,
     this.onToggleBarcodeLookup,
     this.onToggleAppLock,
     this.appLock = false,
@@ -1388,6 +1401,15 @@ class MoreSettingsView extends StatelessWidget {
                       toggle: sleepHmm,
                       chevron: false,
                       onTap: onToggleSleepHmm),
+                  if (showBandSteps)
+                    SetRow(LucideIcons.watch, C.teal,
+                        l?.settingsBandStepsRowTitle ?? 'All-day band steps',
+                        sub: l?.settingsBandStepsRowSub ??
+                            'Counts while the band is connected to this phone. '
+                                'Uses more band battery',
+                        toggle: bandStepsAllDay,
+                        chevron: false,
+                        onTap: onToggleBandSteps),
                   SetRow(LucideIcons.footprints, C.teal,
                       l?.settingsStepsRowTitle ?? 'Steps',
                       sub: l?.settingsStepsRowSub ??
