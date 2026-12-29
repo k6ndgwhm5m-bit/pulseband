@@ -933,9 +933,9 @@ class RingTarget {
 /// a light card the first step is wider, or the blend between them would vanish.
 ({Color under, Color zone, Color over}) strainShades(P p) =>
     _strainShades[p.dark] ??= (
-      under: Hypnogram._shade(p, C.purple, p.dark ? 9.4 : 4.6),
-      zone: Hypnogram._shade(p, C.purple, p.dark ? 6.6 : 7.1),
-      over: Hypnogram._shade(p, C.purple, p.dark ? 4.6 : 10.1),
+      under: Hypnogram._shade(p, C.strain, p.dark ? 9.4 : 4.6),
+      zone: Hypnogram._shade(p, C.strain, p.dark ? 6.6 : 7.1),
+      over: Hypnogram._shade(p, C.strain, p.dark ? 4.6 : 10.1),
     );
 final _strainShades = <bool, ({Color under, Color zone, Color over})>{};
 

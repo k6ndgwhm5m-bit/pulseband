@@ -364,7 +364,7 @@ void _targetMotionTests() {
         }
         expectRingColor(
           plain[1],
-          p.mark(C.purple),
+          p.mark(C.strain),
           "main's ring pigment when there's no target",
         );
         expect(drawnHomeRings(t)[1].lines(p.ink), isEmpty);

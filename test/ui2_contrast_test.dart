@@ -164,7 +164,7 @@ void main() {
         // On the arc the tick is set in a band of the card, so the band or the
         // tick itself has to stand out from the arc. In the light theme it is
         // the tick: the band is 2.8:1 there.
-        final arc = p.mark(C.purple);
+        final arc = p.mark(C.strain);
         expect(
             max(P.contrast(p.card, arc), P.contrast(g.tick, arc)),
             greaterThanOrEqualTo(3.0));

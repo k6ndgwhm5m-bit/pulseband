@@ -1178,11 +1178,15 @@ class RingTrio extends StatelessWidget {
   /// Sync, for the "nothing from last night" row. Null opens the ring instead.
   final VoidCallback? onSync;
 
+  /// Whether the card's reason rows are drawn under the dials.
+  final bool showNotes;
+
   const RingTrio(
       {super.key,
       required this.d,
       this.onOpen,
       this.noScores = false,
+      this.showNotes = true,
       this.onSync});
 
   static List<HomeRingKind> _kinds(bool noScores) => noScores
@@ -1235,7 +1239,7 @@ class RingTrio extends StatelessWidget {
     // all (no reserved band) when there is nothing to say. The most useful two
     // win, in this order: why a ring is low, what changed the recovery number,
     // then an absent ring's reason.
-    final rows = Shown.waiting(c, HomeSection.core) ? <Widget>[] : <Widget>[
+    final rows = !showNotes || Shown.waiting(c, HomeSection.core) ? <Widget>[] : <Widget>[
       // #638: the sleep ring is showing today's own night while its drain is
       // still arriving. The number is greyed, and this says so in words — the
       // same words the recovery ring uses for the same wait (#578). FIRST,
@@ -1864,12 +1868,12 @@ _RingState _ringOf(HomeRingKind k, HomeData d, AppLocalizations? l,
       final v = d.strain.value;
       // 0–21 is the scale's own ceiling, not a target invented here.
       return v == null
-          ? _gap(k, l?.homeRingStrain ?? 'Strain', LucideIcons.zap, C.purple,
+          ? _gap(k, l?.homeRingStrain ?? 'Strain', LucideIcons.zap, C.strain,
               d.strain, l?.homeRingNoStrain ?? 'No strain', l, unit: 'days',
               // The plan row names the target before there is a reading.
               aim: _strainAim(d.strainTarget),
             )
-          : _RingState(k, l?.homeRingStrain ?? 'Strain', LucideIcons.zap, C.purple,
+          : _RingState(k, l?.homeRingStrain ?? 'Strain', LucideIcons.zap, C.strain,
               value: displayFixed(v, 1), sub: l?.homeStrainOf21 ?? 'of 21',
               // Bounded 0-21 scale: out of range is bad data, not overflow.
               frac: (v / 21).clamp(0.0, 1.0),
@@ -2146,9 +2150,41 @@ CustomPainter Function(P p, Color track, double stroke)? _notARing(
   };
 }
 
-/// The default: three across, the number under the ring rather than inside it.
-/// Inside is where a duration overflows its own circle at the first
-/// accessibility step, and nothing about "7h 45m" gets shorter.
+/// A number goes in the dial; words (an absence, a baseline count) go under it.
+bool _dialHolds(_RingState r) => r.measured || r.reading;
+
+/// The middle of a dial: its icon, with the number under it once there is one.
+/// The number shrinks to the circle, so a duration can not overflow it.
+class _RingCentre extends StatelessWidget {
+  final _RingState r;
+  final Color ink;
+  const _RingCentre(this.r, this.ink);
+
+  @override
+  Widget build(BuildContext c) {
+    if (!_dialHolds(r) || Shown.waiting(c, r.kind)) {
+      return Icon(r.icon, size: 20, color: ink);
+    }
+    final p = P.of(c);
+    return FractionallySizedBox(
+      widthFactor: .68,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Icon(r.icon, size: 14, color: ink),
+          Figure(
+            presentationText(AppLocalizations.of(c), r.value),
+            style: F.n24.copyWith(color: r.provisional ? p.ink3 : p.ink),
+            textAlign: TextAlign.center,
+          ),
+        ]),
+      ),
+    );
+  }
+}
+
+/// The default: three across, the number inside its ring and the name under it.
+/// Large text takes [_RingRow] instead.
 class _RingColumn extends StatelessWidget {
   final _RingState r;
   final String? day;
@@ -2161,17 +2197,17 @@ class _RingColumn extends StatelessWidget {
         semanticLabel: Shown.waiting(c, r.kind) ? r.label : r.spoken,
         child: Column(children: [
           ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 96),
+            constraints: const BoxConstraints(maxWidth: 112),
             child: AspectRatio(
               aspectRatio: 1,
               child: _dial(c, r,
                   day: day,
-                  stroke: 7,
-                  centre: (ink) => Icon(r.icon, size: 20, color: ink)),
+                  stroke: 8,
+                  centre: (ink) => _RingCentre(r, ink)),
             ),
           ),
           const SizedBox(height: S.x3),
-          _RingText(r, align: TextAlign.center),
+          _RingText(r, align: TextAlign.center, inDial: true),
         ],
     ),
       );
@@ -2271,7 +2307,10 @@ class _CaptionSpec {
 class _RingText extends StatelessWidget {
   final _RingState r;
   final TextAlign align;
-  const _RingText(this.r, {required this.align});
+
+  /// The number is inside the dial, so it is not repeated under it.
+  final bool inDial;
+  const _RingText(this.r, {required this.align, this.inDial = false});
 
   @override
   Widget build(BuildContext c) {
@@ -2287,6 +2326,7 @@ class _RingText extends StatelessWidget {
             maxLines: 1, style: F.over.copyWith(color: p.ink3)),
       ),
         Slow(section: r.kind, child: Column(crossAxisAlignment: cross, children: [
+        if (!(inDial && _dialHolds(r))) ...[
         const SizedBox(height: S.x1),
         // Absent reads as words, never as a dash and never as a zero, so it
         // takes the sentence weight rather than the numeral one.
@@ -2297,6 +2337,7 @@ class _RingText extends StatelessWidget {
               : F.body.copyWith(color: p.ink2),
           textAlign: align,
         ),
+        ],
         // No reserved caption lines: an empty caption takes no space, so the
         // card has no blank band under the rings.
         if (r.sub.isNotEmpty) const SizedBox(height: 2),
@@ -3237,6 +3278,44 @@ class _HomeScreenState extends State<HomeScreen>
   void _goDay(String day) => _model.showDay(day);
 
   /// A timed-out request can leave durable work queued behind a workout.
+  void _openRing(BuildContext c, HomeRingKind k, {required bool isToday}) =>
+      go(
+          c,
+          switch (k) {
+            // A past day's rings open that day's screens: the number
+            // tapped and the number shown must be the same day's.
+            HomeRingKind.recovery =>
+              ReadinessDetail(day: isToday ? null : _day,
+            ),
+            HomeRingKind.strain =>
+              DayStrainDetail(day: isToday ? null : _day,
+            ),
+            // The night the ring was drawn from, not last night. Today
+            // stays null even after the switcher steps back onto it:
+            // today's ring is the held-over night, and only the default
+            // pick resolves to that one.
+            HomeRingKind.sleep => SleepDetail(day: isToday ? null : _day),
+            HomeRingKind.restingHr => isToday || _day == null
+                ? const MetricDetail('resting_hr')
+                : metricDayScreen('resting_hr', _day!),
+            HomeRingKind.hrv => isToday || _day == null
+                ? const MetricDetail('hrv')
+                : metricDayScreen('hrv', _day!),
+          });
+
+  /// The three dials with nothing scored: they stay on Today, each saying so in
+  /// words. The card under them owns the reason, so they carry no note rows.
+  Widget _emptyDials(BuildContext c, HomeData d) => Padding(
+        padding: const EdgeInsets.only(bottom: S.x3),
+        child: RingTrio(
+          key: const ValueKey('home-rings'),
+          d: d,
+          noScores: VitalsOnlyMode.instance.on,
+          showNotes: false,
+          onOpen: (k) => _openRing(c, k, isToday: true),
+        ),
+      );
+
   /// Offer retry even while the scheduler is still holding that work.
   Widget? _phaseStatusCard(BuildContext c, AppLocalizations? l) {
     final syncing = syncingNowOf(c);
@@ -3313,6 +3392,18 @@ class _HomeScreenState extends State<HomeScreen>
     }
     // After the band's own reason, which says more.
     if (failed) {
+      // Still looking for the band when the sync gave up: say it was never
+      // reached, and the one thing that commonly holds it.
+      if (_bandPending(c)) {
+        return StatusCard(
+          uiText(c, 'Your band was not reached'),
+          uiText(c,
+              'Keep the band close to this phone. If the WHOOP app is open, close it: the band keeps one connection at a time.'),
+          fix: l?.homeTryAgain ?? 'Try again',
+          icon: LucideIcons.bluetoothOff,
+          onFix: _syncOf(c),
+        );
+      }
       return StatusCard(
         l?.homeSyncBand ?? 'Sync your device',
         l?.devicesOuraCheckpointUnconfirmed ??
@@ -3413,6 +3504,8 @@ class _HomeScreenState extends State<HomeScreen>
         const _RecoveryStallCard(),
         if (_day == null || _day == todayLabel()) ..._logging(c),
         const TelemetryNotice(),
+        if (_day == null || _day == todayLabel())
+          _emptyDials(c, const HomeData()),
         Builder(builder: (c) {
             final phase = _phaseStatusCard(c, l);
             if (phase != null) return phase;
@@ -3607,6 +3700,7 @@ class _HomeScreenState extends State<HomeScreen>
       const TelemetryNotice(),
 
       if (bare) ...[
+        if (isToday) _emptyDials(c, d),
         // A live workout holds derivation, so a bare day with a session open
         // is the hold at work, not a sync problem — see [workoutHoldCard].
         // Only for TODAY: a live workout right now says nothing about why a
@@ -3655,31 +3749,11 @@ class _HomeScreenState extends State<HomeScreen>
             d: d,
             noScores: VitalsOnlyMode.instance.on,
             onSync: isToday && noBandCard(c, l) == null ? _syncOf(c) : null,
-            onOpen: (k) => go(
-                c,
-                switch (k) {
-                  // A past day's rings open that day's screens: the number
-                  // tapped and the number shown must be the same day's.
-                  HomeRingKind.recovery =>
-                    ReadinessDetail(day: isToday ? null : _day,
-                  ),
-                  HomeRingKind.strain =>
-                    DayStrainDetail(day: isToday ? null : _day,
-                  ),
-                  // The night the ring was drawn from, not last night. Today
-                  // stays null even after the switcher steps back onto it:
-                  // today's ring is the held-over night, and only the default
-                  // pick resolves to that one.
-                  HomeRingKind.sleep => SleepDetail(day: isToday ? null : _day),
-                  HomeRingKind.restingHr => isToday || _day == null
-                      ? const MetricDetail('resting_hr')
-                      : metricDayScreen('resting_hr', _day!),
-                  HomeRingKind.hrv => isToday || _day == null
-                      ? const MetricDetail('hrv')
-                      : metricDayScreen('hrv', _day!),
-                }),
+            onOpen: (k) => _openRing(c, k, isToday: isToday),
           )
-        else if (VitalsOnlyMode.instance.on)
+        else ...[
+        if (isToday) _emptyDials(c, d),
+        if (VitalsOnlyMode.instance.on)
           // No resting HR, HRV or sleep to draw. The card below is about the
           // recovery score, which Vitals only does not show: say the vitals
           // are missing, with resting HR's own reason.
@@ -3728,6 +3802,7 @@ class _HomeScreenState extends State<HomeScreen>
             );
           },
               ),
+        ],
 
         const SizedBox(height: S.x3),
       ],

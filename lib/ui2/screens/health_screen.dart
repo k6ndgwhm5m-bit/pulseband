@@ -940,7 +940,7 @@ class _HealthScreenState extends State<HealthScreen> with RevisionReload {
     final p = P.of(c);
     final l = AppLocalizations.of(c);
     final rows = <Widget>[];
-    final gaps = <Widget>[];
+    final gaps = <StatusCard>[];
 
     // ALL FIVE ROWS ARE READ FROM THE NIGHT, so all five take the same
     // measured gap. `overnight: false` is for a row that is not — a hole at
@@ -1189,7 +1189,7 @@ class _HealthScreenState extends State<HealthScreen> with RevisionReload {
         const SizedBox(height: S.x3),
         _athleteCard(c, athleteTypeOf(a, _liveProfile(c) ?? d.profile)),
       ],
-      for (final g in gaps) ...[const SizedBox(height: S.x3), g],
+      if (gaps.isNotEmpty) ...[const SizedBox(height: S.x3), MissingCard(gaps)],
       // Only while the weather integration is on.
       const AirNightsEntryCard(),
       // OBSERVATIONS — the illness watch, wrapped, plus a door to the other

@@ -1723,6 +1723,38 @@ class StatusProgress {
   const StatusProgress(this.fraction, this.line);
 }
 
+/// Several absences in one card: each metric by name, with a reason shared by a
+/// run of them said once.
+class MissingCard extends StatelessWidget {
+  final List<StatusCard> gaps;
+  const MissingCard(this.gaps, {super.key});
+
+  @override
+  Widget build(BuildContext c) {
+    final p = P.of(c);
+    final groups = <(String, String), List<StatusCard>>{};
+    for (final g in gaps) {
+      (groups[(g.why, g.fix)] ??= []).add(g);
+    }
+    return Surface(
+      elevation: 0,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        for (final (i, e) in groups.entries.indexed) ...[
+          if (i > 0) const SizedBox(height: S.x3),
+          for (final g in e.value)
+            Text(uiText(c, g.what),
+                style:
+                    F.body.copyWith(color: p.ink, fontWeight: FontWeight.w600)),
+          const SizedBox(height: 2),
+          Text(presentationText(AppLocalizations.of(c), e.key.$1), style: F.cap.copyWith(color: p.ink2)),
+          if (e.key.$2.isNotEmpty)
+            Text(presentationText(AppLocalizations.of(c), e.key.$2), style: F.cap.copyWith(color: p.ink3)),
+        ],
+      ]),
+    );
+  }
+}
+
 class StatusCard extends StatelessWidget {
   final String what, why, fix;
   final IconData icon;
@@ -2062,7 +2094,7 @@ class MetricRow extends StatelessWidget {
       children: [
         Text(
           name,
-          style: F.body.copyWith(color: p.ink),
+          style: F.body.copyWith(color: p.ink, fontWeight: FontWeight.w600),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),

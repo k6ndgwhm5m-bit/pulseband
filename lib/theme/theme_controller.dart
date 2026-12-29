@@ -3,7 +3,7 @@
 // MaterialApp paints. It also drives the system status-bar icon brightness and
 // tells the iOS widget which mode to draw. The colours are lib/ui2/theme.dart's.
 //
-// First launch follows the OS. The choice is persisted
+// First launch is dark. The choice is persisted
 // and editable later from onboarding and Profile; UI updates live on change.
 
 import 'package:flutter/material.dart';
@@ -53,7 +53,9 @@ class ThemeController extends ChangeNotifier {
   static AppThemeChoice _parse(String? s) => switch (s) {
         'light' => AppThemeChoice.light,
         'dark' => AppThemeChoice.dark,
-        _ => AppThemeChoice.system,
+        'system' => AppThemeChoice.system,
+        // Never picked: the app is dark until the user says otherwise.
+        _ => AppThemeChoice.dark,
       };
 
   AppThemeChoice get choice => _choice;
