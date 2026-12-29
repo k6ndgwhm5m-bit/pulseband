@@ -2205,7 +2205,7 @@ class _RingCentre extends StatelessWidget {
           Figure(
             text,
             section: r.kind,
-            style: style.copyWith(fontSize: style.fontSize! * fit),
+            style: style.apply(fontSizeFactor: fit),
             textAlign: TextAlign.center,
             maxLines: 1,
           ),
