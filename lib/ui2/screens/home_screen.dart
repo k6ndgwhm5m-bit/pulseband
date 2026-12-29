@@ -1883,7 +1883,7 @@ _RingState _ringOf(HomeRingKind k, HomeData d, AppLocalizations? l,
       final label = l?.homeRingSleep ?? 'Sleep';
       final v = d.sleepMin.value;
       if (v == null) {
-        return _gap(k, label, LucideIcons.moon, C.blue, d.sleepMin,
+        return _gap(k, label, LucideIcons.moon, C.sleep, d.sleepMin,
             l?.homeRingNoSleep ?? 'No sleep', l,
             fallbackWhy: l?.homeSleepGapFallback ??
                 'No night long enough to score was recorded.',
@@ -1896,7 +1896,7 @@ _RingState _ringOf(HomeRingKind k, HomeData d, AppLocalizations? l,
         needMin: d.sleepNeedMin.value,
       );
       final target = hm(m.targetMin);
-      return _RingState(k, label, LucideIcons.moon, C.blue,
+      return _RingState(k, label, LucideIcons.moon, C.sleep,
           value: hm(m.asleepMin),
           // The target is the learned need, or the 8 h default — and the
           // default says so. It is never passed off as this user's need.
@@ -1953,7 +1953,7 @@ _RingState _sleepVsAverage(HomeRingKind k, String label, num asleep, HomeData d,
   final avg = d.sleepAvgMin;
   if (d.sleepAvgFailed) {
     // The nights could not be read: the reading is real, the count is not 0.
-    return _RingState(k, label, LucideIcons.moon, C.blue,
+    return _RingState(k, label, LucideIcons.moon, C.sleep,
         value: hm(asleep),
         sub: l?.homeComparisonUnavailable ?? 'Comparison unavailable',
         reading: true,
@@ -1964,7 +1964,7 @@ _RingState _sleepVsAverage(HomeRingKind k, String label, num asleep, HomeData d,
     final have = d.sleepAvgNights.clamp(0, kUsualMinDays);
     final nights = l?.homeCalibratingNights(have, kUsualMinDays) ??
         '$have of $kUsualMinDays nights';
-    return _RingState(k, label, LucideIcons.moon, C.blue,
+    return _RingState(k, label, LucideIcons.moon, C.sleep,
         value: hm(asleep),
         sub: '${l?.homeCalibrating ?? 'Learning your usual'} · $nights',
         alts: [nights],
@@ -1979,7 +1979,7 @@ _RingState _sleepVsAverage(HomeRingKind k, String label, num asleep, HomeData d,
   final m = sleepRingVsAverage(
       durationMin: asleep, stages: d.sleepStages, averageMin: avg,
   );
-  return _RingState(k, label, LucideIcons.moon, C.blue,
+  return _RingState(k, label, LucideIcons.moon, C.sleep,
       value: hm(m.asleepMin),
       sub: l?.homeSleepPctOfAverage(m.pct, hm(m.targetMin)) ??
           '${m.pct}% of your ${hm(m.targetMin)} average',
@@ -2174,6 +2174,7 @@ class _RingCentre extends StatelessWidget {
           Icon(r.icon, size: 14, color: ink),
           Figure(
             presentationText(AppLocalizations.of(c), r.value),
+            section: r.kind,
             style: F.n24.copyWith(color: r.provisional ? p.ink3 : p.ink),
             textAlign: TextAlign.center,
           ),
