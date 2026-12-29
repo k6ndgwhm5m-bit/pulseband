@@ -459,6 +459,11 @@ Map<String, Widget> componentCases() => {
       // this one, and saying so beats a live arrow that does nothing.
       'day_nav_today': DayNav(
           day: _navDays.first, days: _navDays, onDay: (_) {}),
+      'missing_card': const MissingCard([
+        StatusCard('No blood oxygen', 'Read from sleep, and no sleep was recorded.'),
+        StatusCard('No skin temperature', 'Read from sleep, and no sleep was recorded.'),
+        StatusCard('No steps', 'Nothing counted steps on this day.'),
+      ]),
       'section': const Section('Recovery', StatusCard('Nothing yet today',
           'The first sync of the day has not landed.'),
           action: 'History'),

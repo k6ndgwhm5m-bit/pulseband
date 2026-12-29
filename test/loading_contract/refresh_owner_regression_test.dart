@@ -35,8 +35,8 @@ void main() {
       );
       await t.pump(const Duration(seconds: 1));
       await t.pump(const Duration(milliseconds: 500));
-      final note = find.byKey(const ValueKey('home-note:gap:sleep'));
-      final noteBounds = sleep ? null : t.getRect(note);
+      final rings = find.byType(RingTrio);
+      final ringBounds = sleep ? null : t.getRect(rings);
       final gate = repo.hold(sleep ? 'sleep:$loadingYesterday' : 'today');
       app.bumpInsights();
       await t.pump();
@@ -53,7 +53,7 @@ void main() {
       expect(held.pending, isFalse);
       expect(held.fade, 1.0);
       if (!sleep) {
-        expect(t.getRect(note), noteBounds);
+        expect(t.getRect(rings), ringBounds);
         final icons = find.descendant(of: find.byType(RingTrio), matching: find.byType(Icon));
         expect(icons, findsWidgets);
         expect(find.ancestor(of: icons, matching: find.byType(PendingContent)), findsNothing);
