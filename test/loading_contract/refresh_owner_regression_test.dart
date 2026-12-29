@@ -43,8 +43,12 @@ void main() {
       await t.pump();
       final oldReading = sleep ? '7h 17m' : '73';
       expect(find.text(oldReading), findsOneWidget);
+      // A number inside its dial is a field of its own; elsewhere the region
+      // around it owns the fade.
+      final fadeOwner = find.byWidgetPredicate(
+        (w) => w is AcceptedText || w is PendingContent);
       final oldBoundary = find.ancestor(
-        of: find.text(oldReading), matching: find.byType(PendingContent),
+        of: find.text(oldReading), matching: fadeOwner,
       ).first;
       final oldState = t.state(oldBoundary);
       await t.pump(Duration(milliseconds: delay));
@@ -68,7 +72,7 @@ void main() {
       expect(paintFor(t, find.text(incoming)).pending, isFalse);
       // A newly mounted ready boundary would incorrectly start at full opacity.
       expect(t.state(find.ancestor(
-        of: find.text(incoming), matching: find.byType(PendingContent),
+        of: find.text(incoming), matching: fadeOwner,
       ).first), same(oldState));
       expect(paintFor(t, find.text(incoming)).fade, closeTo(0, .000001));
       if (!sleep) {
