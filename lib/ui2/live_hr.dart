@@ -59,7 +59,7 @@ String? _nextDevice(AppState app, List<HealthSource> ranked, String? current) {
 /// The live reading as a card: the number, and the recent readings behind it.
 class LiveHrCard extends StatelessWidget {
   /// The real one: reads the live stream off [AppState].
-  const LiveHrCard({super.key})
+  const LiveHrCard({super.key, this.graphHeight = 56})
       : _hr = null,
         _trace = null,
         _preview = false;
@@ -68,11 +68,13 @@ class LiveHrCard extends StatelessWidget {
   /// no Provider above it, and a card that reached for one would either throw
   /// there or force every caller to thread state through. This is the same
   /// widget with its inputs handed to it.
-  const LiveHrCard.preview({super.key, required int hr, required List<int> trace})
+  const LiveHrCard.preview({super.key, required int hr, required List<int> trace,
+      this.graphHeight = 56})
       : _hr = hr,
         _trace = trace,
         _preview = true;
 
+  final double graphHeight;
   final int? _hr;
   final List<int>? _trace;
   final bool _preview;
@@ -172,7 +174,7 @@ class LiveHrCard extends StatelessWidget {
         if (trace.length > 2) ...[
           const SizedBox(height: S.x3),
           SizedBox(
-            height: 56,
+            height: graphHeight,
             child: CustomPaint(
               painter: LineChart(
                 [for (final v in trace) v.toDouble()],
@@ -227,5 +229,42 @@ class LiveHrCard extends StatelessWidget {
               );
     return StatusCard(l?.liveHrNoReadingTitle ?? 'No live reading', why,
         fix: fix, icon: LucideIcons.heartOff);
+  }
+}
+
+/// The live reading on Today. Drawn only while a device is streaming or the
+/// band is connected: with no link at all the header already says so, and a
+/// second card would repeat it. Owns the stream while it is mounted.
+class TodayLiveHr extends StatefulWidget {
+  const TodayLiveHr({super.key});
+
+  @override
+  State<TodayLiveHr> createState() => _TodayLiveHrState();
+}
+
+class _TodayLiveHrState extends State<TodayLiveHr> {
+  late final AppState _app = context.read<AppState>();
+
+  @override
+  void initState() {
+    super.initState();
+    _app.retainLiveHrView();
+  }
+
+  @override
+  void dispose() {
+    _app.releaseLiveHrView();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext c) {
+    final show = c.select<AppState, bool>(
+        (a) => a.liveHr != null || (a.isPaired && a.isConnected));
+    if (!show) return const SizedBox.shrink();
+    return const Padding(
+      padding: EdgeInsets.only(bottom: S.x3),
+      child: LiveHrCard(graphHeight: 120),
+    );
   }
 }

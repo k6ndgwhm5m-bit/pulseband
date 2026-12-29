@@ -3523,7 +3523,11 @@ class _HomeScreenState extends State<HomeScreen>
         if (_day == null || _day == todayLabel()) ..._logging(c),
         const TelemetryNotice(),
         if (_day == null || _day == todayLabel())
-          _emptyDials(c, const HomeData()),
+          ...[
+            _emptyDials(c, const HomeData()),
+            if (widget.data == null)
+              const TodayLiveHr(key: ValueKey('home-live-hr')),
+          ],
         Builder(builder: (c) {
             final phase = _phaseStatusCard(c, l);
             if (phase != null) return phase;
@@ -3827,6 +3831,8 @@ class _HomeScreenState extends State<HomeScreen>
       if (!bare) ...[
         const _RecoveryStallCard(),
       ],
+      if (isToday && widget.data == null)
+        const TodayLiveHr(key: ValueKey('home-live-hr')),
       if (isToday) ..._logging(c),
       if (!bare) ...[
 
