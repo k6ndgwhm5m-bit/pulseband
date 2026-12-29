@@ -1250,39 +1250,13 @@ class ProfileHomeView extends StatelessWidget {
                   SetRow(LucideIcons.shield, C.orange,
                       settingsSectionTitle(c, SettingsSection.privacy),
                       sub: l?.profileSettingsPrivacySub ??
-                          'Crash reports, barcode lookups, updates',
+                          'Barcode lookups, updates',
                       onTap: () => onSection?.call(SettingsSection.privacy)),
                   SetRow(LucideIcons.workflow, C.n500,
                       settingsSectionTitle(c, SettingsSection.advanced),
                       sub: l?.settingsTaskerShortcutsRowTitle ??
                           'Tasker and Shortcuts',
                       onTap: () => onSection?.call(SettingsSection.advanced)),
-                ]),
-                settingsGroup(c, l?.profileCommunityGroup ?? 'Community', [
-                  SetRow.brand(brandGlyph('assets/icons/github.svg'), C.n500,
-                      l?.profileGithubTitle ?? 'GitHub',
-                      sub: l?.profileGithubSub ??
-                          'Source code. A star helps.',
-                      external: true,
-                      onTap: () => open3rdPartyLink(kGithubUrl)),
-                  SetRow.brand(brandGlyph('assets/icons/reddit.svg'), C.orange,
-                      l?.profileRedditTitle ?? 'Reddit',
-                      sub: l?.profileRedditSub ??
-                          'r/OpenStrap',
-                      external: true,
-                      onTap: () => open3rdPartyLink(kRedditUrl)),
-                  SetRow.brand(brandGlyph('assets/icons/discord.svg'),
-                      C.indigo, l?.profileDiscordTitle ?? 'Discord',
-                      sub: l?.profileDiscordSub ??
-                          'Chat with users and builders',
-                      external: true,
-                      onTap: () => open3rdPartyLink(kDiscordUrl)),
-                  SetRow(LucideIcons.heartHandshake, C.pink,
-                      l?.profileSponsorTitle ?? 'Sponsor',
-                      sub: l?.profileSponsorSub ??
-                          'Help fund the project',
-                      external: true,
-                      onTap: () => open3rdPartyLink(kSponsorUrl)),
                 ]),
                 // Copied from Settings' About group, with Help. Seven taps on
                 // the version still unlock the Developer group (in Advanced).
@@ -1297,6 +1271,13 @@ class ProfileHomeView extends StatelessWidget {
                   SetRow(LucideIcons.messageSquareWarning, C.orange,
                       l?.settingsReportIssueRowTitle ?? 'Report an issue',
                       onTap: () => goto(c, const ReportIssueScreen())),
+                  // This app is a modified OpenStrap Edge (AGPL-3.0): say so, and
+                  // link the project it comes from.
+                  SetRow.brand(brandGlyph('assets/icons/github.svg'), C.n500,
+                      'Based on OpenStrap',
+                      sub: 'A personal, unofficial version',
+                      external: true,
+                      onTap: () => open3rdPartyLink(kGithubUrl)),
                   SetRow(LucideIcons.scale, C.n500,
                       l?.settingsNoticesLicencesRowTitle ??
                           'Notices and licences',

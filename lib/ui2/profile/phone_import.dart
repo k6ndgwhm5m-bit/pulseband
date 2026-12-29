@@ -40,6 +40,7 @@ import '../../health/health_measurement_import.dart';
 import '../../health/health_rhr_seed.dart';
 import '../../l10n/app_localizations.dart';
 import '../../l10n/decimal_text.dart';
+import '../../l10n/display_text.dart' show uiText;
 import '../../state/app_state.dart';
 import '../screens/home_screen.dart' show unitsOf;
 import '../ui2.dart';
@@ -52,6 +53,7 @@ const List<(String kind, String label)> kImportedKindLabels = [
   (kKindDiastolic, 'Blood pressure, diastolic'),
   (kKindGlucose, 'Blood glucose'),
   (kKindBodyTemp, 'Body temperature'),
+  (kKindBloodOxygen, 'Blood oxygen'),
 ];
 
 /// Localized labels for [kImportedKindLabels], keyed by kind.
@@ -62,6 +64,7 @@ Map<String, String> _kindLabels(BuildContext c) {
     kKindDiastolic: l?.phoneImportDiastolic ?? 'Blood pressure, diastolic',
     kKindGlucose: l?.phoneImportGlucose ?? 'Blood glucose',
     kKindBodyTemp: l?.phoneImportBodyTemp ?? 'Body temperature',
+    kKindBloodOxygen: uiText(c, 'Blood oxygen'),
   };
 }
 
@@ -401,6 +404,7 @@ class _PhoneImportState extends State<PhoneImport> {
                         unit: switch (kind) {
                           kKindBodyTemp => units?.tempUnit ?? '°C',
                           kKindGlucose => 'mg/dL',
+                          kKindBloodOxygen => '%',
                           _ => l?.bpUnit ?? 'mmHg',
                         },
                         sub: _sourceLine(c, row),

@@ -31,7 +31,9 @@ import '../telemetry/telemetry_service.dart';
 import 'report_crypto.dart';
 
 /// The report service. One constant; the Worker answers under /v1.
-const String kReportBaseUrl = 'https://reports.openstrap.site';
+// This build has no report server and must not send to OpenStrap's. The
+// reserved .invalid domain never resolves; no screen calls [sendReport].
+const String kReportBaseUrl = 'https://reports.invalid';
 
 /// Server limits (bytes of the sealed blob). UPLOAD limits only: a local
 /// share has no size cap. 95 MB stays under the 100 MB request body the

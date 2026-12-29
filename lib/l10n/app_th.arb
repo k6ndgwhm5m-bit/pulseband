@@ -20,14 +20,14 @@
   "coachChatgptUsingPlanShort": "กำลังใช้แพ็กเกจ ChatGPT",
   "coachChatgptSharingNotAllowed": "ลงชื่อเข้าใช้แล้ว แต่ไม่ได้อนุญาตให้ใช้แพ็กเกจ ChatGPT แตะ \"ดำเนินการต่อด้วย ChatGPT\" อีกครั้ง แล้วอนุญาตให้ใช้แพ็กเกจของคุณที่นี่",
   "coachChatgptSignedOut": "ออกจากระบบ ChatGPT แล้ว",
-  "coachChatgptSignOutUnconfirmed": "ออกจากระบบที่นี่แล้ว แต่ ChatGPT ไม่ได้ยืนยัน คุณยังยกเลิกการเชื่อมต่อ OpenStrap ได้ในการตั้งค่า ChatGPT",
+  "coachChatgptSignOutUnconfirmed": "ออกจากระบบที่นี่แล้ว แต่ ChatGPT ไม่ได้ยืนยัน คุณยังยกเลิกการเชื่อมต่อ Pulseband ได้ในการตั้งค่า ChatGPT",
   "coachChatgptWelcomeTitle": "คุณกำลังใช้แพ็กเกจ ChatGPT ของคุณ",
   "coachChatgptWelcomeBody": "การใช้งานที่เข้าเกณฑ์ในแอปนี้จะใช้แพ็กเกจ ChatGPT ของคุณ จัดการการใช้งานได้ในการตั้งค่า ChatGPT",
   "coachChatgptGotIt": "เข้าใจแล้ว",
   "coachChatgptUseTitle": "ใช้แพ็กเกจ ChatGPT ของคุณ",
   "coachChatgptUsingTitle": "กำลังใช้แพ็กเกจ ChatGPT ของคุณ",
   "coachChatgptNotAllowedTitle": "ไม่ได้อนุญาตให้ใช้แพ็กเกจ",
-  "coachChatgptBlurb": "ทำคำขอ AI ที่เข้าเกณฑ์ในแอปนี้ด้วยปริมาณการใช้งานที่รวมอยู่ในแพ็กเกจ ChatGPT หรือยอดเครดิตของคุณ OpenStrap ไม่เคยเรียกเก็บเงินสำหรับส่วนนี้",
+  "coachChatgptBlurb": "ทำคำขอ AI ที่เข้าเกณฑ์ในแอปนี้ด้วยปริมาณการใช้งานที่รวมอยู่ในแพ็กเกจ ChatGPT หรือยอดเครดิตของคุณ Pulseband ไม่เคยเรียกเก็บเงินสำหรับส่วนนี้",
   "coachChatgptCancelSignIn": "ยกเลิกการลงชื่อเข้าใช้",
   "coachChatgptContinue": "ดำเนินการต่อด้วย ChatGPT",
   "coachChatgptManageUsage": "จัดการการใช้งาน",
@@ -475,7 +475,7 @@
   "@dataImportFile": {
     "description": "Row title."
   },
-  "dataImportFileSub": "ข้อมูลสำรองหรือไฟล์ส่งออกของ OpenStrap ไฟล์ส่งออกเซ็นเซอร์ดิบ หรือ CSV จากผู้ผลิตอื่น วันที่สายรัดวัดไว้แล้วจะไม่ถูกเขียนทับ",
+  "dataImportFileSub": "ข้อมูลสำรองหรือไฟล์ส่งออกของ Pulseband ไฟล์ส่งออกเซ็นเซอร์ดิบ หรือ CSV จากผู้ผลิตอื่น วันที่สายรัดวัดไว้แล้วจะไม่ถูกเขียนทับ",
   "@dataImportFileSub": {
     "description": "Row sub."
   },
@@ -925,7 +925,7 @@
   "devicesFindItByFeel": "หาตำแหน่งจากแรงสั่น",
   "devicesInstallImage": "ติดตั้งอิมเมจ",
   "devicesInstallImageSub": "ใช้ด้วยความเสี่ยงของคุณเอง",
-  "flashWarning": "การติดตั้งอิมเมจที่คุณจัดหามาเองอาจทำให้สายรัดเสียหายถาวร หมดประกัน และใช้งานไม่ได้ และไม่สามารถยกเลิกได้จากแอปนี้ OpenStrap ไม่ได้จัด ตรวจสอบ หรือรับรองอิมเมจใด ๆ และ OpenStrap กับผู้ร่วมพัฒนาไม่รับผิดชอบต่อความสูญเสียหรือความเสียหายใด ๆ คุณทำสิ่งนี้ด้วยความเสี่ยงของคุณเองทั้งหมด",
+  "flashWarning": "การติดตั้งอิมเมจที่คุณจัดหามาเองอาจทำให้สายรัดเสียหายถาวร หมดประกัน และใช้งานไม่ได้ และไม่สามารถยกเลิกได้จากแอปนี้ Pulseband ไม่ได้จัด ตรวจสอบ หรือรับรองอิมเมจใด ๆ และ Pulseband กับผู้ร่วมพัฒนาไม่รับผิดชอบต่อความสูญเสียหรือความเสียหายใด ๆ คุณทำสิ่งนี้ด้วยความเสี่ยงของคุณเองทั้งหมด",
   "flashAccept": "ฉันเข้าใจและยอมรับความเสี่ยง",
   "flashFileInfo": "{name}\n{bytes} ไบต์\nsha256 {sha}",
   "flashChoose": "เลือกไฟล์อิมเมจ",
@@ -1340,7 +1340,7 @@
   "@welcomeBringMyHistoryFirst": {
     "description": "Button label: idle."
   },
-  "welcomeImportFooterNote": "ไฟล์เซ็นเซอร์ ข้อมูลสำรอง OpenStrap หรือ CSV จากผู้ผลิต วันที่นำเข้าช่วยสร้างช่วงปกติของคุณ และไม่เขียนทับวันที่สายรัดวัดไว้แล้ว",
+  "welcomeImportFooterNote": "ไฟล์เซ็นเซอร์ ข้อมูลสำรอง Pulseband หรือ CSV จากผู้ผลิต วันที่นำเข้าช่วยสร้างช่วงปกติของคุณ และไม่เขียนทับวันที่สายรัดวัดไว้แล้ว",
   "@welcomeImportFooterNote": {
     "description": "Footer note about imports."
   },
@@ -8773,7 +8773,7 @@
   "@workoutFetchNowLabel": {
     "description": "Semantic label on the manual refresh icon"
   },
-  "workoutImportDenied": "อนุญาตให้ OpenStrap อ่านการออกกำลังกายใน {storeName} แล้วแตะรีเฟรช",
+  "workoutImportDenied": "อนุญาตให้ Pulseband อ่านการออกกำลังกายใน {storeName} แล้วแตะรีเฟรช",
   "@workoutImportDenied": {
     "description": "Import status note when the health store denies permission",
     "placeholders": {
@@ -8782,7 +8782,7 @@
       }
     }
   },
-  "workoutImportEmpty": "ไม่พบการออกกำลังกายใน {storeName} หากควรมี ให้ตรวจสอบว่า OpenStrap ได้รับอนุญาตให้อ่าน",
+  "workoutImportEmpty": "ไม่พบการออกกำลังกายใน {storeName} หากควรมี ให้ตรวจสอบว่า Pulseband ได้รับอนุญาตให้อ่าน",
   "@workoutImportEmpty": {
     "description": "Import status note when the health store has nothing to sync",
     "placeholders": {
@@ -8917,7 +8917,7 @@
       }
     }
   },
-  "workoutDeleteBodyOwn": "จะหายไปจาก OpenStrap สำเนาใน {storeName} ถ้ามี จะยังอยู่",
+  "workoutDeleteBodyOwn": "จะหายไปจาก Pulseband สำเนาใน {storeName} ถ้ามี จะยังอยู่",
   "@workoutDeleteBodyOwn": {
     "description": "Confirm-delete dialog body for a session this band recorded",
     "placeholders": {
@@ -8926,7 +8926,7 @@
       }
     }
   },
-  "workoutDeleteBodyImported": "จะหายไปจาก OpenStrap และไม่นำเข้าซ้ำ ต้นฉบับใน {storeName} ยังอยู่",
+  "workoutDeleteBodyImported": "จะหายไปจาก Pulseband และไม่นำเข้าซ้ำ ต้นฉบับใน {storeName} ยังอยู่",
   "@workoutDeleteBodyImported": {
     "description": "Confirm-delete dialog body for an imported session",
     "placeholders": {
@@ -10807,7 +10807,7 @@
   "@settingsResetPairingKeyWarning": {
     "description": "Warning after reset when a sensor pairing key could not be removed from secure storage"
   },
-  "settingsResetChatGptWarning": "ลบข้อมูลแอปแล้ว แต่การลงชื่อเข้าใช้ ChatGPT อาจยังไม่ถูกลบออกทั้งหมด ให้ยกเลิกการเชื่อมต่อ OpenStrap ในการตั้งค่า ChatGPT เพื่อให้แน่ใจว่าสิทธิ์การเข้าถึงถูกเพิกถอนแล้ว การลบทั้งหมดอีกครั้งจะลองลบเฉพาะสิ่งที่ยังเหลืออยู่ในอุปกรณ์นี้เท่านั้น",
+  "settingsResetChatGptWarning": "ลบข้อมูลแอปแล้ว แต่การลงชื่อเข้าใช้ ChatGPT อาจยังไม่ถูกลบออกทั้งหมด ให้ยกเลิกการเชื่อมต่อ Pulseband ในการตั้งค่า ChatGPT เพื่อให้แน่ใจว่าสิทธิ์การเข้าถึงถูกเพิกถอนแล้ว การลบทั้งหมดอีกครั้งจะลองลบเฉพาะสิ่งที่ยังเหลืออยู่ในอุปกรณ์นี้เท่านั้น",
   "@settingsResetChatGptWarning": {
     "description": "Warning after reset when the ChatGPT sign-in may not have been revoked or removed from secure storage"
   },
@@ -10999,7 +10999,7 @@
   "settingsAppLockRowSub": "ขอ Face ID ลายนิ้วมือ หรือรหัสผ่านเมื่อเปิดแอป",
   "settingsAppLockUnavailable": "ตั้งค่าการล็อกหน้าจอบนโทรศัพท์เครื่องนี้ก่อน",
   "settingsAppLockSaveFailed": "เปลี่ยนการล็อกแอปไม่ได้ ลองอีกครั้ง",
-  "appLockReason": "ปลดล็อก OpenStrap",
+  "appLockReason": "ปลดล็อก Pulseband",
   "appLockUnlock": "ปลดล็อก",
   "@settingsBarcodeLookupRowSub": {
     "description": "Settings row subtitle for the barcode-lookup toggle"
@@ -11390,11 +11390,11 @@
   "@bandStatusBluetoothDeniedTitle": {
     "description": "BandStatus card title: app-level Bluetooth permission denied"
   },
-  "bandStatusBluetoothDeniedReason": "โทรศัพท์ไม่อนุญาตให้ OpenStrap ใช้ Bluetooth จึงเชื่อมต่อไม่ได้ โปรดอนุญาต Bluetooth ให้ OpenStrap ในการตั้งค่าโทรศัพท์",
+  "bandStatusBluetoothDeniedReason": "โทรศัพท์ไม่อนุญาตให้ Pulseband ใช้ Bluetooth จึงเชื่อมต่อไม่ได้ โปรดอนุญาต Bluetooth ให้ Pulseband ในการตั้งค่าโทรศัพท์",
   "@bandStatusBluetoothDeniedReason": {
     "description": "BandStatus card body: app-level Bluetooth permission denied"
   },
-  "bandStatusBluetoothDeniedFix": "เปิด การตั้งค่า → OpenStrap แล้วอนุญาต Bluetooth",
+  "bandStatusBluetoothDeniedFix": "เปิด การตั้งค่า → Pulseband แล้วอนุญาต Bluetooth",
   "@bandStatusBluetoothDeniedFix": {
     "description": "BandStatus fix action: app-level Bluetooth permission denied"
   },
@@ -12802,7 +12802,7 @@
   "@supplementALowConfidenceOverlayA9fbabe": {
     "description": "Presentation-only text for existing interface, exports or notifications."
   },
-  "supplementAMinuteOfNotesTonightac2cf6": "จดบันทึกสักนาทีคืนนี้ ช่วยให้ OpenStrap เรียนรู้สิ่งที่สัมพันธ์กับ Recovery ของคุณจริง ๆ",
+  "supplementAMinuteOfNotesTonightac2cf6": "จดบันทึกสักนาทีคืนนี้ ช่วยให้ Pulseband เรียนรู้สิ่งที่สัมพันธ์กับ Recovery ของคุณจริง ๆ",
   "@supplementAMinuteOfNotesTonightac2cf6": {
     "description": "Presentation-only text for existing interface, exports or notifications."
   },
@@ -13648,7 +13648,7 @@
   "@supplementG54fd17": {
     "description": "Presentation-only text for existing interface, exports or notifications."
   },
-  "supplementIOSCanOnlyShowThe2139b2": "iOS แสดงหน้าต่างจับคู่ได้เฉพาะก่อนแอปใช้ Bluetooth ปิด OpenStrap ให้สนิทแล้วเปิดใหม่เพื่อแสดงหน้าต่างนี้",
+  "supplementIOSCanOnlyShowThe2139b2": "iOS แสดงหน้าต่างจับคู่ได้เฉพาะก่อนแอปใช้ Bluetooth ปิด Pulseband ให้สนิทแล้วเปิดใหม่เพื่อแสดงหน้าต่างนี้",
   "@supplementIOSCanOnlyShowThe2139b2": {
     "description": "Presentation-only text for existing interface, exports or notifications."
   },
@@ -14495,7 +14495,7 @@
   "@devicePickerBlurbMiscale2": {
     "description": "Device picker blurb under this device category."
   },
-  "iosUninstallUnpairsWarning": "บน iOS การลบ OpenStrap จะยกเลิกการจับคู่สายรัดและเซ็นเซอร์ทั้งหมดที่จับคู่ที่นี่ออกจากโทรศัพท์ด้วย แอปอื่นรวมถึงแอปผู้ผลิตจะสูญเสียการจับคู่เหล่านั้นเช่นกัน",
+  "iosUninstallUnpairsWarning": "บน iOS การลบ Pulseband จะยกเลิกการจับคู่สายรัดและเซ็นเซอร์ทั้งหมดที่จับคู่ที่นี่ออกจากโทรศัพท์ด้วย แอปอื่นรวมถึงแอปผู้ผลิตจะสูญเสียการจับคู่เหล่านั้นเช่นกัน",
   "@iosUninstallUnpairsWarning": {
     "description": "iOS only: AccessorySetupKit pairings are removed by iOS for all apps when OpenStrap is deleted."
   },
@@ -15021,7 +15021,7 @@
   "@reportDatabaseRow": {
     "description": "Issue report: switch to attach the database. Off by default."
   },
-  "reportDatabaseWarning": "การนอน อัตราการเต้นหัวใจ และข้อมูลสุขภาพอื่นใน 14 วันล่าสุด (ข้อมูลรายวินาทีอาจมีน้อยวันกว่านี้หากรายงานใหญ่เกินไป) พร้อมคะแนนรายวันและการตั้งค่า ส่งเฉพาะเมื่อเปิดตัวเลือกนี้ และเซิร์ฟเวอร์ลบหลัง 14 วัน รายงานที่แนบข้อมูลสุขภาพอาจใหญ่ถึง 95 MB ควรใช้ Wi-Fi หากทำได้",
+  "reportDatabaseWarning": "ข้อมูลการนอน อัตราการเต้นของหัวใจ และข้อมูลสุขภาพอื่นใน 14 วันล่าสุด รวมถึงคะแนนรายวันและการตั้งค่า",
   "@reportDatabaseWarning": {
     "description": "Issue report: plain warning under the database switch."
   },
@@ -15029,7 +15029,7 @@
   "@reportIncludedGroup": {
     "description": "Issue report: heading over the list of files in the report."
   },
-  "reportIncludedNote": "หมวดหมู่ หัวข้อ คำอธิบาย เวอร์ชันแอป แพลตฟอร์ม เวอร์ชันระบบ รุ่นโทรศัพท์ รหัสการติดตั้ง และสถานะการแนบฐานข้อมูลหรือภาพหน้าจอจะส่งโดยไม่เข้ารหัสเพื่อติดตามรายงาน และเก็บไว้ 90 วัน ข้อมูลอื่นทั้งหมดเข้ารหัสบนโทรศัพท์ก่อนส่ง มีเพียงผู้ดูแลที่อ่านได้ และลบหลัง 30 วัน หรือ 14 วันหากแนบฐานข้อมูล ส่วน “แชร์ในเครื่อง” ต่างกัน ไฟล์ ZIP ที่ส่งให้หน้าต่างแชร์ไม่เข้ารหัส",
+  "reportIncludedNote": "ไม่มีการอัปโหลดข้อมูล “แชร์ในเครื่อง” จะสร้างไฟล์ ZIP ที่ไม่ได้เข้ารหัสและส่งให้เมนูแชร์",
   "@reportIncludedNote": {
     "description": "Issue report: note under the file list."
   },
@@ -15077,7 +15077,7 @@
   "@reportFullDatabaseRow": {
     "description": "Issue report: switch to put the whole database in the locally shared file. Off by default; never uploaded."
   },
-  "reportFullDatabaseWarning": "ประวัติสุขภาพทั้งหมดของคุณ รวมเฉพาะในไฟล์ที่สร้างด้วย “แชร์ในเครื่อง” ไม่ส่งไปเซิร์ฟเวอร์ของเรา",
+  "reportFullDatabaseWarning": "ประวัติสุขภาพทั้งหมดของคุณ",
   "@reportFullDatabaseWarning": {
     "description": "Issue report: plain line under the full database switch."
   },
@@ -15658,8 +15658,8 @@
   "bandFirmwareLabel": "เฟิร์มแวร์ของสายรัด",
   "bandFirmwareUnavailable": "ไม่พร้อมใช้งาน",
   "whoopFirmwareWarningTitle": "ผู้ใช้ WHOOP: อย่าเชื่อมต่อกับแอป WHOOP อีก",
-  "whoopFirmwareWarningAction": "หากคุณใช้ OpenStrap หรือแอปโอเพนซอร์สอื่น หรือวางแผนจะเปลี่ยนไปใช้ในภายหลัง อย่าเชื่อมต่อสายรัดกับแอป WHOOP อย่างเป็นทางการอีก แอปอาจติดตั้งอัปเดตเฟิร์มแวร์โดยอัตโนมัติ ให้ถอนการติดตั้งหรือปิดใช้งานแอป WHOOP เพื่อไม่ให้แอปอัปเดตสายรัดของคุณ",
-  "whoopFirmwareWarningDetails": "มีรายงานเกี่ยวกับเฟิร์มแวร์ WHOOP 5.0 / MG เวอร์ชัน 50.43.1.0 และ 50.43.2.0 ว่าเข้าถึงข้อมูลไม่ได้ Bluetooth อาจยังเชื่อมต่อได้ OpenStrap ไม่สามารถออกโทเค็นสมาชิกที่ WHOOP ลงนามซึ่งจำเป็นต่อการปลดล็อกสายรัดที่ได้รับผลกระทบ เรากำลังหาทางแก้ไข แต่ยังไม่มีวิธีแก้ในตอนนี้",
+  "whoopFirmwareWarningAction": "หากคุณใช้ Pulseband หรือแอปโอเพนซอร์สอื่น หรือวางแผนจะเปลี่ยนไปใช้ในภายหลัง อย่าเชื่อมต่อสายรัดกับแอป WHOOP อย่างเป็นทางการอีก แอปอาจติดตั้งอัปเดตเฟิร์มแวร์โดยอัตโนมัติ ให้ถอนการติดตั้งหรือปิดใช้งานแอป WHOOP เพื่อไม่ให้แอปอัปเดตสายรัดของคุณ",
+  "whoopFirmwareWarningDetails": "มีรายงานเกี่ยวกับเฟิร์มแวร์ WHOOP 5.0 / MG เวอร์ชัน 50.43.1.0 และ 50.43.2.0 ว่าเข้าถึงข้อมูลไม่ได้ Bluetooth อาจยังเชื่อมต่อได้ Pulseband ไม่สามารถออกโทเค็นสมาชิกที่ WHOOP ลงนามซึ่งจำเป็นต่อการปลดล็อกสายรัดที่ได้รับผลกระทบ เรากำลังหาทางแก้ไข แต่ยังไม่มีวิธีแก้ในตอนนี้",
   "napAutoLogTitle": "บันทึกการงีบที่ชัดเจนโดยอัตโนมัติ",
   "napAutoLogSub": "การงีบที่ตรวจพบและมีหลักฐานชัดเจนจะถูกเพิ่มโดยไม่ถาม คุณยังแก้ไขหรือลบได้",
   "napAutoLogSaveFailed": "บันทึกการตั้งค่าไม่สำเร็จ ลองอีกครั้ง",
@@ -15673,7 +15673,7 @@
     }
   },
   "bandStatusFirmwareLockedTitle": "เฟิร์มแวร์ของสายรัดน่าจะกำลังกักข้อมูลไว้",
-  "bandStatusFirmwareLockedReason": "สายรัดนี้ใช้เฟิร์มแวร์ WHOOP 50.43/50.44 ซึ่งอาจเชื่อมต่อและตอบสนองแอปได้ แต่อาจไม่ส่งข้อมูลที่บันทึกไว้หรืออัตราการเต้นของหัวใจแบบสด จนกว่าจะมีโทเค็นสมาชิกที่ WHOOP ลงนามอยู่บนสายรัด นี่อาจเป็นสาเหตุหนึ่งที่ไม่มีข้อมูลเข้ามา OpenStrap ไม่สามารถออกโทเค็นนั้นได้ ข้อมูลทั้งหมดที่บันทึกไว้ที่นี่แล้วยังปลอดภัย",
+  "bandStatusFirmwareLockedReason": "สายรัดนี้ใช้เฟิร์มแวร์ WHOOP 50.43/50.44 ซึ่งอาจเชื่อมต่อและตอบสนองแอปได้ แต่อาจไม่ส่งข้อมูลที่บันทึกไว้หรืออัตราการเต้นของหัวใจแบบสด จนกว่าจะมีโทเค็นสมาชิกที่ WHOOP ลงนามอยู่บนสายรัด นี่อาจเป็นสาเหตุหนึ่งที่ไม่มีข้อมูลเข้ามา Pulseband ไม่สามารถออกโทเค็นนั้นได้ ข้อมูลทั้งหมดที่บันทึกไว้ที่นี่แล้วยังปลอดภัย",
   "bandStatusFirmwareLockedFix": "หากเป็นที่เฟิร์มแวร์ แอปแก้ไขเรื่องนี้ไม่ได้ และข้อความนี้จะหายไปเองเมื่อสายรัดส่งข้อมูลที่บันทึกไว้อีกครั้ง",
   "pairResetWhoop5Step1": "ถอดสายรัดออกจากข้อมือ แล้วรอจนไฟสีเขียวดับ",
   "@pairResetWhoop5Step1": {
@@ -16363,7 +16363,7 @@
   "helpAllGuides": "คู่มือทั้งหมด",
   "helpTopicEmpty": "ยังไม่มีคู่มือสำหรับแท็บนี้",
   "importSourceEncryptedBackup": "ข้อมูลสำรองที่เข้ารหัส",
-  "importSourceOpenStrapBackup": "ข้อมูลสำรอง OpenStrap",
+  "importSourceOpenStrapBackup": "ข้อมูลสำรอง Pulseband",
   "importSourceRawSensor": "ไฟล์ส่งออกข้อมูลดิบจากเซ็นเซอร์",
   "importSourceVendorCsv": "ไฟล์ CSV ที่ส่งออกจากผู้ผลิต",
   "importSourceJournalCsv": "CSV บันทึกประจำวัน",
@@ -16428,7 +16428,7 @@
       }
     }
   },
-  "notifSyncStaleBody": "ไม่มีข้อมูลใหม่มาประมาณ {hours} ชั่วโมงแล้ว เปิด OpenStrap เพื่อเชื่อมต่อใหม่ การซิงค์เบื้องหลังอาจหยุดทำงาน",
+  "notifSyncStaleBody": "ไม่มีข้อมูลใหม่มาประมาณ {hours} ชั่วโมงแล้ว เปิด Pulseband เพื่อเชื่อมต่อใหม่ การซิงค์เบื้องหลังอาจหยุดทำงาน",
   "@notifSyncStaleBody": {
     "description": "OS notification body when the band has not synced for several hours.",
     "placeholders": {
@@ -16736,7 +16736,7 @@
   "profileSettingsAnalytics": "การวิเคราะห์",
   "profileSettingsAnalyticsSub": "ระยะการนอน ก้าวเดิน การวิเคราะห์ใหม่",
   "profileSettingsDataSub": "ส่งออก สำรองข้อมูล นำเข้า",
-  "profileSettingsPrivacySub": "รายงานข้อขัดข้อง การค้นหาบาร์โค้ด การอัปเดต",
+  "profileSettingsPrivacySub": "การค้นหาบาร์โค้ด การอัปเดต",
   "profileDevModeOn": "เปิดโหมดนักพัฒนาแล้ว อยู่ที่ {settings} › {advanced}",
   "dataBackupTitle": "สำรองข้อมูล",
   "dataImportTitle": "นำเข้า",
@@ -16984,7 +16984,7 @@
   "devicesPhoneCountingBodyVitals": "โทรศัพท์นับได้เฉพาะก้าว จับคู่สายรัดเพื่อดูอัตราการเต้นหัวใจ การนอน และอุณหภูมิ",
   "advancedIntroVitals": "มุมมองเพื่อการศึกษาจากข้อมูลเดิม ข้อมูลที่นี่ไม่เปลี่ยนค่าที่วัดได้ของคุณ",
   "notifMorningBriefVitalsBody": "แตะเพื่อดูการนอนและสัญญาณชีพช่วงกลางคืนเมื่อคืนเทียบกับปกติ",
-  "notifJournalVitalsBody": "จดบันทึกสักนาทีคืนนี้ช่วยให้ OpenStrap เห็นรูปแบบในสัญญาณชีพของคุณ",
+  "notifJournalVitalsBody": "จดบันทึกสักนาทีคืนนี้ช่วยให้ Pulseband เห็นรูปแบบในสัญญาณชีพของคุณ",
   "notifWindDownVitalsBody": "ถึงเวลาเริ่มผ่อนคลายก่อนนอนแล้ว",
   "homeComparisonUnavailable": "ไม่สามารถเปรียบเทียบได้",
   "workoutNoZonesNeedAgeBody": "HR Zone ต้องใช้อายุของคุณ อัตราการเต้นหัวใจสูงสุดที่สายรัดวัดได้ หรือ Zone ที่คุณกำหนดเอง เพิ่มอายุในโปรไฟล์ หรือกำหนด Zone เองใน \"กำหนดค่าเหล่านี้อย่างไร\" เพื่อดูจำนวนนาทีในแต่ละ Zone ที่นี่",
@@ -17173,7 +17173,7 @@
   "@nudgeTelemetryTurnOffSemantics": {"description": "Screen reader label for the Turn off link on the diagnostics notice."},
   "bandNotifBuzzSubShort": "สายรัดจะสั่นเมื่อแอปด้านล่างส่งการแจ้งเตือนถึงคุณ",
   "@bandNotifBuzzSubShort": {"description": "Sub line under the relay toggle on the band notifications screen"},
-  "bandNotifPermissionBodyShort": "Android ขอสิทธิ์เข้าถึงการแจ้งเตือน เพื่อให้ OpenStrap รู้ว่าแอปใดส่งการแจ้งเตือนมา",
+  "bandNotifPermissionBodyShort": "Android ขอสิทธิ์เข้าถึงการแจ้งเตือน เพื่อให้ Pulseband รู้ว่าแอปใดส่งการแจ้งเตือนมา",
   "@bandNotifPermissionBodyShort": {"description": "Body of the permission card on the band notifications screen"},
   "dataBackupFolderReset": "ข้อมูลสำรองจะถูกเก็บในโฟลเดอร์ของแอปอีกครั้ง",
   "@dataBackupFolderReset": {"description": "Confirmation after resetting the backup folder to the default app folder."},
@@ -17329,7 +17329,7 @@
   },
   "importSettingsAlreadySetShort": "ทุกการตั้งค่าในไฟล์ถูกตั้งไว้แล้วที่นี่ จึงไม่มีการเปลี่ยนแปลง",
   "importSettingsReenterShort": "ข้อมูลการลงชื่อเข้าใช้จะไม่ถูกส่งออก จึงต้องป้อนอีกครั้งบนโทรศัพท์เครื่องนี้",
-  "importSourceOwnSheet": "สเปรดชีต OpenStrap",
+  "importSourceOwnSheet": "สเปรดชีต Pulseband",
   "importFileReadOnly": "สำเนาสเปรดชีต ซึ่งนำเข้ากลับไม่ได้ หากต้องการกู้คืน ให้นำเข้าไฟล์ส่งออกฐานข้อมูล (.db)",
   "importFileVendor": "อ่านเป็นไฟล์ส่งออกจากแอปอื่น",
   "importFileNotRecognised": "ไม่พบว่าเป็นไฟล์ส่งออกจากแอปอื่น จึงไม่ได้อ่านข้อมูลใดจากไฟล์นี้",
@@ -17473,7 +17473,7 @@
   "hueSearching": "กำลังค้นหา Hue bridge ของคุณ",
   "settingsQuietHoursRowSubHeld": "ข้ามการแจ้งเตือนในช่วงเวลานี้ แต่นาฬิกาปลุกและการเตือนกินยาที่เปิดไว้ยังแจ้งเตือนตามปกติ",
   "settingsBuzzFromShortcutAndroidSteps": "ส่ง broadcast wtf.openstrap.openstrap_edge.BUZZ_STRAP โดยตั้ง Package เป็น wtf.openstrap.openstrap_edge และใส่โทเค็นนี้เป็น string extra ชื่อ “token” หากขาดอย่างใดอย่างหนึ่งจะไม่มีอะไรเกิดขึ้น",
-  "settingsBuzzFromShortcutIosSteps": "ในแอปคำสั่งลัด เพิ่มการทำงาน “Buzz Band” สายรัดจะสั่นเมื่อ Edge เชื่อมต่ออยู่เท่านั้น",
+  "settingsBuzzFromShortcutIosSteps": "ในแอปคำสั่งลัด เพิ่มการทำงาน “Buzz Band” สายรัดจะสั่นเมื่อ Pulseband เชื่อมต่ออยู่เท่านั้น",
   "coachBriefingNumbersSub": "ตัวเลขที่ใช้เขียนสรุปแต่ละฉบับ",
   "coachCloudSentNote": "คำถาม บันทึกของคุณ และแถวข้อมูลที่โค้ชอ่านจะถูกส่งไปยังปลายทางนี้",
   "coachChatgptDataNote": "คำถามของคุณและแถวข้อมูลที่โค้ชอ่านจะถูกส่งไปยัง OpenAI ภายใต้บัญชี ChatGPT ของคุณ ซึ่งการควบคุมข้อมูลของ ChatGPT รวมถึงการฝึกโมเดล อาจมีผล ตรวจสอบได้ในการตั้งค่า ChatGPT",

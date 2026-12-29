@@ -35,7 +35,7 @@ void main() {
         .widgetList<Section>(find.byType(Section))
         .map((s) => s.title)
         .toList();
-    expect(titles, ['Profile', 'Settings', 'Community', 'About']);
+    expect(titles, ['Profile', 'Settings', 'About']);
     final settingsRows = t
         .widgetList<SetRow>(find.byType(SetRow))
         .map((r) => r.title)
@@ -64,14 +64,13 @@ void main() {
 
   testWidgets('rows that leave the app end in an up-right arrow', (t) async {
     await _pump(t, const ProfileHomeView(version: '1.0 (1)'));
-    for (final title in ['GitHub', 'Reddit', 'Discord', 'Sponsor',
-        'Notices and licences']) {
+    for (final title in ['Based on OpenStrap', 'Notices and licences']) {
       expect(_row(t, title).external, isTrue, reason: title);
     }
     for (final title in ['My devices', 'Edit profile', 'Help']) {
       expect(_row(t, title).external, isFalse, reason: title);
     }
-    expect(find.byIcon(LucideIcons.arrowUpRight), findsNWidgets(5));
+    expect(find.byIcon(LucideIcons.arrowUpRight), findsNWidgets(2));
   });
 
   testWidgets('Data & storage: export, backup, import, storage, reset',

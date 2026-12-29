@@ -35,15 +35,21 @@ const String kKindDiastolic = 'bp_diastolic';
 const String kKindGlucose = 'glucose';
 const String kKindBodyTemp = 'body_temp';
 
+/// A blood-oxygen reading from a device that has the sensor for it (a finger
+/// oximeter, a watch). Named apart from the app's own `spo2` series on
+/// purpose: that one is a wearable's nightly average, and the two never mix.
+const String kKindBloodOxygen = 'spo2_device';
+
 const Map<HealthDataType, String> kImportedKinds = {
   HealthDataType.BLOOD_PRESSURE_SYSTOLIC: kKindSystolic,
   HealthDataType.BLOOD_PRESSURE_DIASTOLIC: kKindDiastolic,
   HealthDataType.BLOOD_GLUCOSE: kKindGlucose,
   HealthDataType.BODY_TEMPERATURE: kKindBodyTemp,
+  HealthDataType.BLOOD_OXYGEN: kKindBloodOxygen,
 };
 
 /// Plausibility bounds per kind, in the plugin's canonical unit (mmHg, mg/dL,
-/// °C). A reading outside these is a bad record — a cuff error code, a stuck
+/// °C), and percent for blood oxygen. A reading outside these is a bad record — a cuff error code, a stuck
 /// sensor, a unit mix-up — and it is DROPPED rather than clamped: a clamped
 /// reading is a fabricated one, and this is a table of other people's
 /// measurements where we have no standing to invent anything.
@@ -52,6 +58,7 @@ const Map<String, (double, double)> kImportedBounds = {
   kKindDiastolic: (20, 200),
   kKindGlucose: (10, 1000),
   kKindBodyTemp: (25, 45),
+  kKindBloodOxygen: (50, 100),
 };
 
 /// Turn raw health-store points into `imported_measurement` rows, dropping
@@ -72,7 +79,13 @@ List<Map<String, Object?>> rowsFrom(List<HealthDataPoint> points) {
     if (kind == null) continue;
     final v = p.value;
     if (v is! NumericHealthValue) continue;
-    final value = v.numericValue.toDouble();
+    var value = v.numericValue.toDouble();
+    // HealthKit's percent is a fraction (0.97); other stores say 97. No real
+    // blood oxygen is 1 % or less, so the two cannot be confused. Rounded to
+    // one decimal so 0.57 does not become 56.99999999999999.
+    if (kind == kKindBloodOxygen && value <= 1) {
+      value = (value * 1000).round() / 10;
+    }
     final bounds = kImportedBounds[kind];
     if (bounds != null && (value < bounds.$1 || value > bounds.$2)) continue;
     // A record with no uuid cannot be updated or deduplicated later, and the
@@ -113,14 +126,21 @@ class ImportedMeasurementImporter {
     HealthDataType.BODY_TEMPERATURE,
   ];
 
+  /// Blood oxygen is asked for on Apple only: Android needs its own Health
+  /// Connect permission in the manifest, and asking without it would fail the
+  /// whole request, cuff readings included.
+  List<HealthDataType> get readTypes =>
+      [...types, if (_isApple) HealthDataType.BLOOD_OXYGEN];
+
   /// READ only. This app writes none of these and never will.
   Future<bool> requestPermission() async {
     try {
       await _health.configure();
-      final perms = [for (final _ in types) HealthDataAccess.READ];
-      final already = await _health.hasPermissions(types, permissions: perms);
+      final asked = readTypes;
+      final perms = [for (final _ in asked) HealthDataAccess.READ];
+      final already = await _health.hasPermissions(asked, permissions: perms);
       if (already == true) return true;
-      return await _health.requestAuthorization(types, permissions: perms);
+      return await _health.requestAuthorization(asked, permissions: perms);
     } catch (e) {
       debugPrint('[imported_measurement] permission: $e');
       return false;
@@ -142,7 +162,7 @@ class ImportedMeasurementImporter {
         : end.subtract(const Duration(days: 30));
     await _health.configure();
     final points = await _health.getHealthDataFromTypes(
-      types: types,
+      types: readTypes,
       startTime: start,
       endTime: end,
     );

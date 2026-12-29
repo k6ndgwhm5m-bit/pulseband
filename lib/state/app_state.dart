@@ -1550,9 +1550,8 @@ class AppState extends ChangeNotifier {
         deviceId = const Uuid().v4();
         await prefs.setString(_kDeviceId, deviceId);
       }
-      // Diagnostics are ON unless the user switched them off; Home shows a
-      // one-time notice (TelemetryNotice). Health-data sharing stays default OFF.
-      telemetryConsent = prefs.getBool(_kTelemetryConsent) ?? true;
+      // Diagnostics and health-data sharing are both OFF unless switched on.
+      telemetryConsent = prefs.getBool(_kTelemetryConsent) ?? false;
       healthShareConsent = prefs.getBool(_kHealthShareConsent) ?? false;
       CompanionClient.overrideUrl = prefs.getString(_kCompanionUrl);
 
@@ -1641,7 +1640,7 @@ class AppState extends ChangeNotifier {
         await prefs.setBool(_kConsentChosen, true);
     notifyListeners();
     // Collection is already switched as asked above; a rejected write must not
-    // look like a saved choice (the absent key means ON after a restart).
+    // look like a saved choice (the absent key means OFF after a restart).
     if (!saved) throw StateError('telemetry consent was not saved');
     // Flush only after the terms version is learned, so the first batch is
     // stamped with the live version, not the compiled-in placeholder.

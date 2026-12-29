@@ -167,7 +167,7 @@ class BandNotificationsView extends StatelessWidget {
                       l?.bandNotifPermissionTitle ??
                           'Android needs to let us see notifications',
                       l?.bandNotifPermissionBodyShort ??
-                          'Android asks for notification access so OpenStrap can '
+                          'Android asks for notification access so Pulseband can '
                               'tell which app notified you.',
                       fix: l?.bandNotifGrantAccess ?? 'Grant notification access',
                       icon: LucideIcons.shieldCheck,

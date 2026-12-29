@@ -35,6 +35,7 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before || 'origin/main' }}
         run: |
           file=test/guards/loading_baseline.txt
+          case "$BASE" in 0000000*) echo "First push: nothing to compare"; exit 0 ;; esac
           git rev-parse --verify "$BASE^{commit}"
           if git cat-file -e "$BASE:$file" 2>/dev/null; then
             git show "$BASE:$file" | LC_ALL=C sort > "$RUNNER_TEMP/loading-base"

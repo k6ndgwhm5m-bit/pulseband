@@ -1,0 +1,92 @@
+# Builds an installable iPhone app on GitHub's Macs, so no Xcode is needed at
+# home. Run it from the Actions tab, then download "pulseband-iphone" from the
+# finished run and install it as INSTALL.md describes. Needs no secrets and
+# publishes nothing.
+name: iPhone app
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iphone-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Same image and Flutter as the upstream release build (build.yml).
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Select the newest Xcode
+        run: |
+          pick=$(for x in /Applications/Xcode*.app; do
+            v=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' \
+              "$x/Contents/Info.plist" 2>/dev/null) && echo "$v $x"
+          done | sort -V | tail -1)
+          sudo xcode-select -s "${pick#* }/Contents/Developer"
+          xcodebuild -version
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.6'
+          cache: true
+
+      - name: Write .env
+        run: |
+          echo "COMPANION_URL=" > .env
+          echo "ENABLE_HEALTH_DATA_CONTRIBUTION=false" >> .env
+
+      - name: Install flutterfire (an Xcode build phase calls it)
+        run: dart pub global activate flutterfire_cli 1.4.0
+
+      - run: flutter pub get
+
+      - name: Build
+        run: flutter build ios --release --no-codesign --dart-define-from-file=.env
+
+      # The Watch app can't be re-signed by a sideloading tool and would make
+      # the whole install fail.
+      - name: Remove the Watch app
+        run: rm -rf build/ios/iphoneos/Runner.app/Watch
+
+      # An unsigned app does not say which permissions it needs. An ad-hoc
+      # signature records them (Apple Health, the shared app group), so the
+      # sideloading tool can read them when it signs with your Apple ID.
+      - name: Record the permissions the app needs
+        run: |
+          set -euo pipefail
+          app=build/ios/iphoneos/Runner.app
+          group=$(sed -n 's/^APP_GROUP_IDENTIFIER *= *//p' ios/Config/Signing.defaults.xcconfig)
+          test -n "$group"
+          sed "s/\$(APP_GROUP_IDENTIFIER)/$group/" ios/Runner/Runner.entitlements > "$RUNNER_TEMP/app.plist"
+          sed "s/\$(APP_GROUP_IDENTIFIER)/$group/" ios/OpenStrapWidgetExtension.entitlements > "$RUNNER_TEMP/widget.plist"
+          find "$app" \( -name '*.framework' -o -name '*.dylib' \) -print0 |
+            while IFS= read -r -d '' f; do codesign -f -s - "$f"; done
+          for x in "$app"/PlugIns/*.appex; do
+            [ -e "$x" ] || continue
+            codesign -f -s - --entitlements "$RUNNER_TEMP/widget.plist" "$x"
+          done
+          codesign -f -s - --entitlements "$RUNNER_TEMP/app.plist" "$app"
+          codesign --verify --deep --strict "$app"
+          codesign -d --entitlements - --xml "$app" 2>/dev/null | grep -q com.apple.developer.healthkit
+
+      - name: Package
+        run: |
+          cd build/ios/iphoneos
+          mkdir -p Payload
+          cp -R Runner.app Payload/Runner.app
+          zip -qr -y "$GITHUB_WORKSPACE/Pulseband.ipa" Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pulseband-iphone
+          path: Pulseband.ipa
+          if-no-files-found: error
+          retention-days: 14

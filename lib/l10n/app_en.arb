@@ -10,11 +10,11 @@
   "@whoopFirmwareWarningTitle": {
     "description": "Prominent WHOOP firmware warning shared by connection and pairing screens."
   },
-  "whoopFirmwareWarningAction": "If you use OpenStrap or another open-source app, or plan to switch to one later, do not connect your band to the official WHOOP app again. It can install firmware updates automatically. Uninstall or disable the WHOOP app to prevent it from updating your band.",
+  "whoopFirmwareWarningAction": "If you use Pulseband or another open-source app, or plan to switch to one later, do not connect your band to the official WHOOP app again. It can install firmware updates automatically. Uninstall or disable the WHOOP app to prevent it from updating your band.",
   "@whoopFirmwareWarningAction": {
     "description": "Prominent WHOOP firmware warning shared by connection and pairing screens."
   },
-  "whoopFirmwareWarningDetails": "Reports on WHOOP 5.0 / MG firmware 50.43.1.0 and 50.43.2.0 describe blocked data access. Bluetooth may still connect. OpenStrap cannot issue the WHOOP-signed membership token needed to unlock affected bands. We are working on a solution, but no fix is available yet.",
+  "whoopFirmwareWarningDetails": "Reports on WHOOP 5.0 / MG firmware 50.43.1.0 and 50.43.2.0 describe blocked data access. Bluetooth may still connect. Pulseband cannot issue the WHOOP-signed membership token needed to unlock affected bands. We are working on a solution, but no fix is available yet.",
   "@whoopFirmwareWarningDetails": {
     "description": "Prominent WHOOP firmware warning shared by connection and pairing screens."
   },
@@ -50,7 +50,7 @@
   "@coachChatgptSignedOut": {
     "description": "Coach, ChatGPT sign-in: shown while signing in or out with ChatGPT."
   },
-  "coachChatgptSignOutUnconfirmed": "Signed out here, but ChatGPT did not confirm it. You can also disconnect OpenStrap in ChatGPT settings.",
+  "coachChatgptSignOutUnconfirmed": "Signed out here, but ChatGPT did not confirm it. You can also disconnect Pulseband in ChatGPT settings.",
   "@coachChatgptSignOutUnconfirmed": {
     "description": "Coach, ChatGPT sign-in: shown while signing in or out with ChatGPT."
   },
@@ -78,7 +78,7 @@
   "@coachChatgptNotAllowedTitle": {
     "description": "Coach, ChatGPT sign-in: shown while signing in or out with ChatGPT."
   },
-  "coachChatgptBlurb": "Complete eligible AI requests in this app with usage included in your ChatGPT plan or credits balance. OpenStrap never charges for this.",
+  "coachChatgptBlurb": "Complete eligible AI requests in this app with usage included in your ChatGPT plan or credits balance. Pulseband never charges for this.",
   "@coachChatgptBlurb": {
     "description": "Coach, ChatGPT sign-in: shown while signing in or out with ChatGPT."
   },
@@ -1104,7 +1104,7 @@
   "@devicesInstallImageSub": {
     "description": "Row sub: the user takes the risk."
   },
-  "flashWarning": "Installing an image you supply yourself can permanently damage your strap, void its warranty and stop it working. It cannot be undone from this app. OpenStrap does not provide, review or endorse any image, and OpenStrap and its contributors accept no responsibility or liability for any loss or damage. You do this entirely at your own risk.",
+  "flashWarning": "Installing an image you supply yourself can permanently damage your strap, void its warranty and stop it working. It cannot be undone from this app. Pulseband does not provide, review or endorse any image, and Pulseband and its contributors accept no responsibility or liability for any loss or damage. You do this entirely at your own risk.",
   "@flashWarning": {
     "description": "Install-an-image screen (WHOOP 5): Warning"
   },
@@ -9248,7 +9248,7 @@
   "@workoutFetchNowLabel": {
     "description": "Semantic label on the manual refresh icon"
   },
-  "workoutImportDenied": "Allow OpenStrap to read workouts in {storeName}, then tap refresh.",
+  "workoutImportDenied": "Allow Pulseband to read workouts in {storeName}, then tap refresh.",
   "@workoutImportDenied": {
     "description": "Import status note when the health store denies permission",
     "placeholders": {
@@ -9257,7 +9257,7 @@
       }
     }
   },
-  "workoutImportEmpty": "No workouts found in {storeName}. If you expected some, check that OpenStrap is allowed to read them.",
+  "workoutImportEmpty": "No workouts found in {storeName}. If you expected some, check that Pulseband is allowed to read them.",
   "@workoutImportEmpty": {
     "description": "Import status note when the health store has nothing to sync",
     "placeholders": {
@@ -9392,7 +9392,7 @@
       }
     }
   },
-  "workoutDeleteBodyOwn": "It disappears from OpenStrap. A copy in {storeName}, if there is one, stays where it is.",
+  "workoutDeleteBodyOwn": "It disappears from Pulseband. A copy in {storeName}, if there is one, stays where it is.",
   "@workoutDeleteBodyOwn": {
     "description": "Confirm-delete dialog body for a session this band recorded",
     "placeholders": {
@@ -9401,7 +9401,7 @@
       }
     }
   },
-  "workoutDeleteBodyImported": "It disappears from OpenStrap and will not be re-imported. The original in {storeName} stays.",
+  "workoutDeleteBodyImported": "It disappears from Pulseband and will not be re-imported. The original in {storeName} stays.",
   "@workoutDeleteBodyImported": {
     "description": "Confirm-delete dialog body for an imported session",
     "placeholders": {
@@ -11334,7 +11334,7 @@
   "@settingsResetPairingKeyWarning": {
     "description": "Warning after reset when a sensor pairing key could not be removed from secure storage"
   },
-  "settingsResetChatGptWarning": "App data deleted, but the ChatGPT sign-in may not be fully removed. Disconnect OpenStrap in ChatGPT settings to make sure its access is revoked. Deleting everything again only retries removing what is left on this device.",
+  "settingsResetChatGptWarning": "App data deleted, but the ChatGPT sign-in may not be fully removed. Disconnect Pulseband in ChatGPT settings to make sure its access is revoked. Deleting everything again only retries removing what is left on this device.",
   "@settingsResetChatGptWarning": {
     "description": "Warning after reset when the ChatGPT sign-in may not have been revoked or removed from secure storage"
   },
@@ -11567,7 +11567,7 @@
   "@settingsAppLockSaveFailed": {
     "description": "Snackbar when the app lock choice could not be saved."
   },
-  "appLockReason": "Unlock OpenStrap",
+  "appLockReason": "Unlock Pulseband",
   "@appLockReason": {
     "description": "Reason line shown in the system Face ID / fingerprint / passcode prompt"
   },
@@ -11970,11 +11970,11 @@
   "@bandStatusBluetoothDeniedTitle": {
     "description": "BandStatus card title: app-level Bluetooth permission denied"
   },
-  "bandStatusBluetoothDeniedReason": "The phone isn’t letting OpenStrap use Bluetooth, so nothing can connect. Allow Bluetooth for OpenStrap in your phone’s settings.",
+  "bandStatusBluetoothDeniedReason": "The phone isn’t letting Pulseband use Bluetooth, so nothing can connect. Allow Bluetooth for Pulseband in your phone’s settings.",
   "@bandStatusBluetoothDeniedReason": {
     "description": "BandStatus card body: app-level Bluetooth permission denied"
   },
-  "bandStatusBluetoothDeniedFix": "Open Settings → OpenStrap and allow Bluetooth",
+  "bandStatusBluetoothDeniedFix": "Open Settings → Pulseband and allow Bluetooth",
   "@bandStatusBluetoothDeniedFix": {
     "description": "BandStatus fix action: app-level Bluetooth permission denied"
   },
@@ -13452,7 +13452,7 @@
   "@supplementALowConfidenceOverlayA9fbabe": {
     "description": "Presentation-only text for existing interface, exports or notifications."
   },
-  "supplementAMinuteOfNotesTonightac2cf6": "A minute of notes tonight teaches OpenStrap what actually moves your recovery.",
+  "supplementAMinuteOfNotesTonightac2cf6": "A minute of notes tonight teaches Pulseband what actually moves your recovery.",
   "@supplementAMinuteOfNotesTonightac2cf6": {
     "description": "Presentation-only text for existing interface, exports or notifications."
   },
@@ -14301,7 +14301,7 @@
   "@supplementG54fd17": {
     "description": "Presentation-only text for existing interface, exports or notifications."
   },
-  "supplementIOSCanOnlyShowThe2139b2": "iOS shows the pairing sheet only before the app has used Bluetooth. Close OpenStrap completely, then reopen it to see the sheet.",
+  "supplementIOSCanOnlyShowThe2139b2": "iOS shows the pairing sheet only before the app has used Bluetooth. Close Pulseband completely, then reopen it to see the sheet.",
   "@supplementIOSCanOnlyShowThe2139b2": {
     "description": "Presentation-only text for existing interface, exports or notifications."
   },
@@ -15154,7 +15154,7 @@
   "@devicePickerBlurbMiscale2": {
     "description": "Device picker blurb under this device category."
   },
-  "iosUninstallUnpairsWarning": "On iOS, deleting OpenStrap also unpairs every band and sensor paired here from the phone, so other apps, including the maker's own, lose them too.",
+  "iosUninstallUnpairsWarning": "On iOS, deleting Pulseband also unpairs every band and sensor paired here from the phone, so other apps, including the maker's own, lose them too.",
   "@iosUninstallUnpairsWarning": {
     "description": "iOS only: AccessorySetupKit pairings are removed by iOS for all apps when OpenStrap is deleted."
   },
@@ -15701,7 +15701,7 @@
   "@reportDatabaseRow": {
     "description": "Issue report: switch to attach the database. Off by default."
   },
-  "reportDatabaseWarning": "Your sleep, heart rate and other health data from the last 14 days (fewer days of second-by-second data if the ticket would be too big), plus your daily scores and settings. It goes only if this is on, and the server deletes it after 14 days. A ticket with health data can be up to 95 MB, so use Wi-Fi if you can.",
+  "reportDatabaseWarning": "The last 14 days of sleep, heart rate and other health data, plus your daily scores and settings.",
   "@reportDatabaseWarning": {
     "description": "Issue report: plain warning under the database switch."
   },
@@ -15709,7 +15709,7 @@
   "@reportIncludedGroup": {
     "description": "Issue report: heading over the list of files in the report."
   },
-  "reportIncludedNote": "The category, title, description, app version, platform, system version, phone model, install ID, and whether a database or screenshot is attached travel unencrypted so we can track the report, and are kept for 90 days. Everything else is encrypted on this phone before it leaves, so only the maintainers can read it, and is deleted after 30 days, or after 14 days if your database is attached. “Share locally” is different: the ZIP it hands to the share sheet is not encrypted.",
+  "reportIncludedNote": "Nothing is uploaded. “Share locally” builds a ZIP, not encrypted, and hands it to the share sheet.",
   "@reportIncludedNote": {
     "description": "Issue report: note under the file list."
   },
@@ -15757,7 +15757,7 @@
   "@reportFullDatabaseRow": {
     "description": "Issue report: switch to put the whole database in the locally shared file. Off by default; never uploaded."
   },
-  "reportFullDatabaseWarning": "Your whole health record. It only goes in the file Share locally makes, never to our server.",
+  "reportFullDatabaseWarning": "Your whole health record.",
   "@reportFullDatabaseWarning": {
     "description": "Issue report: plain line under the full database switch."
   },
@@ -16165,7 +16165,7 @@
       }
     }
   },
-  "notifSyncStaleBody": "No new data for about {hours} hours. Open OpenStrap to reconnect — background sync may have stalled.",
+  "notifSyncStaleBody": "No new data for about {hours} hours. Open Pulseband to reconnect — background sync may have stalled.",
   "@notifSyncStaleBody": {
     "description": "OS notification body when the band has not synced for several hours.",
     "placeholders": {
@@ -16898,7 +16898,7 @@
   "@bandStatusFirmwareLockedTitle": {
     "description": "BandStatus card title: band firmware 50.43 withholds all data until a WHOOP membership token is on it"
   },
-  "bandStatusFirmwareLockedReason": "This band runs WHOOP firmware 50.43/50.44, which can connect and answer the app but send no recordings or live heart rate until a WHOOP-signed membership token is on it. That is one possible reason no data is arriving. OpenStrap cannot issue that token. Everything already saved here is safe.",
+  "bandStatusFirmwareLockedReason": "This band runs WHOOP firmware 50.43/50.44, which can connect and answer the app but send no recordings or live heart rate until a WHOOP-signed membership token is on it. That is one possible reason no data is arriving. Pulseband cannot issue that token. Everything already saved here is safe.",
   "@bandStatusFirmwareLockedReason": {
     "description": "BandStatus card body: band firmware 50.43 withholds all data until a WHOOP membership token is on it"
   },
@@ -18259,7 +18259,7 @@
     "description": "Subtitle of the Analytics row in Profile > Settings."
   },
   "profileSettingsDataSub": "Export, backup, import",
-  "profileSettingsPrivacySub": "Crash reports, barcode lookups, updates",
+  "profileSettingsPrivacySub": "Barcode lookups, updates",
   "profileDevModeOn": "Developer mode on. It is under {settings} › {advanced}",
   "@profileDevModeOn": {
     "placeholders": {
@@ -18729,7 +18729,7 @@
   "@notifMorningBriefVitalsBody": {
     "description": "Morning briefing reminder body in Vitals only."
   },
-  "notifJournalVitalsBody": "A minute of notes tonight helps OpenStrap spot patterns in your vitals.",
+  "notifJournalVitalsBody": "A minute of notes tonight helps Pulseband spot patterns in your vitals.",
   "@notifJournalVitalsBody": {
     "description": "Journal reminder body in Vitals only."
   },
@@ -19246,7 +19246,7 @@
   "@bandNotifBuzzSubShort": {
     "description": "Sub line under the relay toggle on the band notifications screen"
   },
-  "bandNotifPermissionBodyShort": "Android asks for notification access so OpenStrap can tell which app notified you.",
+  "bandNotifPermissionBodyShort": "Android asks for notification access so Pulseband can tell which app notified you.",
   "@bandNotifPermissionBodyShort": {
     "description": "Body of the permission card on the band notifications screen"
   },
@@ -19916,7 +19916,7 @@
   "hueSearching": "Looking for your Hue bridge.",
   "settingsQuietHoursRowSubHeld": "Skips notifications in this window. Your alarm and any medication reminders you turned on still go off",
   "settingsBuzzFromShortcutAndroidSteps": "Send the broadcast wtf.openstrap.openstrap_edge.BUZZ_STRAP with Package set to wtf.openstrap.openstrap_edge and this token as the “token” string extra. Without both, nothing happens.",
-  "settingsBuzzFromShortcutIosSteps": "In the Shortcuts app, add the “Buzz Band” action. It buzzes only while Edge is connected to the band.",
+  "settingsBuzzFromShortcutIosSteps": "In the Shortcuts app, add the “Buzz Band” action. It buzzes only while Pulseband is connected to the band.",
   "coachBriefingNumbersSub": "The numbers each briefing was written from",
   "coachCloudSentNote": "Your questions, your notes and the rows the coach reads are sent to this endpoint.",
   "coachChatgptDataNote": "Your questions and the rows the coach reads are sent to OpenAI under your ChatGPT account, where your ChatGPT data controls, including model training, may apply. Check them in ChatGPT settings.",

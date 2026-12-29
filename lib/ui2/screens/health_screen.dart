@@ -47,6 +47,7 @@ import 'advanced.dart';
 import 'air_nights.dart' show AirNightsEntryCard;
 import 'athlete_type.dart';
 import 'blood_pressure.dart' show CuffBpEntryCard;
+import 'body_signals.dart';
 import 'ecg.dart' show EcgEntryCard, pairedIsMaverickOf;
 import 'calm_breathing.dart';
 import 'compare_days.dart';
@@ -731,6 +732,10 @@ class _HealthScreenState extends State<HealthScreen> with RevisionReload {
       // inside the region a retry would mask them with it.
       if (_tab == 0 && _vDay == null && widget.data == null)
         const Fast(child: WearableCells(kHealthWearableRows)),
+      if (_tab == 0 && _vDay == null && widget.data == null) ...[
+        const SizedBox(height: S.x5),
+        BodySignals(health: d),
+      ],
       if (_tab == 0) ...[
         ..._yourDay(c),
         ..._tools(c),

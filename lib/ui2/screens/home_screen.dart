@@ -3731,7 +3731,6 @@ class _HomeScreenState extends State<HomeScreen>
         const _RecoveryStallCard(),
       ],
       if (isToday) ..._logging(c),
-      if (!bare) const CommunityNudge(),
       if (!bare) ...[
 
         // ── the rollup was withheld, not absent ──

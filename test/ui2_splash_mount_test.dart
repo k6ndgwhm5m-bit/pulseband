@@ -34,7 +34,7 @@ void main() {
       await t.pumpWidget(app(true));
       await t.pumpAndSettle();
       await t.pumpWidget(app(true));
-      expect(find.text('OpenStrap'), findsNothing);
+      expect(find.text('Pulseband'), findsNothing);
       expect(_mounts, 1);
     });
   }

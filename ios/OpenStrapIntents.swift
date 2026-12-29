@@ -58,7 +58,7 @@ enum OpenStrapShared {
   /// Recovery and Strain questions say so rather than "not scored yet".
   static var vitalsOnly: Bool { defaults()?.object(forKey: "vitals_only") as? Bool ?? false }
   static var scoresHidden: String {
-    String(localized: "Vitals only is on, so OpenStrap isn't showing scores.")
+    String(localized: "Vitals only is on, so Pulseband isn't showing scores.")
   }
   static var hrv: Int { defaults()?.object(forKey: "hrv") as? Int ?? -1 }
   static var rhr: Int { defaults()?.object(forKey: "rhr") as? Int ?? -1 }
@@ -76,7 +76,7 @@ enum OpenStrapShared {
     return f.string(from: TimeInterval(sleepMin * 60)) ?? "\(sleepMin)"
   }
   static var noData: String {
-    String(localized: "I don't have today's numbers yet. Open OpenStrap and sync your band.")
+    String(localized: "I don't have today's numbers yet. Open Pulseband and sync your band.")
   }
 
   /// What to say when the phone has today's snapshot but is holding one number
@@ -135,7 +135,7 @@ enum OpenStrapShared {
       return v
     }
     var out: [String: Any] = [
-      "source": "OpenStrap",
+      "source": "Pulseband",
       "has_data": fresh,
       "readiness": int("readiness"),
       "hrv_ms": int("hrv"),
@@ -176,7 +176,7 @@ enum OpenStrapShared {
 @available(iOS 16.0, *)
 struct RecoveryIntent: AppIntent {
   static var title: LocalizedStringResource = "Check Recovery"
-  static var description = IntentDescription("Ask OpenStrap for today's recovery.")
+  static var description = IntentDescription("Ask Pulseband for today's recovery.")
   static var openAppWhenRun = false
 
   func perform() async throws -> some IntentResult & ProvidesDialog {
@@ -198,7 +198,7 @@ struct RecoveryIntent: AppIntent {
 @available(iOS 16.0, *)
 struct StrainIntent: AppIntent {
   static var title: LocalizedStringResource = "Check Strain"
-  static var description = IntentDescription("Ask OpenStrap for today's strain.")
+  static var description = IntentDescription("Ask Pulseband for today's strain.")
   static var openAppWhenRun = false
 
   func perform() async throws -> some IntentResult & ProvidesDialog {
@@ -221,7 +221,7 @@ struct StrainIntent: AppIntent {
 @available(iOS 16.0, *)
 struct SleepIntent: AppIntent {
   static var title: LocalizedStringResource = "Check Sleep"
-  static var description = IntentDescription("Ask OpenStrap how you slept.")
+  static var description = IntentDescription("Ask Pulseband how you slept.")
   static var openAppWhenRun = false
 
   func perform() async throws -> some IntentResult & ProvidesDialog {
@@ -240,7 +240,7 @@ struct SleepIntent: AppIntent {
 struct GetNumbersIntent: AppIntent {
   static var title: LocalizedStringResource = "Get Today's Numbers"
   static var description = IntentDescription(
-    "Recovery, HRV, resting heart rate, sleep and strain from OpenStrap's latest sync, as JSON for your own Shortcuts. A number that isn't there is null.")
+    "Recovery, HRV, resting heart rate, sleep and strain from Pulseband's latest sync, as JSON for your own Shortcuts. A number that isn't there is null.")
   static var openAppWhenRun = false
 
   func perform() async throws -> some IntentResult & ReturnsValue<String> {
@@ -254,7 +254,7 @@ struct GetNumbersIntent: AppIntent {
 struct SyncDataIntent: AppIntent {
   static var title: LocalizedStringResource = "Sync Data"
   static var description = IntentDescription(
-    "Sync your paired band into Edge without opening the app. Large backlogs may need more than one run.")
+    "Sync your paired band into Pulseband without opening the app. Large backlogs may need more than one run.")
   static var openAppWhenRun = false
   static var authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
 
@@ -283,9 +283,9 @@ struct SyncDataIntent: AppIntent {
 
 @available(iOS 16.0, *)
 struct OpenEdgeAndSyncIntent: AppIntent {
-  static var title: LocalizedStringResource = "Open Edge and Sync"
+  static var title: LocalizedStringResource = "Open Pulseband and Sync"
   static var description = IntentDescription(
-    "Open Edge and sync your paired band. Use this interactive action for catch-up that needs the app in front.")
+    "Open Pulseband and sync your paired band. Use this interactive action for catch-up that needs the app in front.")
   static var openAppWhenRun = true
 
   @MainActor
@@ -303,7 +303,7 @@ struct OpenEdgeAndSyncIntent: AppIntent {
 struct BuzzBandIntent: AppIntent {
   static var title: LocalizedStringResource = "Buzz Band"
   static var description = IntentDescription(
-    "Buzz your band once over Edge's existing connection. Nothing happens if Edge isn't connected to the band at that moment.")
+    "Buzz your band once over Pulseband's existing connection. Nothing happens if Pulseband isn't connected to the band at that moment.")
   static var openAppWhenRun = false
   static var authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
 
@@ -319,7 +319,7 @@ struct BuzzBandIntent: AppIntent {
 struct StartBreathingIntent: AppIntent {
   static var title: LocalizedStringResource = "Start Breathing Session"
   static var description = IntentDescription(
-    "Start a guided resonance-breathing session in OpenStrap.")
+    "Start a guided resonance-breathing session in Pulseband.")
   static var openAppWhenRun = true
 
   func perform() async throws -> some IntentResult & ProvidesDialog {
@@ -341,7 +341,7 @@ struct StartBreathingIntent: AppIntent {
 struct EnableTomorrowAlarmIntent: AppIntent {
   static var title: LocalizedStringResource = "Enable Tomorrow's Alarm"
   static var description = IntentDescription(
-    "Turn on tomorrow's alarm at whatever time you already set for that weekday in OpenStrap.")
+    "Turn on tomorrow's alarm at whatever time you already set for that weekday in Pulseband.")
   static var openAppWhenRun = true
 
   func perform() async throws -> some IntentResult & ProvidesDialog {

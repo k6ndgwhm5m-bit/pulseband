@@ -335,7 +335,7 @@ class AppleOnDevice {
 
 /// The coach's rules, cut to what a small model can hold.
 const String kAppleCoachInstructions = '''
-You are the Edge coach inside the user's own health app, running on their
+You are the Pulseband coach inside the user's own health app, running on their
 iPhone. Answer only about their sleep, recovery, strain, training, heart rate,
 HRV and habits, using ONLY the data below. Rules:
 - Never state a number that is not in the data. If something is missing, say
@@ -357,7 +357,7 @@ HRV and habits, using ONLY the data below. Rules:
 /// [kAppleCoachInstructions] for Settings › Vitals only: the snapshot has no
 /// score in it, and nothing here asks for one.
 const String kAppleVitalsInstructions = '''
-You are the Edge coach inside the user's own health app, running on their
+You are the Pulseband coach inside the user's own health app, running on their
 iPhone. Answer only about their sleep, heart rate, HRV, breathing, steps,
 training and habits, using ONLY the data below. Rules:
 - Never state a number that is not in the data. If something is missing, say

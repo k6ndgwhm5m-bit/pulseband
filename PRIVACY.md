@@ -16,7 +16,7 @@ Your health information is processed and stored entirely on your device. We do
 not upload it, we do not operate a backend that receives it, and we never see
 it — *unless you explicitly switch on health data contribution, or separately
 enable AI Coach or Health app integration, described below, which send specific
-data to services you configure, or attach your database to an issue report.*
+data to services you configure.*
 
 Health data contribution is **off by default**, and it is off unless you turn
 it on yourself in Settings › Privacy › "Contribute my health data". When it is
@@ -36,47 +36,15 @@ An independent developer can enable it in their *own*, separately-built copy
 pointed at a backend of their own choosing. That is their software and their
 responsibility; it is not covered by this policy.
 
-**Anonymous diagnostics**
-Aside from the optional, user-initiated things described here and the live
-workout map's tile requests to CARTO (described below), the App sends
-basic crash/error and performance monitoring off your device, via Firebase
-(Google) — Crashlytics, Performance Monitoring, and Analytics. This is **off by
-default**: nothing is collected until you turn it on in Settings › Privacy ›
-"Crash reports", and turning it back off stops any further collection
-immediately. It never includes your health data — only crash reports, basic
-device info (OS/model/app version), your phone's and band's battery level,
-whether the band is connected, and coarse performance timing. It does not
-include the band's serial number or any other hardware identifier. This data is
-handled under Firebase's own privacy and security practices, not a system we
-built or operate ourselves — see Google's Firebase privacy & security
-documentation: https://firebase.google.com/support/privacy.
+**No diagnostics**
+This build sends no crash reports, usage counts or performance data anywhere.
 
 **Issue reports**
-Settings › Privacy › "Report an issue" lets you send us a problem report. Nothing
-is sent until you tap Create ticket, and the screen lists every file in the report
-before you do. A report holds your title and description, the app and phone
-details (app version, phone model, system version, language, time zone and a
-random install ID), your paired band and sensors with their battery and last
-sync, the app's recent sync log and error records, and a screenshot if you add
-one. It contains no health data unless you switch on "Include the last 2 weeks
-of health data" or the screenshot you add shows some. That option is off every time and attaches a copy of your database
-cut down to the last 14 days of health data (your sleep, heart rate and other
-health data), plus your daily scores and settings. If that would make the
-report too big to upload (the limit is 95 MB), the second-by-second data
-covers fewer days (7, 3 or 1) and everything else keeps 14. A separate switch, "Full
-health database (share locally only)", also off every time, puts your whole
-database in the report instead; it turns Create ticket off, so the full
-database is never uploaded and only goes where you send it with "Share
-locally".
-
-The report is encrypted on your phone before it leaves, with a key only the
-maintainers hold, so the service that stores it cannot read it. It is stored
-on Cloudflare. A report is deleted after 30 days, or after 14 days if it
-includes health data. The report's ID, your install ID, category, title, description, app version,
-platform, system version, phone model, and whether a database or screenshot is
-attached (and how many days of second-by-second data the database covers) are kept unencrypted so we can track it, and that record is deleted
-after 90 days. You can delete a report sooner at any time from "My reports" on the same
-screen. "Share locally" hands the report to your phone's share sheet and uploads nothing; that ZIP is not encrypted.
+"Report an issue" builds a ZIP on your phone and hands it to the share sheet.
+Nothing is uploaded; it goes only where you send it. The screen lists every
+file in it. It holds no health data unless you switch on one of the two
+database options, both off every time, or your screenshot shows some. The ZIP
+is not encrypted.
 
 **Update checks**
 Because the App is distributed outside an app store, it can check our release
@@ -271,8 +239,8 @@ configure:
   daily metrics to Apple Health or Google Health Connect, which are controlled
   by your device's own OS-level health app, not by us. The App can also *read*
   from that same health app when you tap an import — your height, weight, date
-  of birth and sex, your resting heart rate, blood pressure, blood glucose and
-  body temperature readings, and your workouts and their routes. Every import
+  of birth and sex, your resting heart rate, blood pressure, blood glucose,
+  body temperature and (on iPhone) blood oxygen readings, and your workouts and their routes. Every import
   is something you start by hand, never a background sync, and what it reads
   stays on your device: reading from your health app sends nothing anywhere.
 - **OpenRouter sign-in** — you can sign in at openrouter.ai instead of pasting
@@ -354,8 +322,6 @@ That's the whole picture *unless* you had separately enabled one of the
 optional integrations above — in that case, uninstalling stops the App from
 sending anything further, but does not reach back and delete data already
 sent:
-- Anonymous diagnostics already sent to Firebase are retained and governed by
-  Firebase's own practices (linked above), not by us.
 - Data already sent to your configured AI Coach provider (e.g. OpenAI) is
   retained and governed by that provider's own policies, not by us.
 - Metrics already written to Apple Health or Google Health Connect are

@@ -225,7 +225,7 @@ class _MoreSettingsState extends State<MoreSettings>
     if (lock.enabled) {
       if (!await lock.disable()) msg = l?.settingsAppLockSaveFailed;
     } else {
-      switch (await lock.enable(l?.appLockReason ?? 'Unlock OpenStrap')) {
+      switch (await lock.enable(l?.appLockReason ?? 'Unlock Pulseband')) {
         case AppLockChange.unsupported:
           msg = l?.settingsAppLockUnavailable ??
               'Set a screen lock on this phone first.';
@@ -381,7 +381,6 @@ class _MoreSettingsState extends State<MoreSettings>
       sleepHmm: app.sleepHmmStagesEnabled,
       countReps: app.countRepsEnabled,
       showCountReps: !app.isConnected || app.engine.isWhoopLink,
-      telemetry: app.telemetryConsent,
       barcodeLookup: offLookupAllowed,
       // Shown when the build has the feature OR when this install already
       // consented under an older build. A consent that cannot be withdrawn is
@@ -449,20 +448,6 @@ class _MoreSettingsState extends State<MoreSettings>
       onToggleSleepHmm: () =>
           app.setSleepHmmStages(!app.sleepHmmStagesEnabled),
       onToggleCountReps: () => app.setCountReps(!app.countRepsEnabled),
-      onToggleTelemetry: () async {
-        final messenger = ScaffoldMessenger.of(c);
-        final saveFailed = AppLocalizations.of(c)?.settingsBarcodeSaveFailed;
-        try {
-          await app.setTelemetryConsent(!app.telemetryConsent);
-        } catch (_) {
-          // Collection already follows the tap this session; only the save failed.
-          if (!messenger.mounted) return;
-          messenger.showSnackBar(SnackBar(
-              content: Text(saveFailed ??
-                  "Couldn't save that choice. It may reset when the "
-                      'app restarts.')));
-        }
-      },
       onToggleBarcodeLookup: () => _toggleBarcode(c),
       appLock: AppLock.instance.enabled,
       onToggleAppLock: () => _toggleAppLock(c),
@@ -911,7 +896,7 @@ Future<void> _confirmReset(BuildContext c, AppState app) async {
     messenger.showSnackBar(SnackBar(
       content: Text(l?.settingsResetChatGptWarning ??
           'App data deleted, but the ChatGPT sign-in may not be fully removed. '
-              'Disconnect OpenStrap in ChatGPT settings to make sure its access is revoked. '
+              'Disconnect Pulseband in ChatGPT settings to make sure its access is revoked. '
               'Deleting everything again only retries removing what is left on this device.'),
     ));
   }
@@ -958,7 +943,7 @@ class MoreSettingsView extends StatelessWidget {
 
   /// 12- or 24-hour clock, or whatever the OS says ("System", the default).
   final ClockFormat clockFormat;
-  final bool phoneSteps, telemetry, barcodeLookup, cycleTracking, appLock;
+  final bool phoneSteps, barcodeLookup, cycleTracking, appLock;
 
   /// The route drawn on the workout screen. Off: a single start pin.
   final bool workoutMap;
@@ -1054,7 +1039,6 @@ class MoreSettingsView extends StatelessWidget {
       onTogglePhoneSteps,
       onToggleSleepHmm,
       onToggleCountReps,
-      onToggleTelemetry,
       onToggleBarcodeLookup,
       onToggleAppLock,
       onToggleCycleTracking,
@@ -1090,7 +1074,6 @@ class MoreSettingsView extends StatelessWidget {
     this.sleepHmm = false,
     this.countReps = false,
     this.showCountReps = true,
-    this.telemetry = false,
     this.barcodeLookup = true,
     this.cycleTracking = false,
     this.workoutMap = false,
@@ -1129,7 +1112,6 @@ class MoreSettingsView extends StatelessWidget {
     this.onTogglePhoneSteps,
     this.onToggleSleepHmm,
     this.onToggleCountReps,
-    this.onToggleTelemetry,
     this.onToggleBarcodeLookup,
     this.onToggleAppLock,
     this.appLock = false,
@@ -1481,12 +1463,6 @@ class MoreSettingsView extends StatelessWidget {
                 ]),
                 if (show(SettingsSection.privacy))
                 settingsGroup(c, l?.settingsGroupPrivacy ?? 'Privacy', [
-                  SetRow(LucideIcons.bug, C.orange,
-                      l?.settingsCrashReportsRowTitle ?? 'Crash reports',
-                      sub: l?.settingsCrashReportsRowSub ??
-                          'Crash reports and usage counts, tied to a random install ID. No health data',
-                      toggle: telemetry,
-                      onTap: onToggleTelemetry),
                   // The food log's one outbound call. Named by what it sends,
                   // not by the feature it powers — a scan is the only thing
                   // that triggers it and the barcode is the whole payload.
@@ -2773,7 +2749,7 @@ class _AutomationSettingsState extends State<AutomationSettings> {
                                         'Without both, nothing happens.')
                                 : (l?.settingsBuzzFromShortcutIosSteps ??
                                     'In the Shortcuts app, add the “Buzz Band” action. '
-                                        'It buzzes only while Edge is connected to the '
+                                        'It buzzes only while Pulseband is connected to the '
                                         'band.'),
                             style: F.body.copyWith(color: p.ink2, height: 1.4),
                           ),

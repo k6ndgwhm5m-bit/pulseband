@@ -78,6 +78,28 @@ void main() {
     expect(rows.map((r) => r['uuid']), ['good']);
   });
 
+  test('blood oxygen is a percent, whichever scale the store used', () {
+    // HealthKit hands over 0.97; other stores hand over 97.
+    final rows = rowsFrom([
+      _p(HealthDataType.BLOOD_OXYGEN, 0.97, uuid: 'a'),
+      _p(HealthDataType.BLOOD_OXYGEN, 97, uuid: 'b'),
+      _p(HealthDataType.BLOOD_OXYGEN, 1, uuid: 'c'),
+      _p(HealthDataType.BLOOD_OXYGEN, 0.2, uuid: 'bad'),
+    ]);
+    expect(rows.map((r) => r['value']), [97.0, 97.0, 100.0]);
+    // Never the app's own nightly series.
+    expect(rows.map((r) => r['kind']).toSet(), {'spo2_device'});
+  });
+
+  test('blood oxygen is asked for on Apple only', () {
+    expect(ImportedMeasurementImporter(isApple: true).readTypes,
+        contains(HealthDataType.BLOOD_OXYGEN));
+    // Android has no such permission in its manifest: asking would fail the
+    // cuff readings too.
+    expect(ImportedMeasurementImporter(isApple: false).readTypes,
+        isNot(contains(HealthDataType.BLOOD_OXYGEN)));
+  });
+
   test('a record with no uuid is skipped rather than given a synthetic key',
       () {
     final rows = rowsFrom([
