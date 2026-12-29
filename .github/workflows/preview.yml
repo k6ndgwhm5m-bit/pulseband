@@ -30,8 +30,7 @@ jobs:
           echo "COMPANION_URL=" > .env
           dart pub global activate flutterfire_cli 1.4.0
           flutter pub get
-      - run: flutter build ios --simulator --debug -t tool/glass_preview.dart --dart-define-from-file=.env
-      - name: Take the picture
+      - name: Start a simulated iPhone
         run: |
           set -eux
           id=$(xcrun simctl list devices available -j | python3 -c "
@@ -40,6 +39,11 @@ jobs:
           k=sorted((k for k in d if 'iOS' in k and d[k]), key=lambda k:[int(x) for x in k.split('iOS-')[1].split('-')])[-1]
           print(next(x['udid'] for x in d[k] if 'iPhone' in x['name']))")
           xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b
+          echo "id=$id" >> "$GITHUB_ENV"
+      - run: flutter build ios --simulator --debug -d "$id" -t tool/glass_preview.dart --dart-define-from-file=.env
+      - name: Take the picture
+        run: |
+          set -eux
           app=build/ios/iphonesimulator/Runner.app
           rm -rf "$app/Watch"
           xcrun simctl install "$id" "$app"
