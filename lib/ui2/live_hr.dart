@@ -26,6 +26,7 @@
 //   · It repaints ALONE. A 1 Hz stream hung off a `watch` in a parent would
 //     rebuild that whole tree once a second for the life of the connection.
 
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:collection/collection.dart';
@@ -37,6 +38,7 @@ import 'package:provider/provider.dart';
 import '../state/app_state.dart';
 import 'profile/devices.dart'
     show HealthSource, deviceIdOf, liveSources, rankSources;
+import 'skeleton/shown.dart' show Fast;
 import 'ui2.dart';
 
 /// The tap's cycling rule: the next streaming device after [current] in
@@ -59,7 +61,7 @@ String? _nextDevice(AppState app, List<HealthSource> ranked, String? current) {
 /// The live reading as a card: the number, and the recent readings behind it.
 class LiveHrCard extends StatelessWidget {
   /// The real one: reads the live stream off [AppState].
-  const LiveHrCard({super.key, this.graphHeight = 56})
+  const LiveHrCard({super.key, this.graphHeight = 56, this.scaled = false})
       : _hr = null,
         _trace = null,
         _preview = false;
@@ -69,12 +71,16 @@ class LiveHrCard extends StatelessWidget {
   /// there or force every caller to thread state through. This is the same
   /// widget with its inputs handed to it.
   const LiveHrCard.preview({super.key, required int hr, required List<int> trace,
-      this.graphHeight = 56})
+      this.graphHeight = 56, this.scaled = false})
       : _hr = hr,
         _trace = trace,
         _preview = true;
 
   final double graphHeight;
+
+  /// Draw the graph on a labelled bpm scale. Without one it is a sparkline that
+  /// fills its height whatever the spread, so resting wobble looks like spikes.
+  final bool scaled;
   final int? _hr;
   final List<int>? _trace;
   final bool _preview;
@@ -100,11 +106,14 @@ class LiveHrCard extends StatelessWidget {
     // A REVISION, not the length. Length is pinned at the cap once the buffer
     // is full, so watching it drew the first 90 readings and then froze.
     final List<int> trace;
+    final List<double?> graph;
     if (_preview) {
       trace = _trace ?? const [];
+      graph = [for (final v in trace) v.toDouble()];
     } else {
       c.select<AppState, int>((a) => a.liveHrTraceRev);
       trace = c.read<AppState>().liveHrTrace();
+      graph = c.read<AppState>().liveHrGraph();
     }
 
     return Surface(
@@ -173,16 +182,17 @@ class LiveHrCard extends StatelessWidget {
           ),
         if (trace.length > 2) ...[
           const SizedBox(height: S.x3),
-          SizedBox(
-            height: graphHeight,
-            child: CustomPaint(
-              painter: LineChart(
-                [for (final v in trace) v.toDouble()],
-                C.red,
-                fill: false,
-              ),
-              size: Size.infinite,
-            ),
+          // Its own layer: a new beat repaints the line, not the page.
+          RepaintBoundary(
+            child: scaled
+                ? _scaledGraph(l, p, trace, graph)
+                : SizedBox(
+                    height: graphHeight,
+                    child: CustomPaint(
+                      painter: LineChart(graph, C.red, fill: false),
+                      size: Size.infinite,
+                    ),
+                  ),
           ),
           const SizedBox(height: S.x2),
           Text(
@@ -197,6 +207,32 @@ class LiveHrCard extends StatelessWidget {
           ),
         ],
       ]),
+    );
+  }
+
+  /// The ends sit on tens with at least 5 bpm to spare, so the scale holds
+  /// still while the line moves and only steps when a reading nears an end.
+  Widget _scaledGraph(
+      AppLocalizations? l, P p, List<int> trace, List<double?> graph) {
+    final axis = AxisSpec.of(
+      [for (final v in trace) v.toDouble()],
+      floor: ((trace.reduce(math.min) - 5) ~/ 10 * 10).toDouble(),
+      ceil: ((trace.reduce(math.max) + 14) ~/ 10 * 10).toDouble(),
+    );
+    // Live values, never masked by the day's own load.
+    return Fast(
+      child: ChartFrame(
+        title: l?.homeHeartRate ?? 'Heart rate',
+        unit: l?.activityLiveBpmUnit ?? 'bpm',
+        height: graphHeight,
+        yAxis: axis,
+        series: graph,
+        child: CustomPaint(
+          painter: LineChart(graph, C.red,
+              axis: axis, dots: true, dotInk: p.card),
+          size: Size.infinite,
+        ),
+      ),
     );
   }
 
@@ -245,6 +281,21 @@ class TodayLiveHr extends StatefulWidget {
 class _TodayLiveHrState extends State<TodayLiveHr> {
   late final AppState _app = context.read<AppState>();
 
+  /// Fires once when the newest reading passes [AppState.liveHrMaxAge]. A band
+  /// that goes silent sends nothing to rebuild on, so without this the last
+  /// number stays up as if it were live.
+  Timer? _stale;
+  int? _rev;
+
+  void _armStale(int rev) {
+    if (rev == _rev) return;
+    _rev = rev;
+    _stale?.cancel();
+    _stale = Timer(AppState.liveHrMaxAge * 1.05, () {
+      if (mounted) setState(() {});
+    });
+  }
+
   @override
   void initState() {
     super.initState();
@@ -253,6 +304,7 @@ class _TodayLiveHrState extends State<TodayLiveHr> {
 
   @override
   void dispose() {
+    _stale?.cancel();
     _app.releaseLiveHrView();
     super.dispose();
   }
@@ -261,10 +313,14 @@ class _TodayLiveHrState extends State<TodayLiveHr> {
   Widget build(BuildContext c) {
     final show = c.select<AppState, bool>(
         (a) => a.liveHr != null || (a.isPaired && a.isConnected));
+    final rev = c.select<AppState, int>((a) => a.liveHrTraceRev);
     if (!show) return const SizedBox.shrink();
-    return const Padding(
-      padding: EdgeInsets.only(bottom: S.x3),
-      child: LiveHrCard(graphHeight: 120),
+    if (rev > 0) _armStale(rev);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: S.x3),
+      // Not const: the staleness rebuild has to reach the card.
+      // ignore: prefer_const_constructors
+      child: LiveHrCard(graphHeight: 120, scaled: true),
     );
   }
 }

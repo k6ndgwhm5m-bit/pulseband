@@ -17,6 +17,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:openstrap_edge/models/metric.dart';
 import 'package:openstrap_edge/ui2/screens/screens.dart';
 import 'package:openstrap_edge/ui2/skeleton/async_section.dart';
+import 'package:openstrap_edge/ui2/skeleton/shown.dart';
 import 'package:openstrap_edge/ui2/ui2.dart';
 
 const _full = [.82, 9 / 21, 442 / 480];
@@ -230,19 +231,11 @@ void main() {
         .where((s) => LoadMotionRegion.of(s.child) is RingLoadMotion)
         .toList();
     expect(dials, hasLength(3));
-    final captions = find.ancestor(
-      of: find.text('82'),
-      matching: find.byType(Slow),
-    );
-    expect(captions, findsWidgets);
-    expect(
-      t
-          .widgetList<Slow>(captions)
-          .every(
-            (s) => identical(LoadMotionRegion.of(s.child), LoadMotion.fade),
-          ),
-      isTrue,
-    );
+    // The number sits inside the dial, so it is a Figure of its own: its text
+    // fades with its section instead of riding the ring's motion.
+    final number = find.byWidgetPredicate((w) => w is Figure && w.text == '82');
+    expect(number, findsOneWidget);
+    expect(t.widget<Figure>(number).section, isNotNull);
     await t.pumpWidget(const SizedBox());
   });
 

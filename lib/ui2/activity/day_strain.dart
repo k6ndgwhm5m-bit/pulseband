@@ -409,7 +409,7 @@ class _DayStrainDetailState extends DetailState<DayStrainDetail, DayStrainData> 
                   '${d.wornMin} ${l?.wearableUnitMin ?? 'min'}',
                   C.teal,
                 ),
-            ]),
+            ], section: model.key),
           ],
         ]),
       ),

@@ -6254,6 +6254,25 @@ class AppState extends ChangeNotifier {
     return [for (final e in _liveHrTrace) if (e.deviceId == id) e.hr];
   }
 
+  /// [liveHrTrace] for a graph: a null wherever two readings are further apart
+  /// than [liveHrMaxAge], so a line breaks where the band sent nothing instead
+  /// of being drawn through minutes nobody measured.
+  List<double?> liveHrGraph([String? deviceId]) {
+    final id = deviceId ?? liveHrDeviceId;
+    if (id == null) return const [];
+    final out = <double?>[];
+    int? last;
+    for (final e in _liveHrTrace) {
+      if (e.deviceId != id) continue;
+      if (last != null && e.at - last > liveHrMaxAge.inMilliseconds) {
+        out.add(null);
+      }
+      out.add(e.hr.toDouble());
+      last = e.at;
+    }
+    return out;
+  }
+
   /// Bumped on every appended sample. A `select` on the trace's LENGTH stops
   /// firing the moment the buffer is full — length is pinned at
   /// [liveHrTraceMax] from then on — so a card watching length would draw the
