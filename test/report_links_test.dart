@@ -86,8 +86,9 @@ void main() {
       expect(find.text("What it's about"), findsOneWidget);
       expect(find.text('Title'), findsOneWidget);
       expect(find.text('What happened'), findsOneWidget);
-      expect(find.text('Contact (optional)'), findsOneWidget);
-      expect(find.byType(TextField), findsNWidgets(3));
+      // Shared locally only: with no report server there is nobody to reply.
+      expect(find.text('Contact (optional)'), findsNothing);
+      expect(find.byType(TextField), findsNWidgets(2));
       expect(
         t
             .widgetList<TextField>(find.byType(TextField))
