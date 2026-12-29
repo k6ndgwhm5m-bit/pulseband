@@ -6,18 +6,24 @@ name: iPhone app
 
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: Mac image (macos-26 when xcode-27 has none free)
+        type: choice
+        options: [xcode-27, macos-26]
+        default: xcode-27
 
 permissions:
   contents: read
 
 concurrency:
-  group: iphone-${{ github.ref }}
+  group: iphone-${{ github.ref }}-${{ inputs.runner }}
   cancel-in-progress: true
 
 jobs:
   build:
     # Same image and Flutter as the upstream release build (build.yml).
-    runs-on: xcode-27
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4

@@ -20,8 +20,13 @@ void main() {
 
   Widget shell() => MaterialApp(
         theme: buildTheme(Brightness.light),
-        home: AppShell(builder: (c, d) => Text('body ${d.name} '
-            '${MediaQuery.paddingOf(c).bottom.round()}')),
+        home: AppShell(
+          // The tab's own context: the shell's sits above the Scaffold.
+          builder: (_, d) => Builder(
+            builder: (c) => Text('body ${d.name} '
+                '${MediaQuery.paddingOf(c).bottom.round()}'),
+          ),
+        ),
       );
 
   testWidgets('without glass the drawn bar stays', (t) async {
