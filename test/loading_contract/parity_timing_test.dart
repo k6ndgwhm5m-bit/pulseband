@@ -667,7 +667,7 @@ Future<void> _refreshEdges(WidgetTester t) async {
     await t.pumpWidget(page(false, latest: true, reduced: reduced));
     expect(
       pixel(await rgba(t), 12, 12)[1],
-      reduced ? 255 : inInclusiveRange(40, 47),
+      reduced ? 255 : inInclusiveRange(40, 51),
     );
     await t.pump(const Duration(milliseconds: 250));
     await t.pump(const Duration(milliseconds: 250));

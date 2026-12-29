@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/foundation.dart'
     show
         DiagnosticPropertiesBuilder,
@@ -1309,6 +1310,13 @@ class RingTrio extends StatelessWidget {
                 if (i > 0) const SizedBox(width: S.x3),
                 Expanded(
                     child: _RingColumn(rings[i],
+                        // Three readings side by side share one size.
+                        peers: noScores
+                            ? [
+                                for (final r in rings)
+                                  if (_dialHolds(r)) presentationText(l, r.value)
+                              ]
+                            : const [],
                         day: day(rings[i].kind),
                         onTap: _open(c, rings[i].kind)),
                   ),
@@ -2158,7 +2166,10 @@ bool _dialHolds(_RingState r) => r.measured || r.reading;
 class _RingCentre extends StatelessWidget {
   final _RingState r;
   final Color ink;
-  const _RingCentre(this.r, this.ink);
+
+  /// The other numbers this one must match in size. Empty sizes it alone.
+  final List<String> peers;
+  const _RingCentre(this.r, this.ink, {this.peers = const []});
 
   @override
   Widget build(BuildContext c) {
@@ -2176,16 +2187,19 @@ class _RingCentre extends StatelessWidget {
     return FractionallySizedBox(
       widthFactor: .7,
       child: LayoutBuilder(builder: (c, box) {
-        final painter = TextPainter(
-          text: TextSpan(text: text, style: style),
-          textDirection: Directionality.of(c),
-          textScaler: MediaQuery.textScalerOf(c),
-          maxLines: 1,
-        )..layout();
-        final fit = painter.width <= box.maxWidth
-            ? 1.0
-            : box.maxWidth / painter.width * .97;
-        painter.dispose();
+        var fit = 1.0;
+        for (final t in {text, ...peers}) {
+          final painter = TextPainter(
+            text: TextSpan(text: t, style: style),
+            textDirection: Directionality.of(c),
+            textScaler: MediaQuery.textScalerOf(c),
+            maxLines: 1,
+          )..layout();
+          if (painter.width > box.maxWidth) {
+            fit = math.min(fit, box.maxWidth / painter.width * .97);
+          }
+          painter.dispose();
+        }
         return Column(mainAxisSize: MainAxisSize.min, children: [
           Icon(r.icon, size: 14, color: ink),
           Figure(
@@ -2207,7 +2221,8 @@ class _RingColumn extends StatelessWidget {
   final _RingState r;
   final String? day;
   final VoidCallback? onTap;
-  const _RingColumn(this.r, {this.day, this.onTap});
+  final List<String> peers;
+  const _RingColumn(this.r, {this.day, this.onTap, this.peers = const []});
 
   @override
   Widget build(BuildContext c) => Pressable(
@@ -2221,7 +2236,7 @@ class _RingColumn extends StatelessWidget {
               child: _dial(c, r,
                   day: day,
                   stroke: 8,
-                  centre: (ink) => _RingCentre(r, ink)),
+                  centre: (ink) => _RingCentre(r, ink, peers: peers)),
             ),
           ),
           const SizedBox(height: S.x3),

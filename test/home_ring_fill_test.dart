@@ -17,7 +17,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:openstrap_edge/models/metric.dart';
 import 'package:openstrap_edge/ui2/screens/screens.dart';
 import 'package:openstrap_edge/ui2/skeleton/async_section.dart';
-import 'package:openstrap_edge/ui2/skeleton/shown.dart';
 import 'package:openstrap_edge/ui2/ui2.dart';
 
 const _full = [.82, 9 / 21, 442 / 480];
