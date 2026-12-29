@@ -212,6 +212,9 @@ const _notComponents = {
   'CompareDays',
   // shell and routing
   'AppShell', 'Domain', 'GalleryScreen',
+  // The iPhone's native tab bar: a platform view, which a gallery case could
+  // not draw off iOS (pumped by test/glass_tab_bar_test.dart).
+  'GlassTabBar',
   // The streak screen: a pushed page around StreakSheetBody, which the
   // gallery holds (streak_gallery_screens.dart); pumped by
   // test/ui2/streak_screen_test.dart.

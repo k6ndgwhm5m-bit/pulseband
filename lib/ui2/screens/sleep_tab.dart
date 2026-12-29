@@ -49,6 +49,8 @@ class SleepTab extends StatelessWidget {
             () => Navigator.of(c).push(MaterialPageRoute<void>(
                 builder: (_) => const CircadianDetail()))),
         const HelpEntry(topic: GuideTopic.sleep),
+        // The glass tab bar floats over the list; keep its end clear of it.
+        SizedBox(height: MediaQuery.paddingOf(c).bottom),
       ],
     ),
     );
