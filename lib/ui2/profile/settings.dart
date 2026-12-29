@@ -58,6 +58,7 @@ import 'profile.dart';
 import 'wearable_numbers.dart' show WearableDisplay, wearableSettingsGroup;
 import '../activity/tiles.dart'
     show liveMapOn, setLiveMapOn, setWorkoutMapOn, workoutMapOn;
+import '../screens/day_steps.dart' show pairedBandHasNoCounter;
 
 /// Unwind the profile stack back to the gate.
 ///
