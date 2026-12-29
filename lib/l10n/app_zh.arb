@@ -1527,6 +1527,8 @@
   "homeIllnessAdvice": "如果持续几天，值得留意。",
   "homeHeartRate": "心率",
   "homeRestingSub": "静息",
+  "homeBandNotReachedTitle": "未能连接到你的手环",
+  "homeBandNotReachedBody": "请让手环靠近这部手机。如果 WHOOP 应用已打开，请将其关闭：手环一次只能保持一个连接。",
   "homeNoRestingHr": "暂无静息心率",
   "homeNoRestingHrWhy": "静息心率来自睡眠数据，而昨晚没有记录到睡眠。",
   "homeSteps": "步数",

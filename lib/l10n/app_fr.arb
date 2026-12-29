@@ -1527,6 +1527,8 @@
   "homeIllnessAdvice": "À surveiller si cela continue plusieurs jours.",
   "homeHeartRate": "Fréquence cardiaque",
   "homeRestingSub": "Au repos",
+  "homeBandNotReachedTitle": "Votre bracelet n'a pas été joint",
+  "homeBandNotReachedBody": "Gardez le bracelet près de ce téléphone. Si l'app WHOOP est ouverte, fermez-la : le bracelet ne garde qu'une connexion à la fois.",
   "homeNoRestingHr": "Pas de fréquence cardiaque au repos",
   "homeNoRestingHrWhy": "La fréquence cardiaque au repos est lue depuis le sommeil, et aucun sommeil n'a été enregistré.",
   "homeSteps": "Pas",

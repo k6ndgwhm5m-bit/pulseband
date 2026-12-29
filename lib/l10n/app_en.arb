@@ -7631,6 +7631,14 @@
   "@homeRestingSub": {
     "description": "Signal card subtitle: Resting, under the heart rate reading."
   },
+  "homeBandNotReachedTitle": "Your band was not reached",
+  "@homeBandNotReachedTitle": {
+    "description": "Title of the card shown when a sync ended before the band was ever reached."
+  },
+  "homeBandNotReachedBody": "Keep the band close to this phone. If the WHOOP app is open, close it: the band keeps one connection at a time.",
+  "@homeBandNotReachedBody": {
+    "description": "What to try when a sync ended before the band was reached. WHOOP is a product name."
+  },
   "homeNoRestingHr": "No resting heart rate",
   "@homeNoRestingHr": {
     "description": "Title of the empty-state card when there is no resting heart rate."

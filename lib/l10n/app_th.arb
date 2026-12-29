@@ -7201,6 +7201,8 @@
   "@homeRestingSub": {
     "description": "Signal card subtitle: Resting, under the heart rate reading."
   },
+  "homeBandNotReachedTitle": "ติดต่อสายรัดของคุณไม่ได้",
+  "homeBandNotReachedBody": "วางสายรัดไว้ใกล้โทรศัพท์เครื่องนี้ หากแอป WHOOP เปิดอยู่ ให้ปิด: สายรัดเชื่อมต่อได้ครั้งละหนึ่งการเชื่อมต่อ",
   "homeNoRestingHr": "ไม่มีอัตราการเต้นหัวใจขณะพัก",
   "@homeNoRestingHr": {
     "description": "Title of the empty-state card when there is no resting heart rate."

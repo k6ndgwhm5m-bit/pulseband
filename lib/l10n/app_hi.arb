@@ -1527,6 +1527,8 @@
   "homeIllnessAdvice": "अगर यह कुछ दिन और जारी रहे तो ध्यान देने लायक है।",
   "homeHeartRate": "हृदय गति",
   "homeRestingSub": "आराम",
+  "homeBandNotReachedTitle": "आपके बैंड से संपर्क नहीं हो सका",
+  "homeBandNotReachedBody": "बैंड को इस फ़ोन के पास रखें। अगर WHOOP ऐप खुला है, तो उसे बंद करें: बैंड एक समय में केवल एक कनेक्शन रखता है।",
   "homeNoRestingHr": "आराम की हृदय गति नहीं मिली",
   "homeNoRestingHrWhy": "आराम की हृदय गति नींद से पढ़ी जाती है, और कोई नींद दर्ज नहीं हुई।",
   "homeSteps": "कदम",

@@ -3414,9 +3414,9 @@ class _HomeScreenState extends State<HomeScreen>
       // reached, and the one thing that commonly holds it.
       if (_bandPending(c)) {
         return StatusCard(
-          uiText(c, 'Your band was not reached'),
-          uiText(c,
-              'Keep the band close to this phone. If the WHOOP app is open, close it: the band keeps one connection at a time.'),
+          l?.homeBandNotReachedTitle ?? 'Your band was not reached',
+          l?.homeBandNotReachedBody ??
+              'Keep the band close to this phone. If the WHOOP app is open, close it: the band keeps one connection at a time.',
           fix: l?.homeTryAgain ?? 'Try again',
           icon: LucideIcons.bluetoothOff,
           onFix: _syncOf(c),

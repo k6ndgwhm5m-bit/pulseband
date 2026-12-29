@@ -1585,6 +1585,8 @@
   "homeIllnessAdvice": "Behalte es im Blick, falls es länger als ein paar Tage anhält.",
   "homeHeartRate": "Herzfrequenz",
   "homeRestingSub": "In Ruhe",
+  "homeBandNotReachedTitle": "Dein Band wurde nicht erreicht",
+  "homeBandNotReachedBody": "Halte das Band nah an dieses Telefon. Falls die WHOOP-App geöffnet ist, schließe sie: Das Band hält nur eine Verbindung gleichzeitig.",
   "homeNoRestingHr": "Kein Ruhepuls",
   "homeNoRestingHrWhy": "Der Ruhepuls wird im Schlaf gemessen, und es wurde kein Schlaf aufgezeichnet.",
   "homeSteps": "Schritte",

@@ -1535,6 +1535,8 @@
   "homeIllnessAdvice": "Vale observar se continuar por mais de dois dias.",
   "homeHeartRate": "Frequência cardíaca",
   "homeRestingSub": "Em repouso",
+  "homeBandNotReachedTitle": "Não foi possível alcançar sua pulseira",
+  "homeBandNotReachedBody": "Mantenha a pulseira perto deste telefone. Se o app da WHOOP estiver aberto, feche-o: a pulseira mantém uma conexão por vez.",
   "homeNoRestingHr": "Sem frequência cardíaca em repouso",
   "homeNoRestingHrWhy": "A frequência cardíaca em repouso é lida durante o sono, e nenhum sono foi registrado.",
   "homeSteps": "Passos",

@@ -1575,6 +1575,8 @@
   "homeIllnessAdvice": "Da tenere presente se continua per più di un paio di giorni.",
   "homeHeartRate": "Frequenza cardiaca",
   "homeRestingSub": "A riposo",
+  "homeBandNotReachedTitle": "La tua fascia non è stata raggiunta",
+  "homeBandNotReachedBody": "Tieni la fascia vicina a questo telefono. Se l'app WHOOP è aperta, chiudila: la fascia mantiene una sola connessione alla volta.",
   "homeNoRestingHr": "Nessuna frequenza cardiaca a riposo",
   "homeNoRestingHrWhy": "La frequenza cardiaca a riposo si legge dal sonno, e non è stato registrato alcun sonno.",
   "homeSteps": "Passi",

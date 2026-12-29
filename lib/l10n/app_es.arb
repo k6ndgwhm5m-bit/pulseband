@@ -1535,6 +1535,8 @@
   "homeIllnessAdvice": "Vale la pena prestarle atención si continúa varios días.",
   "homeHeartRate": "Frecuencia cardíaca",
   "homeRestingSub": "En reposo",
+  "homeBandNotReachedTitle": "No se pudo contactar con tu banda",
+  "homeBandNotReachedBody": "Mantén la banda cerca de este teléfono. Si la app de WHOOP está abierta, ciérrala: la banda solo mantiene una conexión a la vez.",
   "homeNoRestingHr": "Sin frecuencia cardíaca en reposo",
   "homeNoRestingHrWhy": "La frecuencia cardíaca en reposo se obtiene del sueño, y no se registró ningún sueño.",
   "homeSteps": "Pasos",
