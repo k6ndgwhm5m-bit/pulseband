@@ -705,7 +705,8 @@ class AppState extends ChangeNotifier {
     sleepHmmStagesEnabled = prefs.getBool(kSleepHmmStagesPref) ?? false;
     countRepsEnabled = prefs.getBool(_kCountReps) ?? false;
     bandStepsAllDay = prefs.getBool(_kBandStepsAllDay) ?? true;
-    _liveStreamController.nudge(); // the band may already be connected
+    // A band that is still connecting reads the setting once it is up.
+    if (engine.isConnected) _liveStreamController.nudge();
     // Pull early without delaying launch. syncPhoneSteps queues a fresh light
     // derive AFTER the sensor rows land, including when an earlier band pass
     // already finished. The screen must not wait for another BLE drain.
