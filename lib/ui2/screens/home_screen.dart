@@ -2154,7 +2154,7 @@ CustomPainter Function(P p, Color track, double stroke)? _notARing(
 bool _dialHolds(_RingState r) => r.measured || r.reading;
 
 /// The middle of a dial: its icon, with the number under it once there is one.
-/// The number shrinks to the circle, so a duration can not overflow it.
+/// The number is sized to the circle, so a duration can not overflow it.
 class _RingCentre extends StatelessWidget {
   final _RingState r;
   final Color ink;
@@ -2166,20 +2166,37 @@ class _RingCentre extends StatelessWidget {
       return Icon(r.icon, size: 20, color: ink);
     }
     final p = P.of(c);
+    final text = presentationText(AppLocalizations.of(c), r.value);
+    final style = DefaultTextStyle.of(c)
+        .style
+        .merge(F.n24)
+        .copyWith(color: r.provisional ? p.ink3 : p.ink);
+    // The size is set on the text, not by a FittedBox: [AcceptedText] paints
+    // through its own layer, which an ancestor's scale does not reach.
     return FractionallySizedBox(
-      widthFactor: .68,
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
+      widthFactor: .7,
+      child: LayoutBuilder(builder: (c, box) {
+        final painter = TextPainter(
+          text: TextSpan(text: text, style: style),
+          textDirection: Directionality.of(c),
+          textScaler: MediaQuery.textScalerOf(c),
+          maxLines: 1,
+        )..layout();
+        final fit = painter.width <= box.maxWidth
+            ? 1.0
+            : box.maxWidth / painter.width * .97;
+        painter.dispose();
+        return Column(mainAxisSize: MainAxisSize.min, children: [
           Icon(r.icon, size: 14, color: ink),
           Figure(
-            presentationText(AppLocalizations.of(c), r.value),
+            text,
             section: r.kind,
-            style: F.n24.copyWith(color: r.provisional ? p.ink3 : p.ink),
+            style: style.copyWith(fontSize: style.fontSize! * fit),
             textAlign: TextAlign.center,
+            maxLines: 1,
           ),
-        ]),
-      ),
+        ]);
+      }),
     );
   }
 }
