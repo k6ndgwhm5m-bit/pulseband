@@ -166,12 +166,14 @@ class _BodySignalsState extends State<BodySignals> with RevisionReload {
     final name = uiText(c, 'Steps');
     final whoop4 =
         _app(c, (a) => bandLabelFor(a.paired?.generation)) == 'WHOOP 4';
-    if (counted.value != null && !phoneOn && whoop4) {
-      // A WHOOP 4 counts only while a workout is recorded, so this figure is
-      // part of the day and must not pass for all of it.
+    final bandAllDay = _app(c, (a) => a.bandStepsAllDay) ?? false;
+    if (counted.value != null && !phoneOn && whoop4 && !bandAllDay) {
+      // With all-day counting off, a WHOOP 4 counts only while the app is open
+      // or a workout runs, so this figure is part of the day and must not pass
+      // for all of it.
       return SetRow(LucideIcons.footprints, C.green, name,
           value: thousands(counted.value),
-          sub: 'During workouts only. Tap to count all day with your phone.',
+          sub: 'Only while the app is open. Tap to count with your phone too.',
           onTap: () => _turnOnSteps(c));
     }
     if (counted.value != null) {
@@ -180,12 +182,18 @@ class _BodySignalsState extends State<BodySignals> with RevisionReload {
           sub: stepSensorLabel(counted, l) ?? '',
           onTap: () => go(c, const MetricDetail('steps')));
     }
+    if (!phoneOn && whoop4 && bandAllDay) {
+      return SetRow(LucideIcons.footprints, C.green, name,
+          value: '—',
+          sub: 'Your band counts while it is connected. No steps yet today.',
+          onTap: () => go(c, const MetricDetail('steps')));
+    }
     if (!phoneOn) {
       return SetRow(LucideIcons.footprints, C.green, name,
           value: 'Turn on',
           sub: whoop4
-              ? 'Counts with your phone. A WHOOP 4 counts steps only during '
-                  'workouts.'
+              ? 'Counts with your phone. Your band counts only while the app '
+                  'is open.'
               : 'Counts with your phone',
           onTap: () => _turnOnSteps(c));
     }

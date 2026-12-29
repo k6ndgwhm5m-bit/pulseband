@@ -5360,6 +5360,8 @@
     }
   },
   "settingsGroupThisPhone": "Этот телефон",
+  "settingsBandStepsRowTitle": "Шаги с браслета весь день",
+  "settingsBandStepsRowSub": "Считает, пока браслет подключён к этому телефону. Сильнее расходует заряд браслета",
   "settingsStepsRowTitle": "Шаги",
   "settingsStepsRowSub": "Счётчик шагов телефона для часов без данных браслета",
   "settingsGroupNotifications": "Уведомления",

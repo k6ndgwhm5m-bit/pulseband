@@ -715,7 +715,7 @@ class _HealthScreenState extends State<HealthScreen> with RevisionReload {
     // strain, sleep need) from every sub-tab; rebuilt live when it flips.
     return ListenableBuilder(
         listenable: VitalsOnlyMode.instance,
-        builder: (c, _) => ListView(padding: pad, children: [
+        builder: (c, _) => ListView(padding: tabPad(c), children: [
       ScreenTitle(l?.healthTitle ?? 'Health',
           trailing: const ProfileAvatar(accent: C.domHealth)),
       SubTabs(_tabsOf(l), _tab, _select, color: C.blue),

@@ -2224,6 +2224,8 @@
   "settingsAlarmRowTitle": "闹钟",
   "settingsAlarmRowSub": "在你的手腕上振动",
   "settingsGroupThisPhone": "此手机",
+  "settingsBandStepsRowTitle": "手环全天计步",
+  "settingsBandStepsRowSub": "手环与此手机保持连接时计步，会更耗手环电量",
   "settingsStepsRowTitle": "步数",
   "settingsStepsRowSub": "此手机自带的步数计数器，用于弥补手环未覆盖的时段",
   "settingsGroupNotifications": "通知",

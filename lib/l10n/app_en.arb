@@ -11399,6 +11399,9 @@
   "@settingsGroupThisPhone": {
     "description": "Settings group heading for phone-side sensing rows"
   },
+  "settingsBandStepsRowTitle": "All-day band steps",
+  "@settingsBandStepsRowTitle": {"description": "Settings switch: count steps from a WHOOP 4.0 all day, also while the app is in the background"},
+  "settingsBandStepsRowSub": "Counts while the band is connected to this phone. Uses more band battery",
   "settingsStepsRowTitle": "Steps",
   "@settingsStepsRowTitle": {
     "description": "Settings row title for the phone's own step counter"

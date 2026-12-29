@@ -66,6 +66,9 @@ import FoundationModels
 
   private func registerEngine(_ registry: FlutterPluginRegistry) {
     GeneratedPluginRegistrant.register(with: registry)
+    if let registrar = registry.registrar(forPlugin: "GlassTabBar") {
+      GlassTabBarFactory.register(with: registrar)
+    }
     // Live Activity MethodChannel (start/update/end the workout activity).
     // LiveActivityBridge lives in LiveActivityBridge.swift (Runner target).
     if let registrar = registry.registrar(forPlugin: "LiveActivityBridge") {

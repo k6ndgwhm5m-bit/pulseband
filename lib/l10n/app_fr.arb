@@ -2224,6 +2224,8 @@
   "settingsAlarmRowTitle": "Alarme",
   "settingsAlarmRowSub": "Vibre à votre poignet",
   "settingsGroupThisPhone": "Ce téléphone",
+  "settingsBandStepsRowTitle": "Pas du bracelet toute la journée",
+  "settingsBandStepsRowSub": "Compte tant que le bracelet est connecté à ce téléphone. Consomme plus de batterie du bracelet",
   "settingsStepsRowTitle": "Pas",
   "settingsStepsRowSub": "Le compteur de pas propre à ce téléphone, pour les heures que le bracelet ne couvre pas",
   "settingsGroupNotifications": "Notifications",

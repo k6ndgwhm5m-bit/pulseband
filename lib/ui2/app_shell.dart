@@ -15,6 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../l10n/app_localizations.dart';
+import 'glass_tab_bar.dart';
 import 'grammar.dart';
 import 'theme.dart';
 
@@ -201,6 +202,7 @@ class _AppShellState extends State<AppShell> {
   @override
   Widget build(BuildContext c) {
     final p = P.of(c);
+    final glass = hasLiquidGlass;
     return PopScope<Object?>(
       canPop: _history.isEmpty,
       onPopInvokedWithResult: (didPop, _) {
@@ -211,8 +213,12 @@ class _AppShellState extends State<AppShell> {
         controller: _scroll[_current]!,
         child: Scaffold(
         backgroundColor: p.bg,
+        // Glass has to have the screen running underneath it. The tabs' lists
+        // end above the bar by the bottom padding this gives them.
+        extendBody: glass,
         body: SafeArea(
-          bottom: false,
+          // A banner sits on the bar, so nothing runs underneath.
+          bottom: glass && widget.banner != null,
           child: Column(
             children: [
               Expanded(
@@ -236,13 +242,35 @@ class _AppShellState extends State<AppShell> {
             ],
           ),
         ),
-        bottomNavigationBar: _TabBar(
-            current: _current, onTap: _tap, waiting: widget.waiting),
+        bottomNavigationBar: glass
+            ? GlassTabBar(
+                tabs: [
+                  for (final d in ShellDomain.values)
+                    GlassTab(
+                        symbol: _symbol(d),
+                        label: d.title(c),
+                        waiting: widget.waiting[d]),
+                ],
+                selected: _current.index,
+                tint: p.on(_current.accent),
+                dark: p.dark,
+                onTap: (i) => _tap(ShellDomain.values[i]),
+              )
+            : _TabBar(
+                current: _current, onTap: _tap, waiting: widget.waiting),
         ),
       ),
     );
   }
 }
+
+/// The system's own icon for [d], used only in the native glass bar.
+String _symbol(ShellDomain d) => switch (d) {
+      ShellDomain.today => 'house',
+      ShellDomain.sleep => 'moon',
+      ShellDomain.activity => 'dumbbell',
+      ShellDomain.health => 'heart',
+    };
 
 class _TabBar extends StatelessWidget {
   final ShellDomain current;

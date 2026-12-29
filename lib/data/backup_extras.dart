@@ -183,6 +183,7 @@ const Map<String, String> kPrefTypes = {
   'coach_timeout_seconds': 'int',
   'coach_use_apple': 'bool',
   'coach_use_chatgpt': 'bool',
+  'band_steps_all_day': 'bool',
   'count_reps': 'bool',
   'cycle_tracking_enabled': 'bool',
   'dev.mode': 'bool',

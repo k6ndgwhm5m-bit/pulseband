@@ -2237,6 +2237,8 @@
   "settingsAlarmRowTitle": "Alarme",
   "settingsAlarmRowSub": "Vibra no seu pulso",
   "settingsGroupThisPhone": "Este celular",
+  "settingsBandStepsRowTitle": "Passos da pulseira o dia todo",
+  "settingsBandStepsRowSub": "Conta enquanto a pulseira está conectada a este celular. Gasta mais bateria da pulseira",
   "settingsStepsRowTitle": "Passos",
   "settingsStepsRowSub": "O contador de passos do próprio celular, para as horas que a pulseira não cobre",
   "settingsGroupNotifications": "Notificações",

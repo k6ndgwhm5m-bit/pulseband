@@ -2272,6 +2272,8 @@
   "settingsAlarmRowTitle": "Sveglia",
   "settingsAlarmRowSub": "Vibra al polso",
   "settingsGroupThisPhone": "Questo telefono",
+  "settingsBandStepsRowTitle": "Passi dalla fascia tutto il giorno",
+  "settingsBandStepsRowSub": "Conta mentre la fascia è connessa a questo telefono. Consuma più batteria della fascia",
   "settingsStepsRowTitle": "Passi",
   "settingsStepsRowSub": "Il contapassi di questo telefono, per le ore non coperte dalla fascia",
   "settingsGroupNotifications": "Notifiche",

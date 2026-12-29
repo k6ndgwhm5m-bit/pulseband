@@ -383,6 +383,7 @@ class AppState extends ChangeNotifier {
     activeWorkoutType: () => activeWorkout?.type,
     breathing: () => breathingActive || breathingWindowOpen,
     reconcileLiveStreams: () => engine.reconcileLiveStreams(),
+    passiveStrapSteps: () => _countsBandStepsAllDay,
   );
 
   late final WorkoutController _workoutController = WorkoutController(
@@ -703,6 +704,8 @@ class AppState extends ChangeNotifier {
     phoneStepsEnabled = prefs.getBool(_kPhoneSteps) ?? false;
     sleepHmmStagesEnabled = prefs.getBool(kSleepHmmStagesPref) ?? false;
     countRepsEnabled = prefs.getBool(_kCountReps) ?? false;
+    bandStepsAllDay = prefs.getBool(_kBandStepsAllDay) ?? true;
+    _liveStreamController.nudge(); // the band may already be connected
     // Pull early without delaying launch. syncPhoneSteps queues a fresh light
     // derive AFTER the sensor rows land, including when an earlier band pass
     // already finished. The screen must not wait for another BLE drain.
@@ -1031,6 +1034,7 @@ class AppState extends ChangeNotifier {
   // switch from callers that never see this class.
   static const String _kHealthSync = kHealthSyncPref;
   static const String _kCountReps = 'count_reps';
+  static const String _kBandStepsAllDay = 'band_steps_all_day';
 
   /// EXPERIMENTAL, default off: the derivation engine re-stages the sleep
   /// window with the HMM classifier (it reads the pref itself on every pass).
@@ -1051,6 +1055,34 @@ class AppState extends ChangeNotifier {
     }
     if (!saved) return false;
     countRepsEnabled = on;
+    notifyListeners();
+    return true;
+  }
+
+  /// Keep a gen4 band's motion stream on in the background, so its steps are
+  /// counted all day and not only while the app is open. On unless the wearer
+  /// switches it off; false here until the stored setting has been read.
+  bool bandStepsAllDay = false;
+
+  /// Only gen4: every other band either counts on its own chip or streams no
+  /// motion we can count.
+  bool get _countsBandStepsAllDay =>
+      bandStepsAllDay &&
+      (paired?.generation ?? engine.state.generation) == 'gen4';
+
+  /// The field moves only once the pref write is accepted.
+  Future<bool> setBandStepsAllDay(bool on) async {
+    bool saved;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      saved = await prefs.setBool(_kBandStepsAllDay, on);
+    } catch (e) {
+      _log('[settings] all-day band steps switch not saved: $e');
+      saved = false;
+    }
+    if (!saved) return false;
+    bandStepsAllDay = on;
+    _liveStreamController.nudge();
     notifyListeners();
     return true;
   }
@@ -2110,6 +2142,8 @@ class AppState extends ChangeNotifier {
       healthShareConsent = false;
       sleepHmmStagesEnabled = false;
       countRepsEnabled = false;
+      bandStepsAllDay = true; // its default; idle with no band paired
+      _bankingRuns.clear();
       TelemetryService.instance.applyConsent(false);
       HealthUploader.instance.deviceId = null; // maybeUpload bails without one
       deviceId = '';
@@ -5134,6 +5168,42 @@ class AppState extends ChangeNotifier {
   }
 
   void resumeDerivationRetention() => _derive.resumeFromBackground();
+
+  /// The app is on screen again: store what the band has counted so far, so the
+  /// day's total is current, and give a paused motion stream another go.
+  void refreshBandSteps() {
+    unawaited(bankLiveSteps());
+    _retryPausedStepStream(_kStepStreamRetryOpenMs);
+  }
+
+  /// When the weak-link fallback was first seen holding back all-day counting.
+  int? _stepStreamPausedMs;
+  static const int _kStepStreamRetryMs = 30 * 60 * 1000;
+  static const int _kStepStreamRetryOpenMs = 5 * 60 * 1000;
+
+  /// The engine drops the motion stream on a struggling link and never tries it
+  /// again by itself, which would end the day's count at the first bad patch.
+  /// Try again once [afterMs] has passed; a link that is still too weak trips
+  /// the same detectors and waits another round.
+  void _retryPausedStepStream(int afterMs, {int? nowMs}) {
+    if (!engine.state.standardHrFallback || !_countsBandStepsAllDay) {
+      _stepStreamPausedMs = null;
+      return;
+    }
+    final now = nowMs ?? DateTime.now().millisecondsSinceEpoch;
+    final since = _stepStreamPausedMs ??= now;
+    // A clock set back starts the wait over instead of extending it.
+    if (now < since) _stepStreamPausedMs = now;
+    if (now - since < afterMs || !engine.isConnected) return;
+    _stepStreamPausedMs = null;
+    // Not from inside the engine's own state callback.
+    scheduleMicrotask(
+        () => unawaited(engine.clearRadioFallbackAndReconcile()));
+  }
+
+  @visibleForTesting
+  void debugRetryPausedStepStream(int nowMs) =>
+      _retryPausedStepStream(_kStepStreamRetryMs, nowMs: nowMs);
   void handleMemoryPressure() => _derive.handleMemoryPressure();
 
   /// A feature session (workout, breathing, ECG capture) is running — the
@@ -5329,6 +5399,19 @@ class AppState extends ChangeNotifier {
   /// it happens to run: a reset between collection and finalization would
   /// otherwise be invisible and a deleted session's steps could be banked back.
   int? _gaitRunsGeneration;
+
+  /// Runs taken out of [_gaitRuns] mid-session that are not stored yet, oldest
+  /// first. They stay in the checkpoint until they are, and a failed write
+  /// leaves them here for the next attempt.
+  final List<LiveStepRun> _bankingRuns = [];
+  int? _bankingRunsGeneration;
+  Future<void>? _sessionBanking;
+  int? _lastSessionBankMs;
+
+  /// How often a session that is still running stores the steps it has counted.
+  /// A connection can last for days now, and the day's total only sees stored
+  /// steps.
+  static const int _kSessionBankEveryMs = 15 * 60 * 1000;
 
   /// Admitted calibration runs for the live 100 Hz pedometer, cached per
   /// session.
@@ -5631,7 +5714,15 @@ class AppState extends ChangeNotifier {
     // Checkpoint once a minute (only on an actual commit, not every frame) so
     // a killed process doesn't lose the whole session — only whatever hasn't
     // completed a minute yet. See _recoverOrphanedLiveSession.
-    if (committedThisTick) unawaited(_checkpointLiveSession());
+    if (committedThisTick) {
+      final last = _lastSessionBankMs ??= nowMs;
+      if ((nowMs - last).abs() >= _kSessionBankEveryMs) {
+        _lastSessionBankMs = nowMs;
+        unawaited(bankLiveSteps());
+      } else {
+        unawaited(_checkpointLiveSession());
+      }
+    }
     if (nowMs - _lastLiveUiNotifyMs >= 1000) {
       _lastLiveUiNotifyMs = nowMs;
       notifyListeners(); // live readout re-counts the partial minute on read
@@ -5723,8 +5814,86 @@ class AppState extends ChangeNotifier {
     if (ResetGate.changedSince(resetGeneration)) return;
     // The session ended cleanly and is now durably recorded — the checkpoint
     // that would otherwise let a killed-process session recover is no longer
-    // needed.
-    await _clearLiveSessionCheckpoint();
+    // needed, unless a mid-session save still has runs to store.
+    if (_bankingRuns.isEmpty) {
+      await _clearLiveSessionCheckpoint();
+    } else {
+      await _checkpointLiveSession();
+    }
+  }
+
+  /// Store the steps counted so far without ending the session. Safe to call at
+  /// any time; a call that finds one running joins it.
+  Future<void> bankLiveSteps() {
+    final running = _sessionBanking;
+    if (running != null) return running;
+    // Read before anything is awaited: recovery that already started must
+    // finish first, and recovery that starts later waits for [_liveFinalize].
+    final earlier = [_orphanRecovery, _liveFinalize];
+    final banking = _bankLiveSteps(earlier).whenComplete(() {
+      _sessionBanking = null;
+    });
+    _sessionBanking = banking;
+    _liveFinalize = _bankedWith(_liveFinalize, banking);
+    return banking;
+  }
+
+  Future<void> _bankLiveSteps(List<Future<void>?> earlier) async {
+    for (final f in earlier) {
+      try {
+        await f;
+      } catch (_) {} // its own caller reports it
+    }
+    final pendingGeneration = _bankingRunsGeneration;
+    if (pendingGeneration != null &&
+        ResetGate.changedSince(pendingGeneration)) {
+      _bankingRuns.clear(); // counted before a data reset: gone with it
+    }
+    if (_gaitRuns.isEmpty && _bankingRuns.isEmpty) return;
+    final resetGeneration = _gaitRunsGeneration ??
+        _bankingRunsGeneration ??
+        ResetGate.generation;
+    if (ResetGate.changedSince(resetGeneration)) return;
+    _bankingRunsGeneration = resetGeneration;
+    _bankingRuns.addAll(_gaitRuns.runs);
+    _gaitRuns.clear();
+    var stored = false;
+    var pastDay = false;
+    try {
+      // The checkpoint must hold these exact windows before the first row is
+      // written: recovery recognises a stored run by its window.
+      await _checkpointLiveSession();
+      while (_bankingRuns.isNotEmpty) {
+        final run = _bankingRuns.first;
+        // A retry can find that recovery stored it in the meantime.
+        if (!await LocalDb.hasLiveCoverageWindow(run.startTs, run.endTs,
+            source: kStepSourceStrap)) {
+          await _bankGaitRuns([run], resetGeneration: resetGeneration);
+        }
+        if (_bankingRuns.isNotEmpty) _bankingRuns.removeAt(0);
+        stored = true;
+        pastDay |= dayLabelOf(DateTime.fromMillisecondsSinceEpoch(
+                run.startTs * 1000)) !=
+            todayLabel();
+      }
+    } catch (e) {
+      if (ResetGate.changedSince(resetGeneration)) {
+        _bankingRuns.clear();
+        return;
+      }
+      _log('[steps] mid-session save failed, will retry: $e');
+    }
+    if (ResetGate.changedSince(resetGeneration)) return;
+    if (_bankingRuns.isEmpty && _gaitRuns.isEmpty) {
+      await _clearLiveSessionCheckpoint();
+    } else {
+      await _checkpointLiveSession();
+    }
+    if (!stored || _disposed || ResetGate.active) return;
+    // Held until the app is open when backgrounded (see DeriveScheduler). The
+    // light pass only covers today.
+    _deriveScheduler.markStoredData();
+    if (pastDay) _deriveScheduler.requestHeavy();
   }
 
   /// Persist [runs] as `live_coverage` rows under the STRAP source.
@@ -5788,12 +5957,14 @@ class AppState extends ChangeNotifier {
   static const String _kLiveSessionCheckpoint = 'live_session_checkpoint';
 
   Future<void> _checkpointLiveSession() async {
-    if (_gaitRuns.isEmpty) return;
+    if (_gaitRuns.isEmpty && _bankingRuns.isEmpty) return;
     // The runs were collected under THEIR generation, not the one current now:
     // a reset that began or finished since must not have its deleted steps
     // written back (and recovered after the next connect). Refused up front
     // and again after the reads below.
-    final resetGeneration = _gaitRunsGeneration ?? ResetGate.generation;
+    final resetGeneration = _gaitRunsGeneration ??
+        _bankingRunsGeneration ??
+        ResetGate.generation;
     if (ResetGate.changedSince(resetGeneration)) return;
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -5807,7 +5978,7 @@ class AppState extends ChangeNotifier {
         // (the open run keeps growing), never appended to.
         jsonEncode({
           'runs': [
-            for (final r in _gaitRuns.runs)
+            for (final r in [..._bankingRuns, ..._gaitRuns.runs])
               [
                 r.startTs,
                 r.endTs,
@@ -6277,6 +6448,7 @@ class AppState extends ChangeNotifier {
   void _onEngineState(String deviceId, DeviceState s) {
     if (_resetting || _replacingBand) return; // candidate is not the primary yet
     _appendLiveHr(deviceId, s.liveHr, s.liveHrAt);
+    _retryPausedStepStream(_kStepStreamRetryMs);
     // Bank the name the moment the band says it, so it survives the
     // disconnect. Written through `cleanDeviceLabel` for the same reason the
     // BLE side reads through it: a garbled response must never become the

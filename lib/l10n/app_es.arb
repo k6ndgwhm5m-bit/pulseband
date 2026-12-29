@@ -2237,6 +2237,8 @@
   "settingsAlarmRowTitle": "Alarma",
   "settingsAlarmRowSub": "Vibra en tu muñeca",
   "settingsGroupThisPhone": "Este teléfono",
+  "settingsBandStepsRowTitle": "Pasos de la banda todo el día",
+  "settingsBandStepsRowSub": "Cuenta mientras la banda está conectada a este teléfono. Gasta más batería de la banda",
   "settingsStepsRowTitle": "Pasos",
   "settingsStepsRowSub": "El propio contador de pasos de este teléfono, para las horas que la banda no cubre",
   "settingsGroupNotifications": "Notificaciones",
