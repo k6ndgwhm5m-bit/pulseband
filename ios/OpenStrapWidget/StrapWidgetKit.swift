@@ -448,7 +448,10 @@ enum SW {
       let zones = Self.zones(twoSided, p)
       // The dot, on the arc's centre line: 0 degrees is 3 o'clock, z = 0 is
       // the top (-90), each z is 50 degrees.
-      let angle = (-90 + min(max(z, -3), 3) / 3 * 150) * .pi / 180
+      // In typed steps: Xcode 26 gives up on it as one expression.
+      let clamped: Double = min(max(z, -3), 3)
+      let degrees: Double = -90 + clamped / 3 * 150
+      let angle = CGFloat(degrees * Double.pi / 180)
       ZStack {
         ForEach(Array(zones.enumerated()), id: \.offset) { _, zone in
           Circle()
