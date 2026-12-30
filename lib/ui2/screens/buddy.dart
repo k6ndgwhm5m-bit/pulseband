@@ -93,7 +93,9 @@ class _BuddyScreenState extends State<BuddyScreen> {
   void _onName() {
     final text = _field.text;
     if (!_refused.contains(Prefs.coachBuddyName) &&
-        text == Prefs.getString(Prefs.coachBuddyName, '')) return;
+        text == Prefs.getString(Prefs.coachBuddyName, '')) {
+      return;
+    }
     _save(Prefs.coachBuddyName, text);
   }
 
