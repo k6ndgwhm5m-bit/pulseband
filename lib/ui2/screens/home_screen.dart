@@ -103,7 +103,6 @@ import '../ui2.dart';
 import '../skeleton/async_section.dart';
 import '../guides/help_entry.dart';
 import 'ai_briefing.dart' show AiBriefingScreen;
-import 'buddy.dart' show BuddyCard;
 import 'day_timeline.dart' show DayTimelineScreen;
 import 'health_screen.dart' show skinTempText;
 import 'log_sheet.dart' show logRow;
@@ -3548,6 +3547,7 @@ class _HomeScreenState extends State<HomeScreen>
         if (_day == null || _day == todayLabel())
           ...[
             _emptyDials(c, const HomeData()),
+            if (widget.data == null) _bareSteps(c, const HomeData()),
             if (widget.data == null)
               const TodayLiveHr(key: ValueKey('home-live-hr')),
           ],
@@ -3857,14 +3857,18 @@ class _HomeScreenState extends State<HomeScreen>
       if (!bare) ...[
         const _RecoveryStallCard(),
       ],
-      if (isToday) ...[
-        if (bare) const SizedBox(height: S.x3),
-        const BuddyCard(),
+      if (bare && isToday && widget.data == null) ...[
         const SizedBox(height: S.x3),
+        _bareSteps(c, d),
       ],
       if (!bare) ...[
         _steps(c, d, isToday: isToday),
         const SizedBox(height: S.x3),
+      ],
+      // The two live readings are never behind "Show more".
+      if (isToday && widget.data == null)
+        const TodayLiveHr(key: ValueKey('home-live-hr')),
+      if (!bare) ...[
         // ── the rollup was withheld, not absent ──
         // A warning, so it is never behind "Show more".
         if (stale != null) ...[
@@ -3873,8 +3877,6 @@ class _HomeScreenState extends State<HomeScreen>
         ],
         _moreRow(c, p, l, more),
       ],
-      if (more && isToday && widget.data == null)
-        const TodayLiveHr(key: ValueKey('home-live-hr')),
       if (more && isToday) ..._logging(c),
       if (!bare && more) ...[
 
@@ -4062,7 +4064,7 @@ class _HomeScreenState extends State<HomeScreen>
     if (mounted && widget.data == null) _loadStreak();
   }
 
-  /// Home is the rings, the buddy and the steps; the rest waits behind this.
+  /// Home is the rings, the steps and the live heart rate; the rest waits behind this.
   Widget _moreRow(BuildContext c, P p, AppLocalizations? l, bool more) =>
       Center(
         child: Pressable(
@@ -4086,7 +4088,19 @@ class _HomeScreenState extends State<HomeScreen>
         ),
       );
 
-  /// The day's steps, full width under the buddy: the one number people
+  /// A day with nothing stored yet still counts the walk in progress. Until
+  /// there is one there is no tile: the card above says why the day is empty.
+  Widget _bareSteps(BuildContext c, HomeData d) => LiveSteps(
+        builder: (c, live) => live == null ||
+                (d.dayId != null && d.dayId != todayLabel())
+            ? const SizedBox.shrink()
+            : Padding(
+                padding: const EdgeInsets.only(bottom: S.x3),
+                child: _stepsTile(c, d, isToday: true, live: live),
+              ),
+      );
+
+  /// The day's steps, full width under the rings: the one number people
   /// open Home for between two nights. The only place Home shows the count.
   Widget _steps(BuildContext c, HomeData d, {required bool isToday}) =>
       isToday && widget.data == null
@@ -4125,6 +4139,8 @@ class _HomeScreenState extends State<HomeScreen>
             : steps == null
           ? (l?.homeStepsNotRecorded ?? 'Not recorded')
           : [
+              // First, so a long line cannot cut it off.
+              if (stepsAreLive(activity.steps, live)) l?.stepsLive ?? 'Live',
               if (activity.stepGoal > 0)
                 l?.homeStepsPercentGoal(
                         ((steps / activity.stepGoal) * 100).clamp(0, 999).round(),
@@ -4133,7 +4149,6 @@ class _HomeScreenState extends State<HomeScreen>
               ?(live != null && steps != activity.steps.value
                   ? stepSensorName(strap: live.strap, phone: live.phone, l)
                   : stepSensorLabel(activity.steps, l)),
-              if (stepsAreLive(activity.steps, live)) l?.stepsLive ?? 'Live',
             ].join(' · '),
         section: HomeRingKind.strain, onTap: d.failedRings.contains(HomeRingKind.strain)
             ? null

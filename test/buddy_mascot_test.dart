@@ -47,6 +47,29 @@ void main() {
     await t.pumpWidget(const SizedBox());
   });
 
+  testWidgets('held while awake he makes his next move, motion off too',
+      (t) async {
+    for (final still in [false, true]) {
+      var taps = 0;
+      await _show(
+          t,
+          BuddyMascot(
+              key: ValueKey(still),
+              size: 56,
+              semanticLabel: 'Your buddy',
+              onTap: () => taps++),
+          still: still);
+      final s = _state(t);
+      expect(s.life.move, BuddyMove.wave);
+      await t.longPress(find.byType(BuddyMascot));
+      expect(s.life.move, BuddyMove.jump);
+      expect(taps, 0);
+      await t.tap(find.byType(BuddyMascot));
+      expect(taps, 1);
+      await t.pumpWidget(const SizedBox());
+    }
+  });
+
   testWidgets('his eyes go to the finger and come back', (t) async {
     await _show(t, buddy());
     final s = _state(t);

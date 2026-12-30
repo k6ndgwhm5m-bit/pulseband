@@ -14,6 +14,8 @@ import 'package:openstrap_edge/l10n/app_localizations.dart';
 import 'package:openstrap_edge/state/prefs.dart';
 import 'package:openstrap_edge/theme/theme_controller.dart';
 import 'package:openstrap_edge/ui2/screens/buddy.dart';
+import 'package:openstrap_edge/ui2/screens/buddy_mascot.dart';
+import 'package:openstrap_edge/ui2/screens/buddy_play.dart';
 import 'package:openstrap_edge/ui2/screens/coach.dart';
 import 'package:openstrap_edge/ui2/ui2.dart';
 
@@ -91,11 +93,42 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
-  testWidgets('the Home card shows the name, and opens set-up without a model',
+  testWidgets('the small buddy opens a page with everything to do with him',
       (t) async {
-    await _pump(t, const Scaffold(body: BuddyCard()));
+    await _pump(
+        t, const Scaffold(body: Center(child: BuddyCompanion())));
+    await t.tap(find.byType(BuddyCompanion));
+    await t.pumpAndSettle();
+    expect(find.byType(BuddyHub), findsOneWidget);
+    for (final way in ['Chat', 'Poses', 'Play', 'Name and personality']) {
+      expect(find.text(way), findsOneWidget, reason: way);
+    }
+    await t.tap(find.text('Play'));
+    await t.pumpAndSettle();
+    expect(find.byType(BuddyPlayScreen), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('held, the small buddy wakes up and stays on the page',
+      (t) async {
+    await _pump(
+        t, const Scaffold(body: Center(child: BuddyCompanion())));
+    final s = t.state<BuddyMascotState>(find.byType(BuddyMascot));
+    await t.pumpAndSettle();
+    expect(s.life.asleep, isTrue);
+    await t.longPress(find.byType(BuddyCompanion));
+    await t.pump();
+    expect(s.life.asleep, isFalse);
+    expect(s.life.move, BuddyMove.jump);
+    expect(find.byType(BuddyHub), findsNothing);
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('chatting with a buddy that has no name opens set-up first',
+      (t) async {
+    await _pump(t, const BuddyHub());
     expect(find.text('Your AI buddy'), findsOneWidget);
-    await t.tap(find.text('Your AI buddy'));
+    await t.tap(find.text('Chat'));
     await t.pumpAndSettle();
     expect(find.byType(BuddyScreen), findsOneWidget);
   });
@@ -103,9 +136,10 @@ void main() {
   testWidgets('a named buddy with no model asks for one, and a rename shows',
       (t) async {
     await Prefs.setStringAcked(Prefs.coachBuddyName, 'Max');
-    await _pump(t, const Scaffold(body: BuddyCard()));
+    await _pump(t, const BuddyHub());
+    expect(find.text('Max'), findsOneWidget);
     expect(find.text('Choose a model'), findsOneWidget);
-    await t.tap(find.text('Max'));
+    await t.tap(find.text('Chat'));
     await t.pumpAndSettle();
     expect(find.byType(CoachSetup), findsOneWidget);
 

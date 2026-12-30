@@ -5111,5 +5111,6 @@
   "buddyPlay": "Jugar",
   "buddyPlayCatches": "Atrapadas",
   "buddyThrow": "Lanzar la pelota",
-  "buddyPlayHow": "Lanza la pelota. Acaricia a tu compañero para ver corazones."
+  "buddyPlayHow": "Lanza la pelota. Acaricia a tu compañero para ver corazones.",
+  "buddyOpenLabel": "Tu compañero. Toca para abrir, mantén pulsado para jugar."
 }

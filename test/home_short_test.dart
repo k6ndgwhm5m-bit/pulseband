@@ -1,4 +1,4 @@
-// Home starts short: rings, buddy, steps. The rest is one tap away and stays
+// Home starts short: rings, steps, live heart rate. The rest is one tap away and stays
 // open once asked for.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -7,11 +7,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:openstrap_edge/coach/coach_config.dart';
 import 'package:openstrap_edge/data/day_label.dart';
+import 'package:openstrap_edge/data/live_coverage_policy.dart'
+    show CoverageSpan;
 import 'package:openstrap_edge/data/local_repository.dart';
 import 'package:openstrap_edge/state/app_state.dart';
 import 'package:openstrap_edge/state/home_layout.dart';
 import 'package:openstrap_edge/state/prefs.dart';
-import 'package:openstrap_edge/ui2/screens/buddy.dart';
+import 'package:openstrap_edge/sync/paired_device.dart' show PairedDevice;
+import 'package:openstrap_edge/ui2/screens/buddy_mascot.dart';
 import 'package:openstrap_edge/ui2/screens/screens.dart';
 import 'package:openstrap_edge/ui2/ui2.dart';
 
@@ -34,7 +37,51 @@ class _Repo extends LocalRepository {
   Future<List<String>> availableDays() async => [todayLabel()];
 }
 
+/// A morning with nothing worked out yet.
+class _EmptyRepo extends _Repo {
+  @override
+  Future<Map<String, dynamic>> getToday() async => {
+        'daily': const {},
+        'sleep': const {},
+        'status': {'today_day': todayLabel()},
+      };
+}
+
 void main() {
+  testWidgets('a day with nothing stored yet still shows the walk so far',
+      (t) async {
+    SharedPreferences.setMockInitialValues({});
+    await Prefs.reload();
+    final app = AppState.forTesting();
+    addTearDown(app.dispose);
+    app.paired = PairedDevice('r1', 's1', generation: 'gen4');
+    app.repo = _EmptyRepo();
+    t.view.physicalSize = const Size(390 * 3, 6000 * 3);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(MultiProvider(
+      providers: [
+        ChangeNotifierProvider<AppState>.value(value: app),
+        ChangeNotifierProvider(create: (_) => CoachConfig()),
+      ],
+      child: MaterialApp(
+        theme: buildTheme(Brightness.light),
+        home: const Scaffold(body: HomeScreen(hour: 9)),
+      ),
+    ));
+    for (var i = 0; i < 40; i++) {
+      await t.pump(const Duration(milliseconds: 20));
+    }
+    expect(find.text('64'), findsNothing);
+    final at = DateTime.now().millisecondsSinceEpoch ~/ 1000;
+    app.debugSetTodaySpans([
+      CoverageSpan(startTs: at - 1, endTs: at, steps: 64, fromBand: true),
+    ]);
+    await t.pump();
+    expect(find.text('64'), findsOneWidget);
+    await t.pumpWidget(const SizedBox());
+  });
+
   testWidgets('the rest of Home waits behind Show more, and the choice is kept',
       (t) async {
     SharedPreferences.setMockInitialValues({});
@@ -64,9 +111,16 @@ void main() {
     }
 
     await settle();
-    expect(find.byType(BuddyCard), findsOneWidget);
-    expect(find.text('Steps'), findsWidgets);
-    expect(find.byType(TodayLiveHr), findsNothing);
+    // The buddy stands beside the tabs, not in the page.
+    expect(find.byType(BuddyMascot), findsNothing);
+    final tile = find.ancestor(
+        of: find.text('Steps'), matching: find.byType(SignalCard));
+    expect(tile, findsOneWidget);
+    // The two live readings are there without asking, steps first.
+    expect(find.byType(TodayLiveHr), findsOneWidget);
+    expect(t.getTopLeft(tile).dy,
+        lessThan(t.getTopLeft(find.byType(TodayLiveHr)).dy));
+    expect(find.text('Show more'), findsOneWidget);
 
     await t.tap(find.text('Show more'));
     await settle();
@@ -75,7 +129,8 @@ void main() {
 
     await t.tap(find.text('Show less'));
     await settle();
-    expect(find.byType(TodayLiveHr), findsNothing);
+    expect(find.text('Show more'), findsOneWidget);
+    expect(find.byType(TodayLiveHr), findsOneWidget);
     expect(t.takeException(), isNull);
   });
 }

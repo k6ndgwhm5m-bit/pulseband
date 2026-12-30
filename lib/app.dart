@@ -35,6 +35,7 @@ import 'ui2/profile/alarm.dart';
 import 'ui2/profile/profile.dart';
 import 'ui2/screens/ai_briefing.dart';
 import 'ui2/screens/athlete_type.dart';
+import 'ui2/screens/buddy.dart' show BuddyCompanion;
 import 'ui2/screens/calm_breathing.dart';
 import 'ui2/screens/what_changed.dart';
 import 'ui2/screens/health_screen.dart';
@@ -760,6 +761,7 @@ class _ShellState extends State<AppMainShell> implements GuideShellLink {
       initial: _domain,
       selection: _selection,
       banner: live ? const _LiveSessionBar() : null,
+      companion: const BuddyCompanion(),
       onSelect: (d) {
         _domain = d;
         if (_persistSelection) Prefs.setInt(Prefs.shellTabV2, d.index);

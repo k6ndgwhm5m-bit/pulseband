@@ -1,4 +1,5 @@
-// Whether Home shows everything, or only the rings, the buddy and the steps.
+// Whether Home shows everything, or only the rings, the steps and the live
+// heart rate.
 import 'package:flutter/foundation.dart';
 
 import 'prefs.dart';

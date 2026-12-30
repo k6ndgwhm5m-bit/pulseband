@@ -226,7 +226,7 @@ class Prefs {
   static const String coachBuddyName = 'coach_buddy_name';
   static const String coachBuddyTone = 'coach_buddy_tone';
 
-  /// Home shows everything rather than the rings, the buddy and the steps.
+  /// Home shows everything rather than the rings and the live readings.
   static const String homeShowAll = 'ui.home_show_all';
 
   /// The buddy says its camera corrections out loud. Absent = on.

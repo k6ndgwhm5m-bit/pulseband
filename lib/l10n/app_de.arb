@@ -5111,5 +5111,6 @@
   "buddyPlay": "Spielen",
   "buddyPlayCatches": "Gefangen",
   "buddyThrow": "Ball werfen",
-  "buddyPlayHow": "Wirf den Ball. Streichle deinen Buddy für Herzen."
+  "buddyPlayHow": "Wirf den Ball. Streichle deinen Buddy für Herzen.",
+  "buddyOpenLabel": "Dein Buddy. Tippen zum Öffnen, halten zum Spielen."
 }

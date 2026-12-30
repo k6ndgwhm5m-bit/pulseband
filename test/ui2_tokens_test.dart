@@ -204,9 +204,9 @@ void main() {
 /// this list fails the test above, so the choice has to be made rather than
 /// drifted into.
 const _notComponents = {
-  // The buddy's own screen, and its Home row, which reads the saved name and
-  // the coach's setup (both pumped by test/ai_buddy_test.dart).
-  'BuddyScreen', 'BuddyCard',
+  // The buddy's own screens, and the small one beside the tabs, which read the
+  // saved name and the coach's setup (all pumped by test/ai_buddy_test.dart).
+  'BuddyScreen', 'BuddyHub', 'BuddyCompanion',
   // Whole screens; the second needs the phone's camera (both pumped by
   // test/buddy_poses_test.dart).
   'BuddyPosesScreen', 'PoseCameraScreen',

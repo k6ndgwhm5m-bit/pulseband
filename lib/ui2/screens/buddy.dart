@@ -27,18 +27,44 @@ BuddyTone? buddyTone() =>
 
 String _name() => buddyNameClean(Prefs.getString(Prefs.coachBuddyName, ''));
 
-/// The buddy on Home, with the ways to use it: chat, talk, and positions.
-///
-/// Its name opens the buddy's own screen until it has one, then the chat (or
-/// the choice of a model, when there is none yet).
-class BuddyCard extends StatefulWidget {
-  const BuddyCard({super.key});
+Future<void> _push(BuildContext c, Widget w, String route) =>
+    Navigator.of(c).push(themedRoute((_) => w, name: route));
+
+/// The buddy beside every tab, small. A tap opens his page; held, he reacts,
+/// and wakes first if he had dozed off.
+class BuddyCompanion extends StatefulWidget {
+  const BuddyCompanion({super.key});
+
+  static const double size = 56;
 
   @override
-  State<BuddyCard> createState() => _BuddyCardState();
+  State<BuddyCompanion> createState() => _BuddyCompanionState();
 }
 
-class _BuddyCardState extends State<BuddyCard> {
+class _BuddyCompanionState extends State<BuddyCompanion> {
+  @override
+  Widget build(BuildContext c) => BuddyMascot(
+        size: BuddyCompanion.size,
+        tone: buddyTone(),
+        semanticLabel: AppLocalizations.of(c)?.buddyOpenLabel ??
+            'Your buddy. Tap to open, hold to play.',
+        onTap: () async {
+          await _push(c, const BuddyHub(), 'BuddyHub');
+          // A new personality changes how he looks.
+          if (mounted) setState(() {});
+        },
+      );
+}
+
+/// His page: himself, and the four things to do with him.
+class BuddyHub extends StatefulWidget {
+  const BuddyHub({super.key});
+
+  @override
+  State<BuddyHub> createState() => _BuddyHubState();
+}
+
+class _BuddyHubState extends State<BuddyHub> {
   @override
   Widget build(BuildContext c) {
     final l = AppLocalizations.of(c);
@@ -52,74 +78,112 @@ class _BuddyCardState extends State<BuddyCard> {
       if (mounted) setState(() {});
     }
 
-    Future<void> screen(Widget w, String route) =>
-        Navigator.of(c).push(themedRoute((_) => w, name: route));
+    void setUp() =>
+        open(() => _push(c, const BuddyScreen(), 'BuddyScreen'));
+    void chat() => name.isEmpty ? setUp() : open(() => openCoach(c));
 
-    Future<void> chat() => open(() => name.isNotEmpty
-        ? openCoach(c)
-        : screen(const BuddyScreen(), 'BuddyScreen'));
+    final ways = [
+      _way(c, LucideIcons.messageCircle, l?.buddyChat ?? 'Chat', chat),
+      if (BuddyVoice.supported)
+        _way(c, LucideIcons.mic, l?.buddyTalk ?? 'Talk',
+            () => open(() => openCoach(c, talk: true))),
+      _way(
+          c,
+          LucideIcons.personStanding,
+          l?.buddyPoses ?? 'Poses',
+          () => open(
+              () => _push(c, const BuddyPosesScreen(), 'BuddyPosesScreen'))),
+      _way(
+          c,
+          LucideIcons.gamepad2,
+          l?.buddyPlay ?? 'Play',
+          () => open(
+              () => _push(c, const BuddyPlayScreen(), 'BuddyPlayScreen'))),
+    ];
 
-    return Column(children: [
-      BuddyMascot(
-        size: 132,
-        tone: buddyTone(),
-        semanticLabel: l?.buddyMascotLabel ?? 'Your buddy. Tap to play.',
-      ),
-      Pressable(
-        onTap: chat,
+    return Scaffold(
+      backgroundColor: p.bg,
+      body: SafeArea(
+        bottom: false,
         child: Column(children: [
-          Text(name.isEmpty ? (l?.buddyTitle ?? 'Your AI buddy') : name,
-              textAlign: TextAlign.center,
-              style: F.t2.copyWith(color: p.ink)),
-          Text(
-            ready
-                ? (l?.buddyCardAsk ??
-                    'Ask about your sleep, recovery or training')
-                : name.isEmpty
-                    ? (l?.buddyCardSetUp ?? 'Give it a name and a personality')
-                    : (l?.coachChooseModelFix ?? 'Choose a model'),
-            textAlign: TextAlign.center,
-            style: F.cap.copyWith(color: p.ink3),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: S.x4),
+            child: NavBar(
+                name.isEmpty ? (l?.buddyTitle ?? 'Your AI buddy') : name),
+          ),
+          Expanded(
+            child: ListView(padding: underHomeBar(c, pad), children: [
+              const SizedBox(height: S.x6),
+              Center(
+                child: BuddyMascot(
+                  size: 200,
+                  tone: buddyTone(),
+                  semanticLabel:
+                      l?.buddyMascotLabel ?? 'Your buddy. Tap to play.',
+                ),
+              ),
+              const SizedBox(height: S.x4),
+              Text(
+                ready
+                    ? (l?.buddyCardAsk ??
+                        'Ask about your sleep, recovery or training')
+                    : name.isEmpty
+                        ? (l?.buddyCardSetUp ??
+                            'Give it a name and a personality')
+                        : (l?.coachChooseModelFix ?? 'Choose a model'),
+                textAlign: TextAlign.center,
+                style: F.cap.copyWith(color: p.ink3),
+              ),
+              const SizedBox(height: S.x6),
+              for (var i = 0; i < ways.length; i += 2) ...[
+                if (i > 0) const SizedBox(height: S.x3),
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(child: ways[i]),
+                      if (i + 1 < ways.length) ...[
+                        const SizedBox(width: S.x3),
+                        Expanded(child: ways[i + 1]),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+              const SizedBox(height: S.x4),
+              Center(
+                child: Pressable(
+                  onTap: setUp,
+                  child: Text(l?.buddyMenuTitle ?? 'Name and personality',
+                      style: F.cap.copyWith(color: p.ink3)),
+                ),
+              ),
+            ]),
           ),
         ]),
       ),
-      const SizedBox(height: S.x2),
-      Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _way(c, LucideIcons.messageCircle, l?.buddyChat ?? 'Chat', chat),
-          if (BuddyVoice.supported)
-            _way(c, LucideIcons.mic, l?.buddyTalk ?? 'Talk',
-                () => open(() => openCoach(c, talk: true))),
-          _way(c, LucideIcons.personStanding, l?.buddyPoses ?? 'Poses',
-              () => open(() => screen(
-                  const BuddyPosesScreen(), 'BuddyPosesScreen'))),
-          _way(c, LucideIcons.gamepad2, l?.buddyPlay ?? 'Play',
-              () => open(() => screen(
-                  const BuddyPlayScreen(), 'BuddyPlayScreen'))),
-        ],
-      ),
-    ]);
+    );
   }
 
   /// One of the things to do with him.
   Widget _way(BuildContext c, IconData icon, String label, VoidCallback tap) {
     final p = P.of(c);
-    return Expanded(
-      child: Pressable(
-        onTap: tap,
-        child: Column(children: [
-          Container(
-            padding: const EdgeInsets.all(S.x3),
-            decoration: BoxDecoration(color: p.card, shape: BoxShape.circle),
-            child: Icon(icon, size: 20, color: p.on(kCoachAccent)),
-          ),
-          const SizedBox(height: S.x1),
-          Text(label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: F.cap.copyWith(color: p.ink)),
-        ]),
+    return Pressable(
+      onTap: tap,
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: S.x3, vertical: S.x5),
+        decoration: BoxDecoration(color: p.card, borderRadius: R.rLg),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, size: 24, color: p.on(kCoachAccent)),
+            const SizedBox(height: S.x2),
+            Text(label,
+                textAlign: TextAlign.center,
+                style: F.body.copyWith(color: p.ink)),
+          ],
+        ),
       ),
     );
   }

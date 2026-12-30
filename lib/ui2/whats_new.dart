@@ -22,6 +22,11 @@ import 'ui2.dart';
 ///
 /// MAINTAINERS: add the current release here when it ships. No entry = no sheet.
 const Map<String, List<String>> kWhatsNew = {
+  '0.16.0': [
+    'Your buddy now sits small at the side of every page. Tap to chat, talk, see poses or play.',
+    'Hold your buddy and he reacts, even when he is asleep.',
+    'Live steps and live heart rate are back near the top of Home.',
+  ],
   '0.15.0': [
     'A calmer Home: your rings, your buddy and your steps. Tap Show more for the rest.',
     'Play ball with your buddy, or stroke it for hearts.',

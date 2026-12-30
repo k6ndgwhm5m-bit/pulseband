@@ -70,6 +70,10 @@ class Pressable extends StatefulWidget {
   /// says false. [onTap] stays the single press.
   final bool Function()? onHold;
 
+  /// A second thing a long press does. Only for something the screen also
+  /// works without: nothing on it says a long press is there.
+  final VoidCallback? onLongPress;
+
   // There is no `expand: false`. It used to exist, documented as "the hit area
   // is still expanded via the parent's slop" — no such mechanism was ever in
   // this codebase, so what it actually did was drop the 44 pt minimum at seven
@@ -84,6 +88,7 @@ class Pressable extends StatefulWidget {
     this.onTap,
     this.semanticLabel,
     this.onHold,
+    this.onLongPress,
   });
 
   @override
@@ -171,6 +176,7 @@ class _PressableState extends State<Pressable> {
             onTapDown: enabled ? (_) => setState(() => _down = true) : null,
             onTapUp: enabled ? (_) => setState(() => _down = false) : null,
             onTapCancel: enabled ? () => setState(() => _down = false) : null,
+            onLongPress: enabled ? widget.onLongPress : null,
             onLongPressStart: enabled && widget.onHold != null ? _hold : null,
             onLongPressEnd: enabled && widget.onHold != null ? _release : null,
             onLongPressCancel: enabled && widget.onHold != null ? _release : null,

@@ -72,6 +72,11 @@ class AppShell extends StatefulWidget {
   /// belongs inside the domain.
   final Widget? banner;
 
+  /// Stands at the trailing side just above the tab bar, on every tab and over
+  /// its content: the AI buddy. The tabs' lists end far enough down to scroll
+  /// clear of it.
+  final Widget? companion;
+
   /// External selection control. When provided, the shell follows changes to
   /// it and switches tabs WITHOUT being recreated, so a programmatic jump
   /// (a notification deep link) keeps every visited tab's state — scroll
@@ -88,6 +93,7 @@ class AppShell extends StatefulWidget {
     this.initial = ShellDomain.today,
     this.onSelect,
     this.banner,
+    this.companion,
     this.selection,
     this.waiting = const {},
   });
@@ -222,20 +228,36 @@ class _AppShellState extends State<AppShell> {
           child: Column(
             children: [
               Expanded(
-                child: IndexedStack(
-                  index: _current.index,
-                  children: [
-                    // An unvisited tab is an empty box, not a built screen — the
-                    // old shell built all forty screens' worth of state on launch.
-                    for (final d in ShellDomain.values)
-                      if (_built.contains(d))
-                        PrimaryScrollController(
-                          controller: _scroll[d]!,
-                          child: widget.builder(c, d),
-                        )
-                      else
-                        const SizedBox.shrink(),
-                  ],
+                // A context from inside the Scaffold: its bottom padding is what
+                // the glass bar covers.
+                child: Builder(
+                  builder: (inner) => Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      IndexedStack(
+                        index: _current.index,
+                        children: [
+                          // An unvisited tab is an empty box, not a built
+                          // screen — the old shell built all forty screens'
+                          // worth of state on launch.
+                          for (final d in ShellDomain.values)
+                            if (_built.contains(d))
+                              PrimaryScrollController(
+                                controller: _scroll[d]!,
+                                child: widget.builder(c, d),
+                              )
+                            else
+                              const SizedBox.shrink(),
+                        ],
+                      ),
+                      if (widget.companion case final companion?)
+                        PositionedDirectional(
+                          end: S.x2,
+                          bottom: MediaQuery.paddingOf(inner).bottom + S.x2,
+                          child: companion,
+                        ),
+                    ],
+                  ),
                 ),
               ),
               if (widget.banner != null) widget.banner!,

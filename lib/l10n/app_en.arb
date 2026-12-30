@@ -20957,5 +20957,7 @@
   "buddyThrow": "Throw the ball",
   "@buddyThrow": {"description": "Playing ball with the AI buddy: Throw the ball"},
   "buddyPlayHow": "Throw the ball. Stroke your buddy for hearts.",
-  "@buddyPlayHow": {"description": "Playing ball with the AI buddy: Throw the ball. Stroke your buddy for hearts."}
+  "@buddyPlayHow": {"description": "Playing ball with the AI buddy: Throw the ball. Stroke your buddy for hearts."},
+  "buddyOpenLabel": "Your buddy. Tap to open, hold to play.",
+  "@buddyOpenLabel": {"description": "Screen-reader label of the small AI buddy beside every tab. A tap opens its page, a long press makes it react."}
 }

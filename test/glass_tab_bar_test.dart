@@ -35,6 +35,25 @@ void main() {
     expect(find.text('body today 0'), findsOneWidget);
   });
 
+  testWidgets('the companion stands above the bar on every tab', (t) async {
+    await t.pumpWidget(MaterialApp(
+      theme: buildTheme(Brightness.light),
+      home: AppShell(
+        companion: const SizedBox.square(key: ValueKey('buddy'), dimension: 56),
+        builder: (_, d) => Text('body ${d.name}'),
+      ),
+    ));
+    final buddy = find.byKey(const ValueKey('buddy'));
+    final at = t.getRect(buddy);
+    expect(at.right, 800 - S.x2);
+    for (final tab in ['Sleep', 'Activity', 'Health', 'Today']) {
+      expect(at.bottom, lessThan(t.getRect(find.text(tab)).top));
+      await t.tap(find.text(tab));
+      await t.pump();
+      expect(t.getRect(buddy), at, reason: tab);
+    }
+  });
+
   testWidgets('with glass the screen runs under the bar and taps switch tabs',
       (t) async {
     debugLiquidGlass = true;

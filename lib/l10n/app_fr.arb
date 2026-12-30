@@ -5111,5 +5111,6 @@
   "buddyPlay": "Jouer",
   "buddyPlayCatches": "Attrapées",
   "buddyThrow": "Lancer la balle",
-  "buddyPlayHow": "Lance la balle. Caresse ton compagnon pour voir des cœurs."
+  "buddyPlayHow": "Lance la balle. Caresse ton compagnon pour voir des cœurs.",
+  "buddyOpenLabel": "Ton compagnon. Touchez pour ouvrir, maintenez pour jouer."
 }

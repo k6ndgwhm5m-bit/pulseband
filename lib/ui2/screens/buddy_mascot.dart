@@ -13,6 +13,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart' show Ticker;
+import 'package:flutter/services.dart' show HapticFeedback;
 
 import '../../coach/coach_prompt.dart' show BuddyTone;
 import '../skeleton/guide_plot.dart' show GuideDecoration;
@@ -34,6 +35,10 @@ class BuddyMascot extends StatefulWidget {
   /// takes no taps, is silent to a screen reader and rests instead of dozing.
   final String? semanticLabel;
 
+  /// What a tap does instead of making him play: the small one beside the tabs
+  /// opens his page. A long press makes him react either way.
+  final VoidCallback? onTap;
+
   /// Going up makes him jump for joy.
   final int cheers;
 
@@ -47,6 +52,7 @@ class BuddyMascot extends StatefulWidget {
     this.tone,
     this.thinking = false,
     this.semanticLabel,
+    this.onTap,
     this.cheers = 0,
     this.watching,
   });
@@ -136,6 +142,14 @@ class BuddyMascotState extends State<BuddyMascot>
   void _play() {
     _wake(BuddyMove.values[1 + (++_taps) % (BuddyMove.values.length - 1)]);
     // With motion off nothing ticks, so the new face is painted here.
+    if (!_ticker.isActive) life.refresh();
+  }
+
+  /// Held: out of his sleep with a jump, or on to his next move.
+  void _react() {
+    HapticFeedback.mediumImpact();
+    if (!life.asleep) return _play();
+    _wake(BuddyMove.jump);
     if (!_ticker.isActive) life.refresh();
   }
 
@@ -234,7 +248,8 @@ class BuddyMascotState extends State<BuddyMascot>
     if (!_plays) return ExcludeSemantics(child: art);
     return Pressable(
       semanticLabel: widget.semanticLabel,
-      onTap: _play,
+      onTap: widget.onTap ?? _play,
+      onLongPress: _react,
       child: Listener(
         onPointerDown: (e) => _touch(e.localPosition),
         onPointerMove: (e) => _stroke(e.localPosition),

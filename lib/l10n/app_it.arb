@@ -5111,5 +5111,6 @@
   "buddyPlay": "Gioca",
   "buddyPlayCatches": "Prese",
   "buddyThrow": "Lancia la palla",
-  "buddyPlayHow": "Lancia la palla. Accarezza il tuo compagno per vedere i cuori."
+  "buddyPlayHow": "Lancia la palla. Accarezza il tuo compagno per vedere i cuori.",
+  "buddyOpenLabel": "Il tuo compagno. Tocca per aprire, tieni premuto per giocare."
 }

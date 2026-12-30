@@ -217,7 +217,7 @@ class _WorkoutScreenState extends State<WorkoutScreen> with RevisionReload {
         // and cannot do either.
         return ListView(
           padding: EdgeInsets.fromLTRB(
-              0, S.x2, 0, S.x16 + MediaQuery.paddingOf(c).bottom),
+              0, S.x2, 0, S.x16 + S.x4 + MediaQuery.paddingOf(c).bottom),
           children: [
             for (final w in <Widget>[
               ScreenTitle(loc?.tabActivity ?? 'Activity',
