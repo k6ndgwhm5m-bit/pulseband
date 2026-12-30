@@ -2,12 +2,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:openstrap_edge/pose/body_test.dart';
 import 'package:openstrap_edge/pose/body_test_log.dart';
 import 'package:openstrap_edge/pose/pose_check.dart';
 import 'package:openstrap_edge/state/prefs.dart';
+import 'package:openstrap_edge/theme/theme_controller.dart';
 import 'package:openstrap_edge/ui2/screens/body_tests.dart';
 import 'package:openstrap_edge/ui2/screens/buddy_poses.dart';
 import 'package:openstrap_edge/ui2/screens/pose_camera.dart';
@@ -20,8 +22,12 @@ Future<void> _pump(WidgetTester t, Widget home) async {
   t.view.physicalSize = const Size(390 * 3, 844 * 3);
   t.view.devicePixelRatio = 3;
   addTearDown(t.view.reset);
-  await t.pumpWidget(
-      MaterialApp(theme: buildTheme(Brightness.light), home: home));
+  // Above the navigator, as in the app: pages opened from here read it too.
+  final theme = ThemeController.seed(AppThemeChoice.light, Brightness.light);
+  addTearDown(theme.dispose);
+  await t.pumpWidget(ChangeNotifierProvider<ThemeController>.value(
+      value: theme,
+      child: MaterialApp(theme: buildTheme(Brightness.light), home: home)));
   await t.pump();
 }
 
