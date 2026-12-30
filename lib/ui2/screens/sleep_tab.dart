@@ -47,10 +47,12 @@ class SleepTab extends StatelessWidget {
                 'Natural bedtime, weekend shift and schedule consistency',
             () => Navigator.of(c).push(MaterialPageRoute<void>(
                 builder: (_) => const CircadianDetail()))),
-        // The glass tab bar floats over the list; keep its end clear of it.
+        // The glass tab bar and the small buddy float over the list; keep its
+        // end clear of both.
         // Padding, not a spacer after it: Help stays the list's last item.
         Padding(
-          padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(c).bottom),
+          padding:
+              EdgeInsets.only(bottom: MediaQuery.paddingOf(c).bottom + S.x4),
           child: const HelpEntry(topic: GuideTopic.sleep),
         ),
       ],
