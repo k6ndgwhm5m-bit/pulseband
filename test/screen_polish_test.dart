@@ -195,8 +195,8 @@ void main() {
     final steps = find.ancestor(
         of: find.text('Steps'), matching: find.byType(SignalCard));
     expect(
-        t.getTopLeft(find.byType(BuddyCard)).dy -
-            t.getBottomLeft(steps.first).dy,
+        t.getTopLeft(steps.first).dy -
+            t.getBottomLeft(find.byType(BuddyCard)).dy,
         S.x3);
   });
 }

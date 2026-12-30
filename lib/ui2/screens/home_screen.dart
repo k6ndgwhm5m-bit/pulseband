@@ -73,6 +73,7 @@ import '../../l10n/app_localizations.dart';
 import '../../l10n/presentation_text.dart';
 import '../../l10n/display_text.dart';
 import '../../l10n/decimal_text.dart';
+import '../../state/home_layout.dart';
 import '../../state/locale_controller.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -3619,6 +3620,9 @@ class _HomeScreenState extends State<HomeScreen>
         (_days.length <= readinessCompositeMinBaseline ||
             recoveryNightsLeft != null);
 
+    // An empty day is short already, and what is on it says how to fill it.
+    final more = bare || HomeLayout.showAll;
+
     final stale = staleInsightsCard(d.insightsStale, _syncOf(c), l);
     // Above the greeting, not below it: if the app had to rebuild the database
     // to start, that outranks anything else this screen has to say today.
@@ -3852,16 +3856,27 @@ class _HomeScreenState extends State<HomeScreen>
       ],
       if (!bare) ...[
         const _RecoveryStallCard(),
-        _steps(c, d, isToday: isToday),
-        if (isToday) ...[const SizedBox(height: S.x3), const BuddyCard()],
       ],
-      if (isToday && widget.data == null)
-        const TodayLiveHr(key: ValueKey('home-live-hr')),
-      if (isToday) ..._logging(c),
+      if (isToday) ...[
+        if (bare) const SizedBox(height: S.x3),
+        const BuddyCard(),
+        const SizedBox(height: S.x3),
+      ],
       if (!bare) ...[
-
+        _steps(c, d, isToday: isToday),
+        const SizedBox(height: S.x3),
         // ── the rollup was withheld, not absent ──
-        if (stale != null) ...[const SizedBox(height: S.x3), Slow(section: HomeSection.core, child: stale)],
+        // A warning, so it is never behind "Show more".
+        if (stale != null) ...[
+          Slow(section: HomeSection.core, child: stale),
+          const SizedBox(height: S.x3),
+        ],
+        _moreRow(c, p, l, more),
+      ],
+      if (more && isToday && widget.data == null)
+        const TodayLiveHr(key: ValueKey('home-live-hr')),
+      if (more && isToday) ..._logging(c),
+      if (!bare && more) ...[
 
         // ── at a glance ──
         // First, in the first weeks too: resting HR, steps and the night's
@@ -4047,7 +4062,31 @@ class _HomeScreenState extends State<HomeScreen>
     if (mounted && widget.data == null) _loadStreak();
   }
 
-  /// The day's steps, full width right under the rings: the one number people
+  /// Home is the rings, the buddy and the steps; the rest waits behind this.
+  Widget _moreRow(BuildContext c, P p, AppLocalizations? l, bool more) =>
+      Center(
+        child: Pressable(
+          onTap: () => setState(() => HomeLayout.setShowAll(!more)),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: S.x4),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              Flexible(
+                child: Text(
+                  more
+                      ? (l?.homeShowLess ?? 'Show less')
+                      : (l?.homeShowMore ?? 'Show more'),
+                  style: F.cap.copyWith(color: p.ink3),
+                ),
+              ),
+              const SizedBox(width: S.x1),
+              Icon(more ? LucideIcons.chevronUp : LucideIcons.chevronDown,
+                  size: 16, color: p.ink3),
+            ]),
+          ),
+        ),
+      );
+
+  /// The day's steps, full width under the buddy: the one number people
   /// open Home for between two nights. The only place Home shows the count.
   Widget _steps(BuildContext c, HomeData d, {required bool isToday}) =>
       isToday && widget.data == null

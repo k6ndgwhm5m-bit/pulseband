@@ -87,7 +87,7 @@ anything.
 - **A barcode you have scanned before is answered from your own phone.** The
   App keeps a local copy of what it has fetched, so re-scanning the same packet
   asks nobody anything.
-- **The camera reads digits and nothing else.** No photo is taken, stored or
+- **The scanner reads digits and nothing else.** No photo is taken, stored or
   sent. Declining camera access leaves the rest of the food log working.
 - **Everything still works with it off.** Typing the numbers off the pack was
   always the way in and still is.
@@ -100,6 +100,28 @@ License, and their own terms say it must not be used for medical purposes. So a
 scanned figure is treated as something you typed rather than something the App
 measured: anything that fails a basic plausibility check is left blank instead
 of filled in, and every filled box is yours to edit before you save.
+
+**Talking to your buddy (iPhone, optional)**
+You can speak to the AI buddy instead of typing.
+
+- **Speech becomes text on the phone.** The App uses the iPhone's own speech
+  recognition and requires it to work on the device. Where the phone cannot do
+  that for your language, the App says so instead of sending the sound to Apple.
+- **When it listens.** Only after you tap Talk or the microphone, and in a spoken
+  conversation again after each answer, until you stop it or say nothing. It
+  stops when you leave the App.
+- **What is kept and sent.** No sound is recorded or sent. The text is treated
+  exactly like a question you typed: it is saved in the chat and goes to the
+  model you chose for the coach.
+- **The answer is read out** by the iPhone's own voice, on the phone.
+
+**Position check (iPhone, optional)**
+The buddy can use the camera to say how a squat or a plank looks.
+
+- **Everything happens on the phone.** The iPhone finds where your joints are in
+  the picture and the App compares their angles. Nothing is sent anywhere.
+- **Nothing is kept.** No photo or video is taken, and neither the joints nor the
+  repetitions are saved. The camera is on only while that screen is open.
 
 **Voice cues (optional)**
 Spoken cues during workouts (rest, rest over and workout done) use a voice

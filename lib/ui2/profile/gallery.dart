@@ -50,7 +50,9 @@ import '../../compute/findings.dart';
 import '../../models/metric.dart';
 import '../../state/app_state.dart' show AppState;
 import '../../models/activity_suggestion.dart';
+import '../../pose/pose_check.dart' show Stance;
 import '../screens/buddy_mascot.dart';
+import '../screens/buddy_stance.dart';
 import '../screens/detected_activities.dart';
 import '../screens/log_sheet.dart' show LogSheet;
 import '../guides/help_entry.dart';
@@ -859,6 +861,13 @@ Map<String, Widget> extraCases() => {
         children: [
           for (final tone in BuddyTone.values)
             BuddyMascot(size: 72, tone: tone, semanticLabel: 'Your buddy'),
+        ],
+      ),
+      'buddy stance': Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          for (final s in const [Stance.squat, Stance.plank, Stance.tree])
+            BuddyStance(size: 88, stance: s, semanticLabel: 'Your buddy'),
         ],
       ),
       'athlete emblem': Row(

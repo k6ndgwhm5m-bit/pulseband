@@ -226,6 +226,12 @@ class Prefs {
   static const String coachBuddyName = 'coach_buddy_name';
   static const String coachBuddyTone = 'coach_buddy_tone';
 
+  /// Home shows everything rather than the rings, the buddy and the steps.
+  static const String homeShowAll = 'ui.home_show_all';
+
+  /// The buddy says its camera corrections out loud. Absent = on.
+  static const String poseVoice = 'ui.pose_voice';
+
   /// Last-known WHOOP Heart Rate Broadcast (0x180D) toggle state, scoped per strap.
   static String hrBroadcastFor(String deviceId) =>
       'band.hr_broadcast.$deviceId';

@@ -202,8 +202,10 @@ class P {
   Color wash(Color accent, {double strength = 1}) =>
       accent.withValues(alpha: (dark ? .18 : .11) * strength.clamp(0.0, 1.0));
 
+  /// Cards and buttons lie flat; only what floats over the page (level 3 and
+  /// up) casts a shadow.
   List<BoxShadow> el(int level) {
-    if (level <= 0) return const [];
+    if (level <= 2) return const [];
     if (dark) {
       return [
         BoxShadow(

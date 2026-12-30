@@ -22,6 +22,11 @@ import 'ui2.dart';
 ///
 /// MAINTAINERS: add the current release here when it ships. No entry = no sheet.
 const Map<String, List<String>> kWhatsNew = {
+  '0.15.0': [
+    'A calmer Home: your rings, your buddy and your steps. Tap Show more for the rest.',
+    'Talk to your buddy out loud, and it answers in its own voice.',
+    'Your buddy shows six exercise positions, and can check yours with the camera.',
+  ],
   '0.14.0': [
     'One-time alarms, plus reminders for medication and habits.',
     'Optional app lock with Face ID, fingerprint or your passcode.',

@@ -205,6 +205,9 @@ const _notComponents = {
   // The buddy's own screen, and its Home row, which reads the saved name and
   // the coach's setup (both pumped by test/ai_buddy_test.dart).
   'BuddyScreen', 'BuddyCard',
+  // Whole screens; the second needs the phone's camera (both pumped by
+  // test/buddy_poses_test.dart).
+  'BuddyPosesScreen', 'PoseCameraScreen',
   // Owns the band's live stream while mounted; the card it draws, LiveHrCard,
   // is in the gallery (pumped by test/today_live_hr_test.dart).
   'TodayLiveHr',

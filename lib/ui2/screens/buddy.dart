@@ -12,12 +12,13 @@ import '../../coach/coach_prompt.dart'
 import '../../l10n/app_localizations.dart';
 import '../../state/prefs.dart';
 import '../../theme/theme_switcher.dart' show themedRoute;
+import '../../voice/buddy_voice.dart';
 import '../ui2.dart';
 import 'buddy_mascot.dart';
+import 'buddy_poses.dart' show BuddyPosesScreen;
 import 'coach.dart' show coachReady, kCoachAccent, openCoach;
 import 'home_screen.dart' show pad;
 import 'journal_compose.dart' show OsTextField;
-import 'metric_detail.dart' show detailLinkRow;
 
 /// The personality saved last, or null while none is chosen.
 BuddyTone? buddyTone() =>
@@ -25,8 +26,10 @@ BuddyTone? buddyTone() =>
 
 String _name() => buddyNameClean(Prefs.getString(Prefs.coachBuddyName, ''));
 
-/// The buddy on Home: the buddy's own screen until it has a name, then the chat
-/// (or the choice of a model, when there is none yet).
+/// The buddy on Home, with the ways to use it: chat, talk, and positions.
+///
+/// Its name opens the buddy's own screen until it has one, then the chat (or
+/// the choice of a model, when there is none yet).
 class BuddyCard extends StatefulWidget {
   const BuddyCard({super.key});
 
@@ -40,28 +43,75 @@ class _BuddyCardState extends State<BuddyCard> {
     final l = AppLocalizations.of(c);
     final name = _name();
     final ready = name.isNotEmpty && coachReady(c);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: S.x3),
-      child: detailLinkRow(
-        c,
-        LucideIcons.smile,
-        name.isEmpty ? (l?.buddyTitle ?? 'Your AI buddy') : name,
-        ready
-            ? (l?.buddyCardAsk ?? 'Ask about your sleep, recovery or training')
-            : name.isEmpty
-                ? (l?.buddyCardSetUp ?? 'Give it a name and a personality')
-                : (l?.coachChooseModelFix ?? 'Choose a model'),
-        () async {
-          // The chat's menu can rename it too, so both ways back reread it.
-          if (name.isNotEmpty) {
-            await openCoach(c);
-          } else {
-            await Navigator.of(c).push(
-                themedRoute((_) => const BuddyScreen(), name: 'BuddyScreen'));
-          }
-          if (mounted) setState(() {});
-        },
-        leading: BuddyMascot(size: 40, tone: buddyTone()),
+    final p = P.of(c);
+
+    Future<void> open(Future<void> Function() to) async {
+      await to();
+      // The chat's menu can rename it too, so every way back rereads it.
+      if (mounted) setState(() {});
+    }
+
+    Future<void> screen(Widget w, String route) =>
+        Navigator.of(c).push(themedRoute((_) => w, name: route));
+
+    Future<void> chat() => open(() => name.isNotEmpty
+        ? openCoach(c)
+        : screen(const BuddyScreen(), 'BuddyScreen'));
+
+    return Column(children: [
+      BuddyMascot(
+        size: 132,
+        tone: buddyTone(),
+        semanticLabel: l?.buddyMascotLabel ?? 'Your buddy. Tap to play.',
+      ),
+      Pressable(
+        onTap: chat,
+        child: Column(children: [
+          Text(name.isEmpty ? (l?.buddyTitle ?? 'Your AI buddy') : name,
+              textAlign: TextAlign.center,
+              style: F.t2.copyWith(color: p.ink)),
+          Text(
+            ready
+                ? (l?.buddyCardAsk ??
+                    'Ask about your sleep, recovery or training')
+                : name.isEmpty
+                    ? (l?.buddyCardSetUp ?? 'Give it a name and a personality')
+                    : (l?.coachChooseModelFix ?? 'Choose a model'),
+            textAlign: TextAlign.center,
+            style: F.cap.copyWith(color: p.ink3),
+          ),
+        ]),
+      ),
+      const SizedBox(height: S.x2),
+      Wrap(
+        alignment: WrapAlignment.center,
+        spacing: S.x2,
+        children: [
+          _way(c, LucideIcons.messageCircle, l?.buddyChat ?? 'Chat', chat),
+          if (BuddyVoice.supported)
+            _way(c, LucideIcons.mic, l?.buddyTalk ?? 'Talk',
+                () => open(() => openCoach(c, talk: true))),
+          _way(c, LucideIcons.personStanding, l?.buddyPoses ?? 'Poses',
+              () => open(() => screen(
+                  const BuddyPosesScreen(), 'BuddyPosesScreen'))),
+        ],
+      ),
+    ]);
+  }
+
+  /// One of the things to do with him.
+  Widget _way(BuildContext c, IconData icon, String label, VoidCallback tap) {
+    final p = P.of(c);
+    return Pressable(
+      onTap: tap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: S.x4, vertical: S.x2),
+        decoration: BoxDecoration(color: p.card, borderRadius: R.rPill),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          Icon(icon, size: 16, color: p.on(kCoachAccent)),
+          const SizedBox(width: S.x2),
+          Flexible(child: Text(label, style: F.cap.copyWith(color: p.ink))),
+        ]),
       ),
     );
   }

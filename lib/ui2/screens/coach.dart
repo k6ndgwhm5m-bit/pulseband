@@ -25,6 +25,7 @@ import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatf
 import 'package:flutter/material.dart';
 import '../../coach/coach_actions.dart' show coachWorkoutType;
 import '../../coach/coach_apple.dart';
+import 'package:geolocator/geolocator.dart' show Geolocator;
 import 'package:gpt_markdown/gpt_markdown.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
@@ -47,6 +48,7 @@ import '../../integrations/openrouter.dart';
 import '../guides/guide_runner.dart' show GuideRunner;
 import '../../state/vitals_only.dart';
 import '../../theme/theme_switcher.dart' show themedRoute;
+import '../../voice/buddy_voice.dart';
 import 'coach_figures.dart';
 import 'detail_load.dart';
 import 'home_screen.dart' show go, pad, repoOf;
@@ -87,11 +89,12 @@ bool coachReadyNow(BuildContext c) {
 }
 
 /// Opens the coach, asking [ask] straight away when there is one. With no model
-/// behind it yet, the setup opens instead.
+/// behind it yet, the setup opens instead. [talk] starts by listening.
 /// Completes when it is closed again.
-Future<void> openCoach(BuildContext c, {String? ask}) {
+Future<void> openCoach(BuildContext c, {String? ask, bool talk = false}) {
   final Widget w = coachReadyNow(c)
-      ? CoachScreen(initialMessage: ask, startNewSession: ask != null)
+      ? CoachScreen(
+          initialMessage: ask, startNewSession: ask != null, talk: talk)
       : CoachSetup(ask: ask);
   return Navigator.of(c)
       .push(themedRoute((_) => w, name: w.runtimeType.toString()));
@@ -184,8 +187,12 @@ class CoachScreen extends StatefulWidget {
   final String? initialMessage;
   final bool startNewSession;
 
+  /// Opened to talk: it listens straight away.
+  final bool talk;
+
   const CoachScreen({
     super.key,
+    this.talk = false,
     this.initialMessage,
     this.startNewSession = false,
   });
@@ -203,6 +210,13 @@ class _CoachScreenState extends State<CoachScreen> {
   final _scroll = ScrollController();
   bool _busy = false;
   String? _status;
+
+  /// Null where the phone has no speech recognition for this.
+  BuddyVoice? _voice;
+
+  /// In a spoken conversation: answers are read out, and it listens again after
+  /// each. Ends with the stop button, a typed message, or silence.
+  bool _talking = false;
   // One widget per transcript item, so status ticks do not re-parse old bubbles.
   final Map<CoachItem, Widget> _bubbles = Map.identity();
 
@@ -235,7 +249,58 @@ class _CoachScreenState extends State<CoachScreen> {
   @override
   void initState() {
     super.initState();
+    if (BuddyVoice.supported) {
+      _voice = BuddyVoice()
+        ..addListener(_onVoice)
+        ..onHeard = _onHeard
+        ..onSpoken = _listen;
+    }
     _initEngine(LoadCause.initial);
+  }
+
+  void _onVoice() {
+    if (mounted) setState(() {});
+  }
+
+  String get _language => AppLocalizations.of(context)?.localeName ?? 'en';
+
+  void _listen() {
+    if (!mounted || !_talking || _busy) return;
+    unawaited(_voice?.listen(_language));
+  }
+
+  void _startTalking() {
+    _talking = true;
+    _listen();
+  }
+
+  void _stopTalking() {
+    _talking = false;
+    unawaited(_voice?.stop());
+  }
+
+  void _stopTalkingIfAny() {
+    if (_talking || (_voice?.state ?? VoiceState.idle) != VoiceState.idle) {
+      _stopTalking();
+    }
+  }
+
+  Future<void> _onHeard(String text) async {
+    if (!mounted) return;
+    if (text.isEmpty) {
+      _talking = false;
+      return;
+    }
+    final from = _items.length;
+    await _send(text, spoken: true);
+    if (!mounted || !_talking) return;
+    // An error is read out as well: they may not be looking at the screen.
+    final answer = [
+      for (final it in _items.skip(from))
+        if (it.kind == CoachItemKind.assistant || it.kind == CoachItemKind.error)
+          it.text ?? '',
+    ].join('\n');
+    await _voice?.speak(answer, _language);
   }
 
   Future<void> _initEngine(LoadCause cause) async {
@@ -287,6 +352,9 @@ class _CoachScreenState extends State<CoachScreen> {
     if (first != null && first.trim().isNotEmpty && !_sentInitial) {
       _sentInitial = true;
       await _send(first);
+    } else if (widget.talk && !_sentInitial && mounted) {
+      _sentInitial = true;
+      _startTalking();
     }
   }
 
@@ -294,6 +362,7 @@ class _CoachScreenState extends State<CoachScreen> {
 
   @override
   void dispose() {
+    _voice?.dispose();
     _input.dispose();
     _scroll.dispose();
     // Not `_engine?.dispose()`: a `send` can still be in flight (a local
@@ -307,10 +376,11 @@ class _CoachScreenState extends State<CoachScreen> {
     super.dispose();
   }
 
-  Future<void> _send(String text) async {
+  Future<void> _send(String text, {bool spoken = false}) async {
     final t = text.trim();
     final engine = _engine;
     if (t.isEmpty || _busy || engine == null) return;
+    if (!spoken) _stopTalkingIfAny();
     _input.clear();
     setState(() => _busy = true);
     // Read before the await: `send` can outlive this screen.
@@ -723,6 +793,7 @@ class _CoachScreenState extends State<CoachScreen> {
                   ],
                 ),
               ),
+            if (_voice case final voice?) _voiceLine(c, p, voice),
             if (cfg.configured && _engine != null) _composer(c, p),
           ],
         ),
@@ -880,6 +951,92 @@ class _CoachScreenState extends State<CoachScreen> {
     );
   }
 
+  /// What the microphone or the voice is doing, and why not when it cannot.
+  Widget _voiceLine(BuildContext c, P p, BuddyVoice voice) {
+    final l = AppLocalizations.of(c);
+    final problem = voice.problem;
+    final denied = problem == VoiceProblem.denied;
+    final String? text = switch (voice.state) {
+      VoiceState.listening => voice.heard.isEmpty
+          ? (l?.voiceListening ?? 'Listening…')
+          : voice.heard,
+      VoiceState.speaking => l?.voiceSpeaking ?? 'Speaking…',
+      VoiceState.idle => switch (problem) {
+          null => null,
+          VoiceProblem.denied => l?.voiceDenied ??
+              'To talk, allow the microphone and speech recognition in Settings.',
+          VoiceProblem.language => l?.voiceLanguage ??
+              'This phone can’t understand your language offline yet. You can still type.',
+          VoiceProblem.failed => l?.voiceFailed ??
+              'The microphone didn’t start. Try again, or type instead.',
+        },
+    };
+    if (text == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(S.x5, S.x2, S.x5, 0),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          if (problem == null) ...[
+            BuddyMascot(size: 40, tone: buddyTone()),
+            const SizedBox(width: S.x3),
+          ],
+          Expanded(
+            child: Semantics(
+              liveRegion: true,
+              child: Text(text, style: F.cap.copyWith(color: p.ink2)),
+            ),
+          ),
+        ]),
+        if (denied)
+          Pressable(
+            onTap: Geolocator.openAppSettings,
+            child: Text(l?.activityLiveOpenSettings ?? 'Open Settings',
+                style: F.cap.copyWith(
+                    color: p.on(kCoachAccent), fontWeight: FontWeight.w600)),
+          ),
+      ]),
+    );
+  }
+
+  /// Send, and in the same place the microphone while nothing is typed.
+  Widget _sendButton(P p, AppLocalizations? l) {
+    final voice = _voice;
+    final on = voice != null && voice.state != VoiceState.idle;
+    final mic = voice != null && !on && _input.text.trim().isEmpty;
+    final off = _busy && !on;
+    return Pressable(
+      semanticLabel: on
+          ? (l?.stopwatchStop ?? 'Stop')
+          : mic
+              ? (l?.buddyTalk ?? 'Talk')
+              : (l?.coachSendLabel ?? 'Send'),
+      onTap: off
+          ? null
+          : on
+              ? _stopTalking
+              : mic
+                  ? _startTalking
+                  : () => _send(_input.text),
+      child: Container(
+        width: 44,
+        height: 44,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: off ? p.card2 : p.fill(kCoachAccent),
+        ),
+        child: Icon(
+          on
+              ? LucideIcons.square
+              : mic
+                  ? LucideIcons.mic
+                  : LucideIcons.arrowUp,
+          size: 20,
+          color: off ? p.ink3 : p.inkOnFill,
+        ),
+      ),
+    );
+  }
+
   Widget _composer(BuildContext c, P p) {
     final l = AppLocalizations.of(c);
     return Padding(
@@ -926,22 +1083,10 @@ class _CoachScreenState extends State<CoachScreen> {
           ),
         ),
         const SizedBox(width: S.x2),
-        Pressable(
-          semanticLabel: l?.coachSendLabel ?? 'Send',
-          onTap: _busy ? null : () => _send(_input.text),
-          child: Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: _busy ? p.card2 : p.fill(kCoachAccent),
-            ),
-            child: Icon(
-              LucideIcons.arrowUp,
-              size: 20,
-              color: _busy ? p.ink3 : p.inkOnFill,
-            ),
-          ),
+        // Rebuilt as they type: the button turns from the microphone to Send.
+        ListenableBuilder(
+          listenable: _input,
+          builder: (_, _) => _sendButton(p, l),
         ),
       ],
     ),

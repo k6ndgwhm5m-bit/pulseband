@@ -69,6 +69,13 @@ import FoundationModels
     if let registrar = registry.registrar(forPlugin: "GlassTabBar") {
       GlassTabBarFactory.register(with: registrar)
     }
+    // The buddy: talking with it, and the camera of its position check.
+    if let registrar = registry.registrar(forPlugin: "PoseCamera") {
+      PoseCameraFactory.register(with: registrar)
+    }
+    if let registrar = registry.registrar(forPlugin: "VoiceBridge") {
+      VoiceBridge.register(messenger: registrar.messenger())
+    }
     // Live Activity MethodChannel (start/update/end the workout activity).
     // LiveActivityBridge lives in LiveActivityBridge.swift (Runner target).
     if let registrar = registry.registrar(forPlugin: "LiveActivityBridge") {

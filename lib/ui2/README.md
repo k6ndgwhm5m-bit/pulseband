@@ -54,7 +54,7 @@ final p = P.of(context);   // first line of every build()
 | `p.ink` | primary text |
 | `p.ink2` | secondary text |
 | `p.ink3` | muted / caption text — **still clears 4.5:1 on every surface** |
-| `p.el(int level)` | `List<BoxShadow>`; `0` = flat |
+| `p.el(int level)` | `List<BoxShadow>`; `0`–`2` = flat |
 
 ### Accents — never raw
 
