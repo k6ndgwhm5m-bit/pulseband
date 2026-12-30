@@ -3080,9 +3080,8 @@ class _HomeScreenState extends State<HomeScreen>
     }
   }
 
-  /// The Steps card sits left or right by which other cards have a reading, and
-  /// can cross the grid as a read lands. Its ring and figures keep their loading
-  /// state only if the card is the same one on both sides.
+  /// Cards above the Steps card come and go as a read lands. Its ring and
+  /// figures keep their loading state only if the card stays the same one.
   final _stepsCard = GlobalKey();
 
   // Home's reads. Event handlers call it; the display reads its sections.
@@ -3845,6 +3844,7 @@ class _HomeScreenState extends State<HomeScreen>
       ],
       if (!bare) ...[
         const _RecoveryStallCard(),
+        _steps(c, d, isToday: isToday),
       ],
       if (isToday && widget.data == null)
         const TodayLiveHr(key: ValueKey('home-live-hr')),
@@ -4038,6 +4038,64 @@ class _HomeScreenState extends State<HomeScreen>
     if (mounted && widget.data == null) _loadStreak();
   }
 
+  /// The day's steps, full width right under the rings: the one number people
+  /// open Home for between two nights. The only place Home shows the count.
+  Widget _steps(BuildContext c, HomeData d, {required bool isToday}) {
+    final l = AppLocalizations.of(c);
+    final activity = Shown.data<HomeData>(c, HomeRingKind.strain) ?? d;
+    Widget detail(String key) =>
+        isToday || _day == null ? MetricDetail(key) : metricDayScreen(key, _day!);
+    // Steps keeps its tile whether or not a counter reported. Zero steps is a
+    // real reading — an unmoved counter — and it renders as 0, not as absence.
+    // When nothing counted at all the tile stays and says so in two words,
+    // rather than the whole card being replaced by a paragraph about wrist
+    // motion: the answer to "how many steps" is short either way.
+    return SignalCard(
+      key: _stepsCard,
+      LucideIcons.footprints,
+      C.green,
+      l?.homeSteps ?? 'Steps',
+      d.failedRings.contains(HomeRingKind.strain)
+            ? '?'
+            : activity.steps.value == null ? (l?.homeStepsNone ?? 'No count') : thousands(activity.steps.value),
+      // The sensor rides the line that is already there rather than adding a
+      // row: the day is resolved per window now, so "8,412" can be the strap's
+      // count, the phone's, or both, and the card has to say which. The split
+      // behind a mixed day is on Nerd stats, one tap down.
+      sub: d.failedRings.contains(HomeRingKind.strain)
+            ? ''
+            : activity.steps.value == null
+          ? (l?.homeStepsNotRecorded ?? 'Not recorded')
+          : [
+              if (activity.stepGoal > 0)
+                l?.homeStepsPercentGoal(
+                        ((activity.steps.value! / activity.stepGoal) * 100).clamp(0, 999).round(),
+                      ) ??
+                    '${((activity.steps.value! / activity.stepGoal) * 100).clamp(0, 999).round()}% of goal',
+              ?stepSensorLabel(activity.steps, l),
+            ].join(' · '),
+        section: HomeRingKind.strain, onTap: d.failedRings.contains(HomeRingKind.strain)
+            ? null
+            : () => go(c, detail('steps')),
+      // Read with the strain section, as the count beside it is.
+      trailing: RingDial(
+        RingReading(
+          color: C.green,
+          frac: d.failedRings.contains(HomeRingKind.strain) ||
+                  activity.steps.value == null ||
+                  activity.stepGoal <= 0
+              ? null
+              : activity.steps.value! / activity.stepGoal,
+        ),
+        section: HomeRingKind.strain,
+        placeholder: C.green,
+        stroke: 3,
+        size: 20,
+        keepsTrack: false,
+      ),
+    );
+  }
+
   Widget _glance(BuildContext c, HomeData d, {required bool isToday, bool pending = false,
   }) {
     final l = AppLocalizations.of(c);
@@ -4117,56 +4175,6 @@ class _HomeScreenState extends State<HomeScreen>
             d.failedRings.contains(HomeRingKind.restingHr),
       );
     }
-    // Steps keeps its tile whether or not a counter reported. Zero steps is a
-    // real reading — an unmoved counter — and it renders as 0, not as absence.
-    // When nothing counted at all the tile stays and says so in two words,
-    // rather than the whole card being replaced by a paragraph about wrist
-    // motion: the answer to "how many steps" is short either way.
-    cards.add(SignalCard(
-      key: _stepsCard,
-      LucideIcons.footprints,
-      C.green,
-      l?.homeSteps ?? 'Steps',
-      d.failedRings.contains(HomeRingKind.strain)
-            ? '?'
-            : activity.steps.value == null ? (l?.homeStepsNone ?? 'No count') : thousands(activity.steps.value),
-      // The sensor rides the line that is already there rather than adding a
-      // row: the day is resolved per window now, so "8,412" can be the strap's
-      // count, the phone's, or both, and the card has to say which. The split
-      // behind a mixed day is on Nerd stats, one tap down.
-      sub: d.failedRings.contains(HomeRingKind.strain)
-            ? ''
-            : activity.steps.value == null
-          ? (l?.homeStepsNotRecorded ?? 'Not recorded')
-          : [
-              if (activity.stepGoal > 0)
-                l?.homeStepsPercentGoal(
-                        ((activity.steps.value! / activity.stepGoal) * 100).clamp(0, 999).round(),
-                      ) ??
-                    '${((activity.steps.value! / activity.stepGoal) * 100).clamp(0, 999).round()}% of goal',
-              ?stepSensorLabel(activity.steps, l),
-            ].join(' · '),
-        section: HomeRingKind.strain, onTap: d.failedRings.contains(HomeRingKind.strain)
-            ? null
-            : () => go(c, detail('steps')),
-      // Read with the strain section, as the count beside it is.
-      trailing: RingDial(
-        RingReading(
-          color: C.green,
-          frac: d.failedRings.contains(HomeRingKind.strain) ||
-                  activity.steps.value == null ||
-                  activity.stepGoal <= 0
-              ? null
-              : activity.steps.value! / activity.stepGoal,
-        ),
-        section: HomeRingKind.strain,
-        placeholder: C.green,
-        stroke: 3,
-        size: 20,
-        keepsTrack: false,
-      ),
-    ),
-    );
     add(
       activity.calories,
       () => SignalCard(LucideIcons.flame, C.orange, l?.homeActiveEnergy ?? 'Active energy',

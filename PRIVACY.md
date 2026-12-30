@@ -240,7 +240,9 @@ configure:
   by your device's own OS-level health app, not by us. The App can also *read*
   from that same health app when you tap an import — your height, weight, date
   of birth and sex, your resting heart rate, blood pressure, blood glucose,
-  body temperature and (on iPhone) blood oxygen readings, and your workouts and their routes. Every import
+  body temperature and (on iPhone) blood oxygen readings, and your workouts and their routes. On iPhone,
+  a separate button reads the history the WHOOP app saved there: sleep, resting
+  heart rate, breathing rate, blood oxygen and workouts. Every import
   is something you start by hand, never a background sync, and what it reads
   stays on your device: reading from your health app sends nothing anywhere.
 - **OpenRouter sign-in** — you can sign in at openrouter.ai instead of pasting

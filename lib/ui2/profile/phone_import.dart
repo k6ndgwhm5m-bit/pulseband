@@ -69,7 +69,10 @@ Map<String, String> _kindLabels(BuildContext c) {
 }
 
 class PhoneImport extends StatefulWidget {
-  const PhoneImport({super.key});
+  /// Overrides the platform check in tests.
+  final bool? showWhoop;
+
+  const PhoneImport({super.key, this.showWhoop});
 
   @override
   State<PhoneImport> createState() => _PhoneImportState();
@@ -213,6 +216,34 @@ class _PhoneImportState extends State<PhoneImport> {
           );
   }
 
+  Future<(String, bool)> _whoopHistory() async {
+    final l = AppLocalizations.of(context);
+    final r = await context.read<AppState>().importWhoopFromHealth();
+    if (r.foundNothing) {
+      return (
+        l?.phoneImportWhoopNothing(storeName) ??
+            'No WHOOP data came back. Either the WHOOP app saved nothing in '
+                '$storeName, or reading it is switched off. Check in the Health '
+                'app: your profile picture, then Apps.',
+        true,
+      );
+    }
+    return (
+      [
+        l?.phoneImportWhoopDone(r.days, r.workouts) ??
+            '${r.days} days and ${r.workouts} workouts from WHOOP.',
+        if (r.kept > 0)
+          l?.phoneImportWhoopKept(r.kept) ??
+              '${r.kept} days were already in the app and stay as they are.',
+        if (r.finalizeError != null)
+          l?.phoneImportWhoopSummaries ??
+              'The days are in, but the trends did not update. Run the import '
+                  'again.',
+      ].join(' '),
+      r.finalizeError != null,
+    );
+  }
+
   @override
   Widget build(BuildContext c) {
     final p = P.of(c);
@@ -261,6 +292,49 @@ class _PhoneImportState extends State<PhoneImport> {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(S.x4, 0, S.x4, S.x10),
                 children: [
+                  // ── WHOOP history ───────────────────────────────────────────
+                  // Apple only: WHOOP's saved history is read from Apple Health.
+                  if (widget.showWhoop ?? isAppleHealth) ...[
+                    Section(
+                      l?.phoneImportWhoopSection ?? 'WHOOP history',
+                      Surface(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l?.phoneImportWhoopExplainer(storeName) ??
+                                  'Brings in what the WHOOP app saved in '
+                                      '$storeName: sleep, resting heart rate, '
+                                      'breathing rate, blood oxygen and '
+                                      'workouts. Works without a membership.',
+                              style:
+                                  F.body.copyWith(color: p.ink2, height: 1.4),
+                            ),
+                            const SizedBox(height: S.x3),
+                            Text(
+                              l?.phoneImportWhoopLimit(storeName) ??
+                                  'Days your band already measured here stay as '
+                                      'they are. $storeName does not hold '
+                                      'recovery or strain, and its HRV is a '
+                                      'different measure, so those stay empty.',
+                              style:
+                                  F.cap.copyWith(color: p.ink3, height: 1.5),
+                            ),
+                            const SizedBox(height: S.x4),
+                            BigButton(
+                              l?.phoneImportWhoopButton(storeName) ??
+                                  'Import WHOOP history from $storeName',
+                              icon: LucideIcons.history,
+                              color: C.green,
+                              soft: true,
+                              onTap: _busy ? null : () => _run(_whoopHistory),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: S.x6),
+                  ],
                   // ── seed-baselines ──────────────────────────────────────────
                   Section(
                     l?.phoneImportRhrSection ?? 'Resting heart rate',

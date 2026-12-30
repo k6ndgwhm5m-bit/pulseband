@@ -1586,6 +1586,71 @@
       }
     }
   },
+  "phoneImportWhoopSection": "WHOOP history",
+  "@phoneImportWhoopSection": {
+    "description": "Section title: import of history the WHOOP app saved."
+  },
+  "phoneImportWhoopExplainer": "Brings in what the WHOOP app saved in {store}: sleep, resting heart rate, breathing rate, blood oxygen and workouts. Works without a membership.",
+  "@phoneImportWhoopExplainer": {
+    "description": "What the WHOOP history import reads.",
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneImportWhoopLimit": "Days your band already measured here stay as they are. {store} does not hold recovery or strain, and its HRV is a different measure, so those stay empty.",
+  "@phoneImportWhoopLimit": {
+    "description": "What the WHOOP history import leaves out.",
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneImportWhoopButton": "Import WHOOP history from {store}",
+  "@phoneImportWhoopButton": {
+    "description": "Button that starts the WHOOP history import.",
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneImportWhoopNothing": "No WHOOP data came back. Either the WHOOP app saved nothing in {store}, or reading it is switched off. Check in the Health app: your profile picture, then Apps.",
+  "@phoneImportWhoopNothing": {
+    "description": "Result when the WHOOP history import found nothing.",
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneImportWhoopDone": "{days, plural, one{1 day} other{{days} days}} and {workouts, plural, one{1 workout} other{{workouts} workouts}} from WHOOP.",
+  "@phoneImportWhoopDone": {
+    "description": "Result of the WHOOP history import.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "workouts": {
+        "type": "int"
+      }
+    }
+  },
+  "phoneImportWhoopKept": "{n, plural, one{1 day was already in the app and stays as it is.} other{{n} days were already in the app and stay as they are.}}",
+  "@phoneImportWhoopKept": {
+    "description": "Days the WHOOP history import did not replace.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "phoneImportWhoopSummaries": "The days are in, but the trends did not update. Run the import again.",
+  "@phoneImportWhoopSummaries": {
+    "description": "The WHOOP history rows landed but the rollup failed."
+  },
   "phoneImportNothingCameBack": "Nothing came back. {store} holds no readings of these kinds, or none inside the window it will share.",
   "@phoneImportNothingCameBack": {
     "description": "Nothing came back.",

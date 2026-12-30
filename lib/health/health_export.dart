@@ -36,6 +36,10 @@ import 'health_rmssd_export.dart';
 import 'health_sleep_session.dart';
 import 'health_weight_export.dart';
 
+/// Day-bundle flag: these numbers were read FROM the phone's health store, so
+/// the exporter must never write them back into it.
+const String kFromHealthStoreKey = 'from_health_store';
+
 /// What we can do with the health store right now.
 enum HealthLinkState {
   unknown,
@@ -1699,6 +1703,8 @@ class HealthExporter {
     Map<String, dynamic> b, {
     bool androidSleepAlreadyWritten = false,
   }) async {
+    // Read out of this very store: writing it back would show every night twice.
+    if (b[kFromHealthStoreKey] == true) return true;
     final dayStart = _localMidnight(date);
     if (dayStart == null) return false;
     // DST-safe next local midnight (calendar-field construction, NOT +24h of

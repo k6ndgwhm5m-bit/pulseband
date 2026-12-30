@@ -540,11 +540,54 @@ class WhoopImporter {
     };
   }
 
+  /// Write days WHOOP's own app saved into the phone's health store, through
+  /// the same writer as the CSV export. [days] is date → the field map
+  /// [_extractDayFields] produces.
+  ///
+  /// A day the band measured is kept, and so is a day the CSV export already
+  /// filled: the export carries recovery, strain and RMSSD, which the health
+  /// store does not. Days from [openFrom] on are never finalized: the band may
+  /// still hold their raw seconds, and finalizing would lock those out.
+  static Future<({int written, int kept})> writeHealthStoreDays(
+    Map<String, Map<String, dynamic>> days, {
+    required String openFrom,
+    required int resetGeneration,
+    void Function(int done)? onProgress,
+  }) async {
+    // A failed lookup must abort, as in [_importFiles].
+    final rawDays = (await LocalDb.decodedRecTsMaxByDay()).keys.toSet();
+    var written = 0, kept = 0;
+    for (final e in days.entries) {
+      _stopIfReset(resetGeneration);
+      final prior = SeriesCodec.decodePayloadJson(
+          (await LocalDb.dayResult(e.key))?['payload_json']);
+      if (prior?['source'] == 'whoop_export' &&
+          prior?[kFromHealthStoreKey] != true) {
+        kept++;
+        continue;
+      }
+      final open = e.key.compareTo(openFrom) >= 0;
+      switch (await _buildAndWriteDay(
+          e.key, e.value, open ? {...rawDays, e.key} : rawDays,
+          fromHealthStore: true)) {
+        case _DayWrite.written:
+          written++;
+          onProgress?.call(written);
+        case _DayWrite.keptExisting:
+          kept++;
+        case _DayWrite.unusable:
+          break;
+      }
+    }
+    return (written: written, kept: kept);
+  }
+
   static Future<_DayWrite> _buildAndWriteDay(
     String date,
     Map<String, dynamic> fields,
-    Set<String> rawDays,
-  ) async {
+    Set<String> rawDays, {
+    bool fromHealthStore = false,
+  }) async {
     // NEVER clobber a real derived day: a returning user with months of band
     // data importing their WHOOP export used to have every overlapping day's
     // payload and scalars replaced by the vendor's numbers — and
@@ -617,6 +660,7 @@ class WhoopImporter {
       'date': date,
       'imported': true,
       'source': 'whoop_export',
+      if (fromHealthStore) kFromHealthStoreKey: true,
       'day_confidence': 0.7,
       'flags': const ['IMPORTED_WHOOP_BETA'],
       'clinical': {

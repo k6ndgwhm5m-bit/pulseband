@@ -149,6 +149,7 @@ import '../health/auto_workout_import.dart';
 import '../health/health_export.dart';
 import '../health/health_permission_status.dart';
 import '../health/phone_pedometer.dart';
+import '../health/whoop_health_history.dart';
 import '../import/noop_import.dart';
 import '../import/whoop_import.dart';
 import '../platform/tasker_bridge.dart';
@@ -839,6 +840,22 @@ class AppState extends ChangeNotifier {
       bumpInsights();
       notifyListeners();
       rethrow;
+    }
+  }
+
+  /// The history the WHOOP app saved into Apple Health → imported WHOOP days
+  /// and workouts. Asks for read access first. Days the band measured are kept.
+  Future<WhoopHistoryResult> importWhoopFromHealth({
+    WhoopHealthHistory? source,
+  }) async {
+    final from = source ?? WhoopHealthHistory();
+    await from.requestPermission();
+    try {
+      return await from.import(engine: _derive, profile: _profile);
+    } finally {
+      // Also after a failure: the days written before it are in.
+      bumpInsights();
+      notifyListeners();
     }
   }
 
