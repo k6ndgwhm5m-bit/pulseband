@@ -5525,9 +5525,29 @@ class AppState extends ChangeNotifier {
 
   int _stepsAfterLead(List<double> signal) {
     if (signal.isEmpty) return 0;
-    if (_stepLead.isEmpty) return ana.pedometer(signal);
+    if (!_walkCrosses(_stepLead, signal)) return ana.pedometer(signal);
     return math.max(
         0, ana.pedometer([..._stepLead, ...signal]) - _stepLeadSteps);
+  }
+
+  /// Whether the wrist was moving on both sides of the join. A walk that stops
+  /// or starts right there is whole already, and counting across it would smear
+  /// a step or two of it into the still minute.
+  static bool _walkCrosses(List<double> before, List<double> after) {
+    const second = 100;
+    if (before.length < second || after.length < second) return false;
+    bool moving(List<double> mags, int from) {
+      var sum = 0.0, squares = 0.0;
+      for (var i = from; i < from + second; i++) {
+        sum += mags[i];
+        squares += mags[i] * mags[i];
+      }
+      final mean = sum / second;
+      return squares / second - mean * mean >=
+          ana.StepParams.ampG * ana.StepParams.ampG;
+    }
+
+    return moving(before, before.length - second) && moving(after, 0);
   }
 
   void _setStepLead(List<double> lead) {
