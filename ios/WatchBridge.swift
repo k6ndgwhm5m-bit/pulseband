@@ -36,12 +36,7 @@ final class WatchBridge: NSObject, WCSessionDelegate {
   ]
   private static let boolKeys = ["has_data", "theme_dark", "vitals_only"]
 
-  private var appGroupId: String {
-    Bundle.main.object(forInfoDictionaryKey: "OpenStrapAppGroupIdentifier") as? String
-      // Same fallback as AppGroup.swift and WidgetService.fallbackAppGroupId —
-      // see the note there.
-      ?? "group.com.example.openstrap"
-  }
+  private var appGroupId: String { OpenStrapShared.appGroup }
 
   /// Activate the WCSession. Safe to call once at launch; no-op if unsupported
   /// (iPad / no paired watch handled gracefully by the framework).

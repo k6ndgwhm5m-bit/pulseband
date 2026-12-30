@@ -18,6 +18,7 @@ import 'package:openstrap_edge/data/day_label.dart';
 import 'package:openstrap_edge/data/db.dart';
 import 'package:openstrap_edge/data/local_repository_impl.dart';
 import 'package:openstrap_edge/models/payloads.dart';
+import 'package:openstrap_edge/state/prefs.dart';
 import 'package:openstrap_edge/ui2/screens/home_screen.dart' show readinessBand;
 import 'package:openstrap_edge/ui2/charts.dart' show Hypnogram, SleepStage;
 import 'package:openstrap_edge/ui2/sleep_ring_model.dart' show SleepStageMin;
@@ -57,6 +58,50 @@ void main() {
         const MethodChannel('home_widget'), null);
     messenger.setMockMethodCallHandler(
         const MethodChannel('openstrap/ios_config'), null);
+  });
+
+  group('steps and the buddy, for the My numbers widget', () {
+    Map<String, dynamic> payload(num? steps, {String? activityDay}) => {
+          'daily': {
+            'steps': {'value': steps, 'unit': 'steps', 'confidence': .8},
+          },
+          'step_goal': 10000,
+          'status': {
+            'today_day': todayLabel(),
+            'activity_day': activityDay ?? todayLabel(),
+          },
+        };
+
+    test('a count is written with its goal and share', () async {
+      await WidgetService.push(TodayData.fromJson(payload(6240)));
+      expect(written['ring_steps_state'], 0);
+      expect(written['ring_steps_value'], '6,240');
+      expect(written['ring_steps_sub'], 'of 10,000');
+      expect(written['ring_steps_frac'], closeTo(.624, 1e-9));
+    });
+
+    test('no count is words and no sweep, never a zero', () async {
+      await WidgetService.push(TodayData.fromJson(payload(null)));
+      expect(written['ring_steps_state'], isNot(0));
+      expect(written['ring_steps_value'], isNot(contains(RegExp(r'\d'))));
+      expect(written['ring_steps_frac'], -1);
+    });
+
+    test("another day's count is not today's", () {
+      final t = TodayData.fromJson(payload(6240, activityDay: '2026-01-01'));
+      expect(t.steps.isEmpty, isTrue);
+    });
+
+    test('the buddy name is written clean', () async {
+      SharedPreferences.setMockInitialValues({'coach_buddy_name': ' "Max"\n'});
+      await Prefs.reload();
+      addTearDown(() async {
+        SharedPreferences.setMockInitialValues({});
+        await Prefs.reload();
+      });
+      await WidgetService.push(TodayData.fromJson(payload(6241)));
+      expect(written['buddy_name'], 'Max');
+    });
   });
 
   // THROUGH THE REAL PAYLOAD, deliberately. These two used to hand

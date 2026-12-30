@@ -102,6 +102,7 @@ import '../ui2.dart';
 import '../skeleton/async_section.dart';
 import '../guides/help_entry.dart';
 import 'ai_briefing.dart' show AiBriefingScreen;
+import 'buddy.dart' show BuddyCard;
 import 'day_timeline.dart' show DayTimelineScreen;
 import 'health_screen.dart' show skinTempText;
 import 'log_sheet.dart' show logRow;
@@ -3845,6 +3846,7 @@ class _HomeScreenState extends State<HomeScreen>
       if (!bare) ...[
         const _RecoveryStallCard(),
         _steps(c, d, isToday: isToday),
+        if (isToday) const BuddyCard(),
       ],
       if (isToday && widget.data == null)
         const TodayLiveHr(key: ValueKey('home-live-hr')),

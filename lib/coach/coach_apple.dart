@@ -19,9 +19,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../data/day_label.dart';
+import '../state/prefs.dart';
 import '../state/vitals_only.dart';
 import 'coach_db.dart';
-import 'coach_prompt.dart' show appLanguageCode, withLanguage;
+import 'coach_prompt.dart' show appLanguageCode, buddyPersona, withLanguage;
 
 enum AppleAiStatus {
   available,
@@ -129,9 +130,13 @@ class AppleOnDevice {
     }
     // Settings › Vitals only: rules and a snapshot with no score in them.
     final vitals = VitalsOnlyMode.instance.on;
+    final persona = buddyPersona(
+        name: Prefs.getString(Prefs.coachBuddyName, ''),
+        tone: Prefs.getString(Prefs.coachBuddyTone, ''));
     final instructions = isCoach
         ? withLanguage(
             '${vitals ? kAppleVitalsInstructions : kAppleCoachInstructions}\n\n'
+            '${persona.isEmpty ? '' : '$persona\n\n'}'
             '${await _snapshot(today == null ? null : await today(), vitalsOnly: vitals)}',
             languageCode ?? appLanguageCode())
         : _clip(

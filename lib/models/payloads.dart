@@ -18,6 +18,9 @@ class TodayData {
   final Map<String, dynamic>? _spo2;
   final Map<String, dynamic>? _status;
 
+  /// The daily step goal, or null when the payload carries none.
+  final int? stepGoal;
+
   TodayData._(
     this._daily,
     this._sleep,
@@ -25,6 +28,7 @@ class TodayData {
     this._hrv,
     this._spo2,
     this._status,
+    this.stepGoal,
   );
 
   factory TodayData.fromJson(Object? json) {
@@ -40,6 +44,7 @@ class TodayData {
       sub('hrv'),
       sub('spo2'),
       sub('status'),
+      row['step_goal'] is num ? (row['step_goal'] as num).toInt() : null,
     );
   }
 
@@ -102,6 +107,15 @@ class TodayData {
 
   Metric get strain => metricOf(_daily, 'strain');
   Metric get restingHr => metricOf(_daily, 'resting_hr');
+
+  /// Today's step count, the figure on Home. Empty when the activity in the
+  /// payload is another day's.
+  Metric get steps {
+    final day = status?.activityDay;
+    return day != null && day != status?.todayDay
+        ? Metric.empty
+        : metricOf(_daily, 'steps');
+  }
 
   // Sleep summary for the ring: asleep-vs-need (there is NO 0–100 sleep score).
   Metric get sleepDuration => metricOf(_sleep, 'duration_min');

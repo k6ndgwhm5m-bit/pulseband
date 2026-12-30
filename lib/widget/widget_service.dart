@@ -6,23 +6,26 @@
 // The App Group id MUST match the one set in Xcode (Runner + widget targets) and
 // in the Swift suite name. See guides/IOS_INSTALLATION.md.
 
+import 'dart:io' show Platform;
 import 'dart:math' show min;
 import 'package:flutter/foundation.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' show Color, Locale;
 
+import '../coach/coach_prompt.dart' show buddyNameClean;
 import '../data/day_label.dart' show calendarDaysBetween, todayLabel;
 import '../l10n/app_localizations.dart';
 import '../l10n/display_text.dart';
 import '../state/locale_controller.dart';
+import '../state/prefs.dart';
 import '../state/vitals_only.dart';
 import '../data/local_repository.dart';
 import '../models/metric.dart';
 import '../models/payloads.dart';
 import '../ui2/baseline_gauge.dart' show baselineNights, usualZ;
 import '../ui2/charts.dart' show Hypnogram, SleepStage;
-import '../ui2/screens/home_screen.dart' show readinessBand, sleepStagesOf;
+import '../ui2/screens/home_screen.dart' show readinessBand, sleepStagesOf, thousands;
 import '../ui2/sleep_ring_model.dart';
 import '../ui2/theme.dart' show P;
 import '../ui2/trend.dart' show Side, UsualRange, kUsualMinDays, usualWord;
@@ -51,16 +54,22 @@ class WidgetService {
   /// overnight autonomic pair (HRV + resting HR). They read the keys [push]
   /// writes, so they reload with it — a widget left holding yesterday because
   /// nobody told it to re-read is the failure this list exists to stop.
-  static const List<(String?, String)> _snapshotWidgets = [
+  static const List<(String?, String?)> _snapshotWidgets = [
     (_iOSName, _androidName),
     ('OpenStrapSleepWidget', 'SleepWidgetProvider'),
     ('OpenStrapOvernightWidget', 'OvernightWidgetProvider'),
     // Today's Vitals only tile (Resting HR · HRV · Sleep).
     ('OpenStrapVitalsWidget', 'VitalsWidgetProvider'),
+    // The one the person sets up themself. iPhone only.
+    (personalIOSName, null),
   ];
+
+  @visibleForTesting
+  static const String personalIOSName = 'OpenStrapPersonalWidget';
 
   static Future<void> _reloadSnapshotWidgets() async {
     for (final (ios, android) in _snapshotWidgets) {
+      if (android == null && !Platform.isIOS) continue;
       await HomeWidget.updateWidget(iOSName: ios, androidName: android);
     }
   }
@@ -223,6 +232,11 @@ class WidgetService {
     'ring_hrv_sub',
     'ring_hrv_why',
     'ring_hrv_frac',
+    'ring_steps_state',
+    'ring_steps_value',
+    'ring_steps_sub',
+    'ring_steps_why',
+    'ring_steps_frac',
     'ring_rhr_gauge',
     'ring_rhr_z',
     'ring_rhr_lo',
@@ -238,6 +252,7 @@ class WidgetService {
     'ring_sleep_tile_frac',
     'ring_sleep_tile_dashes',
     'vitals_only',
+    'buddy_name',
     // 'updated_at' deliberately absent: write-time metadata. Any genuinely
     // new data moves at least one fingerprinted value.
   ];
@@ -412,6 +427,7 @@ class WidgetService {
                           avgModel.pct, _hm(avgModel.targetMin, l)) ??
                       '${avgModel.pct}% of ${_hm(avgModel.targetMin)} avg',
                   frac: min(1.0, avgModel.sweep));
+      final goal = t.stepGoal ?? 0;
       final rings = [
         // Vitals only: no recovery or strain ring at all. The slots go empty
         // (state 2, no words) and the main widget draws the vitals face.
@@ -472,7 +488,20 @@ class WidgetService {
             l?.healthNoMetric('HRV') ?? 'No HRV',
             l,
             readFailed: baselinesFailed),
+        // Today's count, as on Home. Not a score, so Vitals only keeps it.
+        t.steps.isEmpty
+            ? _gapRing('steps', t.steps, l?.homeStepsNone ?? 'No count', l,
+                unit: 'days')
+            : _Ring('steps',
+                value: thousands(t.steps.value),
+                sub: goal <= 0
+                    ? ''
+                    : (l?.homeStepsOfGoal(thousands(goal)) ??
+                        'of ${thousands(goal)}'),
+                frac: goal <= 0 ? null : t.steps.value! / goal),
       ];
+      final buddyName =
+          buddyNameClean(Prefs.getString(Prefs.coachBuddyName, ''));
 
       // THE VITALS WIDGET'S SLEEP RING, as Home's Vitals only tile draws it:
       // the arc split by stage (Deep, REM, Light, then Awake, each its share
@@ -524,6 +553,7 @@ class WidgetService {
         sleepTileFrac,
         sleepTileDashes,
         vitalsOnly,
+        buddyName,
       ];
       assert(
         fpValues.length == fingerprintKeyOrder.length,
@@ -566,6 +596,7 @@ class WidgetService {
           'ring_sleep_tile_frac', sleepTileFrac);
       await setI('ring_sleep_tile_dashes', sleepTileDashes);
       await HomeWidget.saveWidgetData<bool>('vitals_only', vitalsOnly);
+      await HomeWidget.saveWidgetData<String>('buddy_name', buddyName);
       await setI('updated_at', DateTime.now().millisecondsSinceEpoch ~/ 1000);
 
       await _reloadSnapshotWidgets();
@@ -619,7 +650,9 @@ class WidgetService {
       await HomeWidget.saveWidgetData<double>('strain', -1.0);
       // The three resolved home rings. `state: 2` with no reason and no arc is
       // the honest shape of a wiped database — not a ring reporting zero.
-      for (final r in const ['recovery', 'strain', 'sleep', 'rhr', 'hrv']) {
+      for (final r in const [
+        'recovery', 'strain', 'sleep', 'rhr', 'hrv', 'steps',
+      ]) {
         await HomeWidget.saveWidgetData<int>('ring_${r}_state', 2);
         await HomeWidget.saveWidgetData<double>('ring_${r}_frac', -1.0);
         for (final f in const ['value', 'sub', 'why']) {
@@ -639,6 +672,7 @@ class WidgetService {
         'overnight_why',
         'coach_line',
         'batt_name',
+        'buddy_name',
         // A route a Siri intent asked for before the wipe is not a route we
         // still owe anybody.
         'pending_route',

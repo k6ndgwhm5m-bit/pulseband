@@ -12,13 +12,35 @@ import Foundation
 // MARK: - Shared reader
 
 enum OpenStrapShared {
-  static var appGroup: String {
-    Bundle.main.object(forInfoDictionaryKey: "OpenStrapAppGroupIdentifier") as? String
-      // Same fallback as AppGroup.swift and WidgetService.fallbackAppGroupId:
-      // the build-configured default (ios/Config/Signing.defaults.xcconfig).
-      // Three different fallbacks for one group meant that if Info.plist ever
-      // went missing, Siri and the widget would read different suites.
-      ?? "group.com.example.openstrap"
+  /// The App Group shared with the widgets, as this copy was signed. Same steps
+  /// as `AppGroup` in ios/OpenStrapWidget/AppGroup.swift; keep the two alike.
+  static let appGroup: String = resolve()
+
+  private static func resolve() -> String {
+    let configured = Bundle.main.object(forInfoDictionaryKey: "OpenStrapAppGroupIdentifier")
+      as? String ?? "group.com.example.openstrap"
+    let signed = (Bundle.main.object(forInfoDictionaryKey: "ALTAppGroups") as? [String] ?? [])
+      + profileGroups()
+    // One derived from our own id first; sorted, so both sides pick the same.
+    let own = signed.filter { $0.contains(configured) }.sorted()
+    let candidates = [configured] + own + signed.sorted()
+    return candidates.first {
+      FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: $0) != nil
+    } ?? configured
+  }
+
+  /// The groups in the provisioning profile this bundle was signed with.
+  private static func profileGroups() -> [String] {
+    guard let url = Bundle.main.url(forResource: "embedded", withExtension: "mobileprovision"),
+          let data = try? Data(contentsOf: url),
+          let start = data.range(of: Data("<?xml".utf8)),
+          let end = data.range(of: Data("</plist>".utf8), in: start.lowerBound..<data.endIndex),
+          let plist = try? PropertyListSerialization.propertyList(
+            from: data.subdata(in: start.lowerBound..<end.upperBound), options: [], format: nil),
+          let root = plist as? [String: Any],
+          let rights = root["Entitlements"] as? [String: Any]
+    else { return [] }
+    return rights["com.apple.security.application-groups"] as? [String] ?? []
   }
 
   static func defaults() -> UserDefaults? { UserDefaults(suiteName: appGroup) }

@@ -248,7 +248,9 @@ class CoachEngine {
           vitalsOnly: VitalsOnlyMode.instance.on,
           // Apple's route builds its own instructions and does not read this
           // prompt; the note is left out of it too, so it never depends on that.
-          notes: config.usesApple ? null : Prefs.getString(Prefs.coachNotes, '')),
+          notes: config.usesApple ? null : Prefs.getString(Prefs.coachNotes, ''),
+          buddyName: Prefs.getString(Prefs.coachBuddyName, ''),
+          buddyTone: Prefs.getString(Prefs.coachBuddyTone, '')),
       languageCode ?? appLanguageCode());
 
   @visibleForTesting

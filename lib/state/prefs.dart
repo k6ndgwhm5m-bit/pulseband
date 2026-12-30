@@ -221,6 +221,11 @@ class Prefs {
   /// no note section. Capped by `kCoachNotesMaxChars` in coach_prompt.dart.
   static const String coachNotes = 'coach_notes';
 
+  /// The AI buddy: the name the person gave the coach, and its tone (a
+  /// [BuddyTone] name). Absent = the plain coach.
+  static const String coachBuddyName = 'coach_buddy_name';
+  static const String coachBuddyTone = 'coach_buddy_tone';
+
   /// Last-known WHOOP Heart Rate Broadcast (0x180D) toggle state, scoped per strap.
   static String hrBroadcastFor(String deviceId) =>
       'band.hr_broadcast.$deviceId';

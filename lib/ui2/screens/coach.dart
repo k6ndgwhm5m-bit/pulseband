@@ -35,11 +35,12 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../coach/coach_chatgpt.dart';
 import '../../coach/coach_config.dart';
 import '../../coach/coach_engine.dart';
-import '../../coach/coach_prompt.dart' show kCoachNotesMaxChars;
+import '../../coach/coach_prompt.dart' show buddyNameClean, kCoachNotesMaxChars;
 import '../../state/prefs.dart';
 import '../../state/app_state.dart';
 import '../ui2.dart';
 import 'ai_briefing.dart';
+import 'buddy.dart' show BuddyScreen;
 import '../../integrations/oauth_loopback.dart';
 import '../../integrations/openrouter.dart';
 import '../guides/guide_runner.dart' show GuideRunner;
@@ -92,6 +93,12 @@ void openCoach(BuildContext c, {String? ask}) => go(
         ? CoachScreen(initialMessage: ask, startNewSession: ask != null)
         : CoachSetup(ask: ask));
 
+/// What the coach is called: the buddy's name once the person gave it one.
+String coachDisplayName(AppLocalizations? l) {
+  final name = buddyNameClean(Prefs.getString(Prefs.coachBuddyName, ''));
+  return name.isEmpty ? (l?.coachNavTitle ?? 'Coach') : name;
+}
+
 /// The coach's place in every tab's header, beside the avatar.
 class CoachButton extends StatelessWidget {
   const CoachButton({super.key});
@@ -115,7 +122,9 @@ class CoachButton extends StatelessWidget {
           Flexible(
             // Spoken once, by the label above.
             child: ExcludeSemantics(
-              child: Text(l?.coachNavTitle ?? 'Coach',
+              child: Text(coachDisplayName(l),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style:
                       F.cap.copyWith(color: ink, fontWeight: FontWeight.w600)),
             ),
@@ -522,6 +531,18 @@ class _CoachScreenState extends State<CoachScreen> {
               // way into the form from here is the not-set-up card in [_body],
               // which is a recovery state rather than a settings entry.
               _MenuRow(
+                LucideIcons.smile,
+                l?.buddyMenuTitle ?? 'Name and personality',
+                sub: l?.buddyMenuSub ?? 'Make the coach your own buddy',
+                onTap: () async {
+                  Navigator.of(sheet).pop();
+                  await Navigator.of(context).push(
+                      themedRoute((_) => const BuddyScreen(fromChat: true),
+                          name: 'BuddyScreen'));
+                  if (mounted) setState(() {});
+                },
+              ),
+              _MenuRow(
                 LucideIcons.fileText,
                 l?.coachBriefingMenuTitle ?? 'Briefing, and what was sent',
                 sub: l?.coachBriefingNumbersSub ?? 'The numbers each briefing was written from',
@@ -651,7 +672,7 @@ class _CoachScreenState extends State<CoachScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: S.x4),
               child: NavBar(
-                l?.coachNavTitle ?? 'Coach',
+                coachDisplayName(l),
                 sub: cfg.configured
                     ? (cfg.usesChatGpt
                         ? '${cfg.model} · ${uiText(c, 'Using ChatGPT plan')}'

@@ -180,6 +180,8 @@ const Map<String, String> kPrefTypes = {
   'coach_api': 'string',
   'coach_model': 'string',
   'coach_notes': 'string',
+  'coach_buddy_name': 'string',
+  'coach_buddy_tone': 'string',
   'coach_timeout_seconds': 'int',
   'coach_use_apple': 'bool',
   'coach_use_chatgpt': 'bool',

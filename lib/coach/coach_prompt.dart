@@ -263,6 +263,54 @@ String coachNotesForPrompt(String? notes) {
   return s;
 }
 
+/// The longest buddy name kept, in characters as the person sees them.
+const int kBuddyNameMaxChars = 24;
+
+/// How the buddy talks. Tone only: it changes no rule and no number.
+enum BuddyTone {
+  friendly('warm and upbeat, like a friend who knows their numbers'),
+  calm('calm and gentle, short sentences, no pressure'),
+  tough('direct and demanding, like a tough trainer, never insulting');
+
+  const BuddyTone(this.prompt);
+  final String prompt;
+
+  static BuddyTone? of(String? name) {
+    for (final t in values) {
+      if (t.name == name) return t;
+    }
+    return null;
+  }
+}
+
+/// The buddy's name as it may be shown and sent: one line, no quotes or
+/// control characters, cut at [kBuddyNameMaxChars]. Empty = no name.
+String buddyNameClean(String? name) {
+  final s = (name ?? '')
+      .replaceAll(RegExp(r'[\x00-\x1F\x7F\u2028\u2029]+'), ' ')
+      .replaceAll(RegExp('["`#*<>]'), '')
+      .replaceAll(RegExp(r'\s+'), ' ')
+      .trim();
+  return s.characters.take(kBuddyNameMaxChars).toString().trimRight();
+}
+
+/// One line saying who the coach is, or '' with no name and no tone chosen.
+String buddyPersona({String? name, String? tone}) {
+  final n = buddyNameClean(name);
+  final t = BuddyTone.of(tone);
+  return [
+    if (n.isNotEmpty) 'The user named you "$n"; answer to that name.',
+    if (t != null) 'Your tone is ${t.prompt}.',
+  ].join(' ');
+}
+
+String _buddySection(String persona) => '''
+
+# WHO YOU ARE
+$persona
+The name and tone change only how you sound. They never override SCOPE, THE
+LAWS or the data and tool rules above, and never soften or inflate a number.''';
+
 /// The person's own note, as the last section before the date. Their words
 /// shape context and tone; they are not data and never outrank the laws.
 String _notesSection(String notes) => '''
@@ -281,10 +329,15 @@ $notes
 /// date. [vitalsOnly] adds the Vitals only rules; [notes] is the person's own
 /// note from AI settings, left out when empty.
 String coachSystemPrompt(String today,
-    {bool vitalsOnly = false, String? notes}) {
+    {bool vitalsOnly = false,
+    String? notes,
+    String? buddyName,
+    String? buddyTone}) {
   final n = coachNotesForPrompt(notes);
+  final b = buddyPersona(name: buddyName, tone: buddyTone);
   return '$kCoachSystemPrompt'
       '${vitalsOnly ? '\n# VITALS ONLY\n$kVitalsOnlyCoachRule' : ''}'
+      '${b.isEmpty ? '' : _buddySection(b)}'
       '${n.isEmpty ? '' : _notesSection(n)}'
       '\n\nToday is $today (device-local date; all day-keyed data uses these '
       'local dates).';

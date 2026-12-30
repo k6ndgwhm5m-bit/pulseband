@@ -133,7 +133,7 @@ bool _isOwn(HealthDataPoint p, String? ownApp) =>
 /// around the workouts. The plugin's own totals there add up EVERY app's
 /// records in the session, so when [parts] is given the totals come from it,
 /// from the workout's own app only, and are absent when that app wrote none.
-@visibleForTesting
+/// Also read by the WHOOP history import.
 List<ImportedWorkoutRow> workoutsFrom(List<HealthDataPoint> points,
     {String? ownApp, Iterable<HealthDataPoint>? parts}) {
   final out = <ImportedWorkoutRow>[];
