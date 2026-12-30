@@ -1,7 +1,7 @@
 import '../support/live_guide_focus.dart'; import 'dart:async'; import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart'; import 'package:openstrap_edge/ui2/guides/guide_hand.dart';
 import 'package:openstrap_edge/ui2/skeleton/unit_paint.dart'; import 'package:flutter_test/flutter_test.dart';
-import 'package:openstrap_edge/data/db.dart'; import 'package:openstrap_edge/ui2/grammar.dart';
+import 'package:openstrap_edge/data/db.dart'; import 'package:openstrap_edge/ui2/screens/buddy_mascot.dart'; import 'package:openstrap_edge/ui2/grammar.dart';
 import 'package:openstrap_edge/ui2/guides/guide_catalogue.dart'; import 'package:openstrap_edge/ui2/guides/guide_dim.dart';
 import 'package:openstrap_edge/ui2/guides/guide_navigation.dart'; import 'package:openstrap_edge/ui2/guides/guide_run.dart';
 import 'package:openstrap_edge/ui2/guides/guide_step_card.dart'; import 'package:openstrap_edge/ui2/guides/live_guide_overlay.dart';
@@ -12,6 +12,13 @@ LiveGuideOverlayState _overlay(WidgetTester t) => t.state(find.byType(LiveGuideO
   test('A: every shipped step is attached to a declared navigation node', () { for (final entry in kGuideCatalogue) {
       for (final variant in entry.guide.variants) { for (final step in variant.steps) {
           expect(step.node, isNotNull, reason: '${entry.guide.id}/${step.id}'); expect(guideNavigationTree.containsKey(step.node), isTrue); } } } });
+  // WHY: the small buddy moves on his own in the corner a guide may be pointing at.
+  // # catches: a buddy that stays, and keeps repainting, over a running guide, or never returns.
+  testWidgets('the buddy steps aside while a guide runs and comes back after', (t) async { final app = await pumpLiveGuideApp(t);
+    try { expect(find.byType(BuddyMascot), findsOneWidget); await app.runner.start(r2Guide('start-workout'), band: null);
+      await settleLiveGuide(t, frames: 18); expect(find.byType(BuddyMascot), findsNothing);
+      app.runner.exit(); await settleLiveGuide(t, frames: 4); expect(find.byType(BuddyMascot), findsOneWidget); } finally { app.runner.exit();
+      await t.pumpWidget(const SizedBox()); app.dispose(); await t.pump(); } });
   // WHY: after reaching History, another Activity branch needs the History sub-tab as the route back, rather than a redundant Activity tab tap.
   // # catches: a correct policy disconnected from the overlay and progress rewinding.
   testWidgets('A: leaving For you highlights For you and the recovery button selects it', (t) async { final app = await pumpLiveGuideApp(t);

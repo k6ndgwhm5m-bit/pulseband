@@ -6,6 +6,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:provider/provider.dart';
 
 import '../../coach/coach_prompt.dart'
     show BuddyTone, buddyNameClean, kBuddyNameMaxChars;
@@ -13,6 +14,7 @@ import '../../l10n/app_localizations.dart';
 import '../../state/prefs.dart';
 import '../../theme/theme_switcher.dart' show themedRoute;
 import '../../voice/buddy_voice.dart';
+import '../guides/guide_runner.dart' show GuideRunner;
 import '../ui2.dart';
 import 'buddy_mascot.dart';
 import 'buddy_play.dart';
@@ -43,17 +45,23 @@ class BuddyCompanion extends StatefulWidget {
 
 class _BuddyCompanionState extends State<BuddyCompanion> {
   @override
-  Widget build(BuildContext c) => BuddyMascot(
-        size: BuddyCompanion.size,
-        tone: buddyTone(),
-        semanticLabel: AppLocalizations.of(c)?.buddyOpenLabel ??
-            'Your buddy. Tap to open, hold to play.',
-        onTap: () async {
-          await _push(c, const BuddyHub(), 'BuddyHub');
-          // A new personality changes how he looks.
-          if (mounted) setState(() {});
-        },
-      );
+  Widget build(BuildContext c) {
+    // A running guide points at one thing on the page; he steps aside for it.
+    if (c.select<GuideRunner?, bool>((g) => g?.activeRun != null)) {
+      return const SizedBox.shrink();
+    }
+    return BuddyMascot(
+      size: BuddyCompanion.size,
+      tone: buddyTone(),
+      semanticLabel: AppLocalizations.of(c)?.buddyOpenLabel ??
+          'Your buddy. Tap to open, hold to play.',
+      onTap: () async {
+        await _push(c, const BuddyHub(), 'BuddyHub');
+        // A new personality changes how he looks.
+        if (mounted) setState(() {});
+      },
+    );
+  }
 }
 
 /// His page: himself, and the four things to do with him.
