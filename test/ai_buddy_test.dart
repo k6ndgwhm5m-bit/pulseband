@@ -99,4 +99,20 @@ void main() {
     await t.pumpAndSettle();
     expect(find.byType(BuddyScreen), findsOneWidget);
   });
+
+  testWidgets('a named buddy with no model asks for one, and a rename shows',
+      (t) async {
+    await Prefs.setStringAcked(Prefs.coachBuddyName, 'Max');
+    await _pump(t, const Scaffold(body: BuddyCard()));
+    expect(find.text('Choose a model'), findsOneWidget);
+    await t.tap(find.text('Max'));
+    await t.pumpAndSettle();
+    expect(find.byType(CoachSetup), findsOneWidget);
+
+    await Prefs.setStringAcked(Prefs.coachBuddyName, 'Rex');
+    t.state<NavigatorState>(find.byType(Navigator)).pop();
+    await t.pumpAndSettle();
+    expect(find.text('Rex'), findsOneWidget);
+    expect(find.text('Max'), findsNothing);
+  });
 }

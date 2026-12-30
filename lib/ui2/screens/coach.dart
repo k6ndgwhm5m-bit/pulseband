@@ -87,11 +87,14 @@ bool coachReadyNow(BuildContext c) {
 
 /// Opens the coach, asking [ask] straight away when there is one. With no model
 /// behind it yet, the setup opens instead.
-void openCoach(BuildContext c, {String? ask}) => go(
-    c,
-    coachReadyNow(c)
-        ? CoachScreen(initialMessage: ask, startNewSession: ask != null)
-        : CoachSetup(ask: ask));
+/// Completes when it is closed again.
+Future<void> openCoach(BuildContext c, {String? ask}) {
+  final Widget w = coachReadyNow(c)
+      ? CoachScreen(initialMessage: ask, startNewSession: ask != null)
+      : CoachSetup(ask: ask);
+  return Navigator.of(c)
+      .push(themedRoute((_) => w, name: w.runtimeType.toString()));
+}
 
 /// What the coach is called: the buddy's name once the person gave it one.
 String coachDisplayName(AppLocalizations? l) {

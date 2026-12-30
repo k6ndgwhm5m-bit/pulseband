@@ -226,7 +226,8 @@ If you choose to enable them, the App can also send data to services *you*
 configure:
 - **AI Coach** — if you enable this feature and supply your own API key,
   summaries of your data are sent to the AI provider you configure (by
-  default, OpenAI) to generate coaching responses. Off by default and
+  default, OpenAI) to generate coaching responses, together with the name and
+  personality you gave your AI buddy, if any. Off by default and
   requires your own API key, or signing in with ChatGPT (Plus or Pro), in
   which case the same data goes to OpenAI under your ChatGPT account and your
   ChatGPT data controls, including model-training settings, may apply to it.

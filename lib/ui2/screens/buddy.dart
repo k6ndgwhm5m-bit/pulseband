@@ -20,8 +20,8 @@ import 'metric_detail.dart' show detailLinkRow;
 
 String _name() => buddyNameClean(Prefs.getString(Prefs.coachBuddyName, ''));
 
-/// The buddy on Home: opens the chat once it has a name and a model, the
-/// buddy's own screen until then.
+/// The buddy on Home: the buddy's own screen until it has a name, then the chat
+/// (or the choice of a model, when there is none yet).
 class BuddyCard extends StatefulWidget {
   const BuddyCard({super.key});
 
@@ -43,14 +43,17 @@ class _BuddyCardState extends State<BuddyCard> {
         name.isEmpty ? (l?.buddyTitle ?? 'Your AI buddy') : name,
         ready
             ? (l?.buddyCardAsk ?? 'Ask about your sleep, recovery or training')
-            : (l?.buddyCardSetUp ?? 'Give it a name and a personality'),
+            : name.isEmpty
+                ? (l?.buddyCardSetUp ?? 'Give it a name and a personality')
+                : (l?.coachChooseModelFix ?? 'Choose a model'),
         () async {
-          if (ready) {
-            openCoach(c);
-            return;
+          // The chat's menu can rename it too, so both ways back reread it.
+          if (name.isNotEmpty) {
+            await openCoach(c);
+          } else {
+            await Navigator.of(c).push(
+                themedRoute((_) => const BuddyScreen(), name: 'BuddyScreen'));
           }
-          await Navigator.of(c)
-              .push(themedRoute((_) => const BuddyScreen(), name: 'BuddyScreen'));
           if (mounted) setState(() {});
         },
       ),
