@@ -57,7 +57,7 @@ enum SW {
   /// an in-app override of the OS), so the widget follows the app rather than
   /// the system.
   static var pal: Pal {
-    (UserDefaults(suiteName: appGroup)?.object(forKey: "theme_dark") as? Bool ?? false)
+    (AppGroup.defaults?.object(forKey: "theme_dark") as? Bool ?? false)
       ? .dark : .light
   }
 
@@ -158,7 +158,7 @@ enum SW {
   }
 
   static func read() -> Snapshot {
-    let d = UserDefaults(suiteName: appGroup)
+    let d = AppGroup.defaults
     func i(_ k: String) -> Int { d?.object(forKey: k) as? Int ?? -1 }
     return Snapshot(
       hasData: d?.bool(forKey: "has_data") ?? false,
@@ -366,11 +366,11 @@ enum SW {
   /// Settings › Vitals only, as the app last published it (`vitals_only`).
   /// On, no score is published and the main widget draws the vitals face.
   static var vitalsOnly: Bool {
-    UserDefaults(suiteName: appGroup)?.object(forKey: "vitals_only") as? Bool ?? false
+    AppGroup.defaults?.object(forKey: "vitals_only") as? Bool ?? false
   }
 
   static func readVitals() -> Vitals {
-    let d = UserDefaults(suiteName: appGroup)
+    let d = AppGroup.defaults
     func i(_ k: String) -> Int { d?.object(forKey: k) as? Int ?? 0 }
     func z(_ k: String) -> Double { d?.object(forKey: k) as? Double ?? 0 }
     return Vitals(
@@ -390,7 +390,7 @@ enum SW {
   /// nothing here re-derives a stage colour. Empty when missing or malformed.
   static func stageArcs(_ raw: String) -> [StageArc] {
     guard !raw.isEmpty else { return [] }
-    let dark = UserDefaults(suiteName: appGroup)?.object(forKey: "theme_dark") as? Bool ?? false
+    let dark = AppGroup.defaults?.object(forKey: "theme_dark") as? Bool ?? false
     var out: [StageArc] = []
     for part in raw.split(separator: ";") {
       let f = part.split(separator: ",")

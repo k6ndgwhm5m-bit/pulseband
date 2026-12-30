@@ -31,10 +31,12 @@ void main() {
 
   late Map<String, Object?> written;
   late List<String> iosConfigCalls;
+  late Map<String, Object?> shared;
 
   setUp(() {
     written = {};
     iosConfigCalls = [];
+    shared = {};
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(const MethodChannel('home_widget'),
@@ -48,6 +50,9 @@ void main() {
     messenger.setMockMethodCallHandler(
         const MethodChannel('openstrap/ios_config'), (call) async {
       iosConfigCalls.add(call.method);
+      if (call.method == 'shareWidgets') {
+        shared.addAll((call.arguments as Map).cast<String, Object?>());
+      }
       return call.method == 'appGroupIdentifier' ? 'group.test' : null;
     });
   });
@@ -59,6 +64,40 @@ void main() {
         const MethodChannel('home_widget'), null);
     messenger.setMockMethodCallHandler(
         const MethodChannel('openstrap/ios_config'), null);
+  });
+
+  group('the copy for widgets that cannot open the App Group', () {
+    setUp(() => debugDefaultTargetPlatformOverride = TargetPlatform.iOS);
+    tearDown(() => debugDefaultTargetPlatformOverride = null);
+
+    test('carries the values, and only what changed', () async {
+      await WidgetService.pushBattery(71, true, 'Band');
+      expect(shared, containsPair('batt_pct', 71));
+      expect(shared, containsPair('batt_charging', true));
+      expect(shared, containsPair('batt_name', 'Band'));
+      shared.clear();
+      await WidgetService.setThemeDark(true);
+      expect(shared, containsPair('theme_dark', true));
+      expect(shared, isNot(contains('batt_name')));
+    });
+
+    test('a wipe blanks it, and no request is ever in it', () async {
+      await WidgetService.pushBattery(71, true, 'Band');
+      await WidgetService.clear();
+      expect(shared, containsPair('has_data', false));
+      expect(shared, containsPair('batt_pct', -1));
+      expect(shared, containsPair('readiness', -1));
+      for (final k in [
+        'end_session',
+        'end_breathing_session',
+        'pending_route',
+        'enable_tomorrow_alarm_weekday',
+        'enable_tomorrow_alarm_requested_at',
+      ]) {
+        expect(written, contains(k));
+        expect(shared, isNot(contains(k)));
+      }
+    });
   });
 
   group('steps and the buddy, for the My numbers widget', () {

@@ -22,6 +22,11 @@ import 'ui2.dart';
 ///
 /// MAINTAINERS: add the current release here when it ships. No entry = no sheet.
 const Map<String, List<String>> kWhatsNew = {
+  '0.17.2': [
+    'Live steps no longer lose what you walked when the band pauses, or get stuck.',
+    'Steps from your iPhone keep updating while the live view is open.',
+    'Widgets have a second way to get your numbers. Settings, Appearance, Widgets shows if it works.',
+  ],
   '0.17.1': [
     'Steps now always have their place on Home, even before your first count of the day.',
     'Widgets show the same step count as Home when you leave the app.',

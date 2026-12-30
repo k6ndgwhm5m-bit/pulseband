@@ -350,6 +350,12 @@ copy of your numbers, and every scheduled reminder. The dialog lists what it
 covers. It is not reversible and the band cannot re-send history it has already
 handed over, so export first if you want a copy.
 
+On iPhone, if the App and its widgets cannot use their shared storage (this
+happens when the App is signed with a free Apple ID), the App keeps the numbers
+the widgets show in the iPhone's keychain as well. That copy stays on this
+iPhone and is not sent anywhere. iOS can keep keychain items after an app is
+uninstalled, so use "Reset all data" first to blank it.
+
 Uninstalling the App deletes all of your locally stored data immediately.
 That's the whole picture *unless* you had separately enabled one of the
 optional integrations above — in that case, uninstalling stops the App from

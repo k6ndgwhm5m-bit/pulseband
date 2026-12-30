@@ -198,6 +198,9 @@ enum ConfigBridge {
       switch call.method {
       case "appGroupIdentifier":
         result(OpenStrapShared.appGroup)
+      case "shareWidgets":
+        OpenStrapShared.share(call.arguments as? [String: Any] ?? [:])
+        result(nil)
       case "widgetStatus":
         let s = OpenStrapShared.widgetStatus()
         WidgetCenter.shared.getCurrentConfigurations { found in

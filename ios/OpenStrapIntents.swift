@@ -8,6 +8,7 @@
 
 import AppIntents
 import Foundation
+import Security
 
 // MARK: - Shared reader
 
@@ -31,6 +32,10 @@ enum OpenStrapShared {
 
   /// The groups in the provisioning profile this bundle was signed with.
   private static func profileGroups(_ bundle: Bundle = .main) -> [String] {
+    profileRights(bundle)["com.apple.security.application-groups"] as? [String] ?? []
+  }
+
+  private static func profileRights(_ bundle: Bundle = .main) -> [String: Any] {
     guard let url = bundle.url(forResource: "embedded", withExtension: "mobileprovision"),
           let data = try? Data(contentsOf: url),
           let start = data.range(of: Data("<?xml".utf8)),
@@ -39,8 +44,8 @@ enum OpenStrapShared {
             from: data.subdata(in: start.lowerBound..<end.upperBound), options: [], format: nil),
           let root = plist as? [String: Any],
           let rights = root["Entitlements"] as? [String: Any]
-    else { return [] }
-    return rights["com.apple.security.application-groups"] as? [String] ?? []
+    else { return [:] }
+    return rights
   }
 
   static func defaults() -> UserDefaults? { UserDefaults(suiteName: appGroup) }
@@ -50,6 +55,12 @@ enum OpenStrapShared {
   /// sides without a shared App Group; both leave the widgets missing or empty
   /// with nothing on screen to say why.
   static func widgetStatus() -> (installed: Bool, shared: Bool) {
+    let s = groupStatus()
+    return (s.installed, s.shared || (s.installed && widgetsReadKeychain()))
+  }
+
+  /// [widgetStatus] by the App Group alone.
+  private static func groupStatus() -> (installed: Bool, shared: Bool) {
     let files = Bundle.main.builtInPlugInsURL.flatMap {
       try? FileManager.default.contentsOfDirectory(at: $0, includingPropertiesForKeys: nil)
     } ?? []
@@ -65,6 +76,86 @@ enum OpenStrapShared {
     // No profile inside the widget says nothing either way.
     let profile = widget.url(forResource: "embedded", withExtension: "mobileprovision")
     return (true, profile == nil || profileGroups(widget).contains(appGroup))
+  }
+
+  // MARK: - The keychain copy
+
+  /// What the widgets show, kept in the keychain for the installs where the
+  /// App Group does not reach them. A free Apple ID signs every one of its apps
+  /// into the same keychain group, so the two sides still meet there.
+  /// Kept only while it is needed: a phone whose App Group works has none.
+  /// Read by `AppGroup.defaults` in ios/OpenStrapWidget/AppGroup.swift.
+  static func share(_ values: [String: Any]) {
+    let status = groupStatus()
+    guard status.installed, !status.shared else {
+      for group in keychainGroups() {
+        for account in ["values", "read-by"] {
+          SecItemDelete(keychainQuery(account, group) as CFDictionary)
+        }
+      }
+      return
+    }
+    // Battery, theme and today's numbers are written at different times.
+    let old = keychainRead("values").flatMap {
+      (try? PropertyListSerialization.propertyList(from: $0, options: [], format: nil))
+        as? [String: Any]
+    } ?? [:]
+    let all = old.merging(values.filter { !($0.value is NSNull) }) { $1 }
+    guard let data = try? PropertyListSerialization.data(
+      fromPropertyList: all, format: .binary, options: 0) else { return }
+    keychainWrite("values", data)
+  }
+
+  /// Whether a widget of this very install has read that copy.
+  private static func widgetsReadKeychain() -> Bool {
+    let install = Bundle.main.bundleURL.deletingLastPathComponent().lastPathComponent
+    return keychainRead("read-by") == Data(install.utf8)
+  }
+
+  private static let keychainService = "pulseband.widgets"
+
+  /// Every keychain group this copy might share with the other side: the one
+  /// iOS uses when none is named (nil), then those its profile lists.
+  private static func keychainGroups() -> [String?] {
+    let listed = profileRights()["keychain-access-groups"] as? [String] ?? []
+    return [nil] + listed.map { Optional($0) }
+  }
+
+  private static func keychainQuery(_ account: String, _ group: String?) -> [String: Any] {
+    var q: [String: Any] = [
+      kSecClass as String: kSecClassGenericPassword,
+      kSecAttrService as String: keychainService,
+      kSecAttrAccount as String: account,
+    ]
+    if let group { q[kSecAttrAccessGroup as String] = group }
+    return q
+  }
+
+  private static func keychainRead(_ account: String) -> Data? {
+    for group in keychainGroups() {
+      var q = keychainQuery(account, group)
+      q[kSecReturnData as String] = true
+      q[kSecMatchLimit as String] = kSecMatchLimitOne
+      var found: CFTypeRef?
+      if SecItemCopyMatching(q as CFDictionary, &found) == errSecSuccess,
+         let data = found as? Data { return data }
+    }
+    return nil
+  }
+
+  /// Best effort in each group: one this copy may not use refuses the write.
+  private static func keychainWrite(_ account: String, _ data: Data) {
+    for group in keychainGroups() {
+      let q = keychainQuery(account, group)
+      let new: [String: Any] = [
+        kSecValueData as String: data,
+        // Widgets redraw while the phone is locked. Never leaves this phone.
+        kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly,
+      ]
+      if SecItemUpdate(q as CFDictionary, new as CFDictionary) == errSecItemNotFound {
+        SecItemAdd(q.merging(new) { $1 } as CFDictionary, nil)
+      }
+    }
   }
 
   /// `has_data` is the phone saying the snapshot is non-empty and describes a

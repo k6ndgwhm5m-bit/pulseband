@@ -84,7 +84,7 @@ private struct Pal {
                                  Color(0xEF, 0x73, 0x73)],
                          isDark: true)
   static var current: Pal {
-    (UserDefaults(suiteName: kAppGroup)?.object(forKey: "theme_dark") as? Bool ?? false)
+    (AppGroup.defaults?.object(forKey: "theme_dark") as? Bool ?? false)
       ? .dark : .light
   }
 }
@@ -171,7 +171,7 @@ private func hrText(_ v: Int) -> String { v > 0 ? "\(v)" : "" }
 // On, the strain slot goes: the lock screen keeps kcal, the island shows the
 // heart-rate zone in its place. Dart also stops sending strain then.
 private var vitalsOnly: Bool {
-  UserDefaults(suiteName: kAppGroup)?.object(forKey: "vitals_only") as? Bool ?? false
+  AppGroup.defaults?.object(forKey: "vitals_only") as? Bool ?? false
 }
 
 private func strainText(_ v: Double?) -> String { v.map { String(format: "%.1f", $0) } ?? "" }

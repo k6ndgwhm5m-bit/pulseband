@@ -169,7 +169,7 @@ struct PersonalEntry: TimelineEntry {
   }
 
   static func read(_ config: PersonalWidgetIntent) -> PersonalEntry {
-    let d = UserDefaults(suiteName: SW.appGroup)
+    let d = AppGroup.defaults
     return PersonalEntry(
       date: Date(), snap: SW.read(), vitals: SW.readVitals(), steps: SW.ring(d, "steps"),
       buddy: d?.string(forKey: "buddy_name") ?? "",

@@ -81,7 +81,40 @@ class WidgetService {
   @visibleForTesting
   static const String personalIOSName = 'OpenStrapPersonalWidget';
 
+  /// Requests one side leaves for the other: never part of what is shown.
+  static const _requests = {
+    'end_session',
+    'end_breathing_session',
+    'pending_route',
+    'enable_tomorrow_alarm_weekday',
+    'enable_tomorrow_alarm_requested_at',
+  };
+
+  /// Written since the widgets were last handed a copy.
+  static final Map<String, Object> _unshared = {};
+
+  static Future<void> _save<T extends Object>(String key, T value) async {
+    if (!_requests.contains(key)) _unshared[key] = value;
+    await HomeWidget.saveWidgetData<T>(key, value);
+  }
+
+  /// Hands iOS the same values for the installs whose widgets cannot open the
+  /// App Group (an app signed with a free Apple ID). iOS keeps them only when
+  /// that is so. Call before asking a widget to redraw.
+  static Future<void> _shareWithWidgets() async {
+    if (defaultTargetPlatform != TargetPlatform.iOS || _unshared.isEmpty) return;
+    final values = Map.of(_unshared);
+    try {
+      await _platform.invokeMethod<void>('shareWidgets', values);
+      // A value rewritten while this ran is still owed.
+      _unshared.removeWhere((k, v) => values[k] == v);
+    } catch (_) {
+      /* kept, and sent with the next write */
+    }
+  }
+
   static Future<void> _reloadSnapshotWidgets() async {
+    await _shareWithWidgets();
     for (final (ios, android) in _snapshotWidgets) {
       if (android == null && !Platform.isIOS) continue;
       await HomeWidget.updateWidget(iOSName: ios, androidName: android);
@@ -379,7 +412,7 @@ class WidgetService {
       // answer, and the alternative is a readiness score from last week with
       // nothing on it to say so.
       Future<void> setI(String k, int v) =>
-          HomeWidget.saveWidgetData<int>(k, v);
+          _save<int>(k, v);
 
       // Resolve every value first — the change gate below needs the WHOLE
       // snapshot before it decides anything. has_data is the ONE flag every
@@ -604,40 +637,40 @@ class WidgetService {
       final fp = fpValues.join('|');
       if (fp == _lastPushFingerprint) return;
 
-      await HomeWidget.saveWidgetData<bool>('has_data', hasData);
+      await _save<bool>('has_data', hasData);
       await setI('readiness', readinessInt);
       await setI('readiness_tier', tier);
-      await HomeWidget.saveWidgetData<String>('readiness_band', bandLabel);
+      await _save<String>('readiness_band', bandLabel);
       await setI('hrv', hrvV);
       await setI('hrv_baseline', hrvBase);
-      await HomeWidget.saveWidgetData<double>('strain', strainV);
+      await _save<double>('strain', strainV);
       await setI('sleep_min', sleepMin);
       await setI('sleep_need_min', needMin);
       await setI('rhr', rhrV);
       await setI('sleep_efficiency', effMin);
-      await HomeWidget.saveWidgetData<String>('overnight_why', overnightWhy);
-      await HomeWidget.saveWidgetData<String>('coach_line', coachLine);
+      await _save<String>('overnight_why', overnightWhy);
+      await _save<String>('coach_line', coachLine);
       for (final r in rings) {
         await setI('ring_${r.key}_state', r.state);
-        await HomeWidget.saveWidgetData<String>('ring_${r.key}_value', r.value);
-        await HomeWidget.saveWidgetData<String>('ring_${r.key}_sub', r.sub);
-        await HomeWidget.saveWidgetData<String>('ring_${r.key}_why', r.why);
-        await HomeWidget.saveWidgetData<double>('ring_${r.key}_frac', r.frac);
+        await _save<String>('ring_${r.key}_value', r.value);
+        await _save<String>('ring_${r.key}_sub', r.sub);
+        await _save<String>('ring_${r.key}_why', r.why);
+        await _save<double>('ring_${r.key}_frac', r.frac);
         if (!_gaugeRings.contains(r.key)) continue;
         await setI('ring_${r.key}_gauge', r.gauge);
-        await HomeWidget.saveWidgetData<double>('ring_${r.key}_z', r.z);
-        await HomeWidget.saveWidgetData<String>('ring_${r.key}_lo', r.lo);
-        await HomeWidget.saveWidgetData<String>('ring_${r.key}_hi', r.hi);
+        await _save<double>('ring_${r.key}_z', r.z);
+        await _save<String>('ring_${r.key}_lo', r.lo);
+        await _save<String>('ring_${r.key}_hi', r.hi);
         await setI('ring_${r.key}_dashes', r.dashes);
       }
-      await HomeWidget.saveWidgetData<String>('ring_sleep_arcs', sleepArcs);
-      await HomeWidget.saveWidgetData<String>(
+      await _save<String>('ring_sleep_arcs', sleepArcs);
+      await _save<String>(
           'ring_sleep_tile_sub', sleepTileSub);
-      await HomeWidget.saveWidgetData<double>(
+      await _save<double>(
           'ring_sleep_tile_frac', sleepTileFrac);
       await setI('ring_sleep_tile_dashes', sleepTileDashes);
-      await HomeWidget.saveWidgetData<bool>('vitals_only', vitalsOnly);
-      await HomeWidget.saveWidgetData<String>('buddy_name', buddyName);
+      await _save<bool>('vitals_only', vitalsOnly);
+      await _save<String>('buddy_name', buddyName);
       await setI('updated_at', DateTime.now().millisecondsSinceEpoch ~/ 1000);
 
       await _reloadSnapshotWidgets();
@@ -670,7 +703,7 @@ class WidgetService {
       await init();
       // The change gate must not swallow the first push after a wipe.
       _lastPushFingerprint = null;
-      await HomeWidget.saveWidgetData<bool>('has_data', false);
+      await _save<bool>('has_data', false);
       for (final k in const [
         'readiness',
         'readiness_tier',
@@ -686,28 +719,28 @@ class WidgetService {
         'enable_tomorrow_alarm_weekday',
         'enable_tomorrow_alarm_requested_at',
       ]) {
-        await HomeWidget.saveWidgetData<int>(k, -1);
+        await _save<int>(k, -1);
       }
-      await HomeWidget.saveWidgetData<double>('strain', -1.0);
+      await _save<double>('strain', -1.0);
       // The three resolved home rings. `state: 2` with no reason and no arc is
       // the honest shape of a wiped database — not a ring reporting zero.
       for (final r in const [
         'recovery', 'strain', 'sleep', 'rhr', 'hrv', 'steps',
       ]) {
-        await HomeWidget.saveWidgetData<int>('ring_${r}_state', 2);
-        await HomeWidget.saveWidgetData<double>('ring_${r}_frac', -1.0);
+        await _save<int>('ring_${r}_state', 2);
+        await _save<double>('ring_${r}_frac', -1.0);
         for (final f in const ['value', 'sub', 'why']) {
-          await HomeWidget.saveWidgetData<String>('ring_${r}_$f', '');
+          await _save<String>('ring_${r}_$f', '');
         }
       }
       for (final r in _gaugeRings) {
-        await HomeWidget.saveWidgetData<int>('ring_${r}_gauge', 0);
-        await HomeWidget.saveWidgetData<int>('ring_${r}_dashes', 0);
+        await _save<int>('ring_${r}_gauge', 0);
+        await _save<int>('ring_${r}_dashes', 0);
       }
-      await HomeWidget.saveWidgetData<String>('ring_sleep_arcs', '');
-      await HomeWidget.saveWidgetData<String>('ring_sleep_tile_sub', '');
-      await HomeWidget.saveWidgetData<double>('ring_sleep_tile_frac', -1.0);
-      await HomeWidget.saveWidgetData<int>('ring_sleep_tile_dashes', 0);
+      await _save<String>('ring_sleep_arcs', '');
+      await _save<String>('ring_sleep_tile_sub', '');
+      await _save<double>('ring_sleep_tile_frac', -1.0);
+      await _save<int>('ring_sleep_tile_dashes', 0);
       for (final k in const [
         'readiness_band',
         'overnight_why',
@@ -718,7 +751,7 @@ class WidgetService {
         // still owe anybody.
         'pending_route',
       ]) {
-        await HomeWidget.saveWidgetData<String>(k, '');
+        await _save<String>(k, '');
       }
       // The two App Intent latches. They are set by the widget process and
       // consumed by Dart on the next resume, so "Delete everything" used to
@@ -728,7 +761,7 @@ class WidgetService {
         'end_session',
         'end_breathing_session',
       ]) {
-        await HomeWidget.saveWidgetData<bool>(k, false);
+        await _save<bool>(k, false);
       }
       await _reloadSnapshotWidgets();
       await HomeWidget.updateWidget(
@@ -778,11 +811,12 @@ class WidgetService {
   static Future<void> pushBattery(int? pct, bool? charging, String? name) async {
     try {
       await init();
-      await HomeWidget.saveWidgetData<int>('batt_pct', pct ?? -1);
-      await HomeWidget.saveWidgetData<bool>('batt_charging', charging ?? false);
-      await HomeWidget.saveWidgetData<String>('batt_name', name ?? '');
-      await HomeWidget.saveWidgetData<int>(
+      await _save<int>('batt_pct', pct ?? -1);
+      await _save<bool>('batt_charging', charging ?? false);
+      await _save<String>('batt_name', name ?? '');
+      await _save<int>(
           'batt_at', DateTime.now().millisecondsSinceEpoch ~/ 1000);
+      await _shareWithWidgets();
       await HomeWidget.updateWidget(
           iOSName: _batteryIOSName, androidName: _batteryAndroidName);
       await _syncWatch();
@@ -796,7 +830,7 @@ class WidgetService {
   static Future<void> setThemeDark(bool dark) async {
     try {
       await init();
-      await HomeWidget.saveWidgetData<bool>('theme_dark', dark);
+      await _save<bool>('theme_dark', dark);
       await _reloadSnapshotWidgets();
       // The battery widget shares the Ember/Char surface — retheme it too.
       await HomeWidget.updateWidget(

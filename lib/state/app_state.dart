@@ -3132,6 +3132,7 @@ class AppState extends ChangeNotifier {
   @override
   void dispose() {
     _stayAwakeTimer?.cancel();
+    _livePhoneTimer?.cancel();
     _stopBackToSleep(release: false);
     unawaited(_scaleWatcher?.stop());
     _deriveCoordinator.cancelActivityReviewRetry();
@@ -5298,17 +5299,20 @@ class AppState extends ChangeNotifier {
     // LIVE STEP COUNTER. Gen4: dedicated 0x33 IMU (~10 frames/s × 10 samples)
     // is preferred; full R10 (0x2B) is only a fallback when 0x33 isn't flowing.
     // Gen5 Maverick: live IMU is 0x2B (rec 0x15, 100 Hz planar) — see
-    // protocol's frameAccelForBand. Once gen4 0x33 is seen we ignore 0x2B to avoid
-    // double-counting the same motion from two stream formats.
+    // protocol's frameAccelForBand. While gen4 0x33 is arriving we ignore 0x2B
+    // to avoid double-counting the same motion from two stream formats. Only a
+    // frame that decoded counts as arriving, and only recently: one bad frame,
+    // or a 0x33 stream that stopped, must not switch the fallback off for good.
+    final frameMs = DateTime.now().millisecondsSinceEpoch;
     if (pt == 0x33) {
-      _imuStreamSeen = true;
       final f = _safeFrameAccel(hex);
       if (f != null) {
+        _imu33LastMs = frameMs;
         _ingestLiveMags(f);
         _trackCoverage(recTs);
         _feedReps(f);
       }
-    } else if (pt == 0x2B && !_imuStreamSeen) {
+    } else if (pt == 0x2B && !imu33IsLive(_imu33LastMs, frameMs)) {
       // Gen5 Maverick live IMU is 0x2B (100 Hz planar), not top-level 0x33.
       final f = _safeFrameAccel(hex);
       if (f != null) {
@@ -5383,7 +5387,7 @@ class AppState extends ChangeNotifier {
   // AN-2554's CONFIRM=8 regularity gate reads 0 at rest (rejects fidgeting).
   final List<double> _magMin = []; // current minute's magnitude signal
   int _committedRaw = 0; // raw (pre-gain) steps from completed minutes
-  bool _imuStreamSeen = false; // prefer the 0x33 IMU stream once it appears
+  int? _imu33LastMs; // last decoded 0x33 frame; preferred while it is arriving
   static const int _minuteSamples = 6000; // 60 s @ 100 Hz — calibration chunk
   int _lastWalkMs = 0; // last time steps were accumulated
   int _lastProneMs = 0; // last time the wrist was in a flat/typing posture
@@ -5570,10 +5574,27 @@ class AppState extends ChangeNotifier {
   void retainLiveStepsView() {
     _liveStepsViews++;
     unawaited(refreshStepsSoFar());
+    _livePhoneTimer ??= Timer.periodic(
+        livePhoneRefreshEvery, (_) => unawaited(refreshLivePhoneSteps()));
   }
 
   void releaseLiveStepsView() {
     if (_liveStepsViews > 0) _liveStepsViews--;
+    if (_liveStepsViews == 0) {
+      _livePhoneTimer?.cancel();
+      _livePhoneTimer = null;
+    }
+  }
+
+  /// The phone's own count is otherwise read only on opening the app and after
+  /// a sync, so a total it leads would sit still for the rest of a walk.
+  static const Duration livePhoneRefreshEvery = Duration(minutes: 3);
+  Timer? _livePhoneTimer;
+
+  @visibleForTesting
+  Future<void> refreshLivePhoneSteps() async {
+    if (!phoneStepsEnabled || _liveStepsViews == 0 || _disposed) return;
+    if (await syncPhoneSteps(days: 1) > 0) await refreshStepsSoFar();
   }
 
   /// True while the band's motion is arriving fast enough to count.
@@ -5854,9 +5875,7 @@ class AppState extends ChangeNotifier {
       // previous frame here — it is advanced below.
       final lastIngest = _liveLastIngestMs;
       if (lastIngest != null && nowMs - lastIngest > kLiveImuGapMs) {
-        _magMin.clear();
-        _chunkStartMs = null;
-        _chunkAfterGap = true;
+        _settlePartialMinute();
       }
       if (_chunkStartMs == null) {
         _chunkStartMs = _chunkAfterGap ? nowMs : (_liveLastIngestMs ?? nowMs);
@@ -5866,12 +5885,10 @@ class AppState extends ChangeNotifier {
       // dynamic threshold rides the ~1 g baseline).
       _magMin.addAll(mags);
     } else if (_magMin.isNotEmpty) {
-      // Drop the partial minute rather than splice non-gait signal onto gait
-      // signal and count the seam. Up to 60 s of real walking is lost at the
-      // moment a non-gait session starts; absent beats a fabricated seam, and
-      // the pedometer re-seeds `dynVal` from each chunk's own mean anyway.
-      _magMin.clear();
-      _chunkStartMs = null;
+      // Close the partial minute rather than splice non-gait signal onto gait
+      // signal and count the seam. What was walked before the session started
+      // is counted on its own.
+      _settlePartialMinute();
     }
     // Phone-clock extent of the ingested stream — the only observation that
     // reports how long this session actually ran (the band's record timestamp
@@ -5965,16 +5982,32 @@ class AppState extends ChangeNotifier {
     }
   }
 
-  /// Drops the partially filled minute and its clock when the last owner lets
+  /// Ends the partially filled minute where the signal ended: its steps join the
+  /// total if it arrived fast enough to count, by the same measured-rate gate as
+  /// a full minute, and the next frame starts a fresh one. The screen has
+  /// already shown these steps, so dropping them would make the count fall.
+  void _settlePartialMinute() {
+    final last = _liveLastIngestMs;
+    final hz = achievedSampleRateHz(_magMin.length, _chunkStartMs, last);
+    if (last != null && hz != null && hz >= kMinLiveSampleRateHz) {
+      final steps = ana.pedometer(_magMin);
+      _committedRaw += steps;
+      if (steps > 0) _lastWalkMs = last;
+      _addGaitChunk(last, _magMin.length, steps);
+    }
+    _magMin.clear();
+    _chunkStartMs = null;
+    _chunkAfterGap = true;
+  }
+
+  /// Closes the partially filled minute and its clock when the last owner lets
   /// go of the IMU stream, so the next owner's baseline and its first chunk
   /// start clean. Not while a workout is counting (that minute is the
   /// workout's) and not while another owner keeps the stream running (the
   /// minute is still filling).
-  void discardLivePartialMinute() {
+  void settleLivePartialMinute() {
     if (activeWorkout != null || engine.imuStreamWanted) return;
-    _magMin.clear();
-    _chunkStartMs = null;
-    _chunkAfterGap = true;
+    _settlePartialMinute();
   }
 
   /// Reset the live step counter for a fresh connected session.
@@ -5991,7 +6024,7 @@ class AppState extends ChangeNotifier {
     _magMin.clear();
     _committedRaw = 0;
     _lastLiveUiNotifyMs = 0;
-    _imuStreamSeen = false;
+    _imu33LastMs = null;
     // The measured rate is a property of THIS link — a reconnect must re-measure
     // rather than carry a verdict (or a "too slow" note) across the gap.
     _chunkStartMs = null;

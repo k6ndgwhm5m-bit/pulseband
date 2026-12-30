@@ -72,6 +72,29 @@ void main() {
     expect(derivedSteps, greaterThan(0));
   }, paired: false));
 
+  test('an open step view re-reads the phone, a closed one does not',
+      syncCase((rig, timers) async {
+    rig.app.phoneStepsEnabled = true;
+    var reads = 0;
+    sensor((call) async {
+      if (call.method == 'authorized') return true;
+      if (call.method == 'stepsInInterval') {
+        reads++;
+        return 12;
+      }
+      return null;
+    });
+    await rig.app.refreshLivePhoneSteps();
+    expect(reads, 0);
+    rig.app.retainLiveStepsView();
+    await rig.app.refreshLivePhoneSteps();
+    expect(reads, greaterThan(0));
+    rig.app.releaseLiveStepsView();
+    final before = reads;
+    await rig.app.refreshLivePhoneSteps();
+    expect(reads, before);
+  }, paired: false));
+
   test('overlapping routine refreshes share one sensor walk',
       syncCase((rig, timers) async {
     rig.app.phoneStepsEnabled = true;

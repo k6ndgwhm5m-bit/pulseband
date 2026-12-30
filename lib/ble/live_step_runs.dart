@@ -112,12 +112,18 @@ bool isGaitStepType(String? type) =>
 const double kMinLiveSampleRateHz = 50.0;
 
 /// A silence this long between two live frames is a stopped stream, not a
-/// stall inside a stream. A chunk is 6000 samples, which take at least 60 s at
-/// 100 Hz, so a hole over 60 s pushes the chunk's span past 120 s and its
-/// measured rate under [kMinLiveSampleRateHz] whatever else is true: such a
-/// chunk was always refused. The partial minute and its clock are dropped at
-/// the gap instead, so the samples after it start a fresh chunk and count.
-const int kLiveImuGapMs = 60000;
+/// stall inside a stream. The partial minute is closed at the gap (counted on
+/// its own if it arrived fast enough) and the samples after it start a fresh
+/// chunk. Joining the two sides instead would count a seam that was never
+/// walked, and a few such holes push a whole minute of real steps under
+/// [kMinLiveSampleRateHz].
+const int kLiveImuGapMs = 10000;
+
+/// True while gen4's `0x33` stream is arriving, so the slower `0x2B` copy of the
+/// same motion must be ignored. As long as [kLiveImuGapMs]: by the time the
+/// fallback takes over, the last `0x33` chunk is closed.
+bool imu33IsLive(int? lastMs, int nowMs) =>
+    lastMs != null && (nowMs - lastMs).abs() <= kLiveImuGapMs;
 
 /// Samples per wall-clock second actually achieved over a span — the measured
 /// rate, not the assumed one.
