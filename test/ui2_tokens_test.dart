@@ -199,6 +199,9 @@ void main() {
 /// this list fails the test above, so the choice has to be made rather than
 /// drifted into.
 const _notComponents = {
+  // The buddy's own screen, and its Home row, which reads the saved name and
+  // the coach's setup (both pumped by test/ai_buddy_test.dart).
+  'BuddyScreen', 'BuddyCard',
   // Owns the band's live stream while mounted; the card it draws, LiveHrCard,
   // is in the gallery (pumped by test/today_live_hr_test.dart).
   'TodayLiveHr',

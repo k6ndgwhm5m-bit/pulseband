@@ -164,6 +164,7 @@ const _indirectKeys = <String, List<String>>{
   'lib/sync/paired_device.dart:_kWornOn': ['paired_worn_on'],
   'lib/sync/paired_device.dart:key': [
     'paired_remote_id', 'paired_serial', 'paired_generation'],
+  'lib/ui2/screens/buddy.dart:key': ['coach_buddy_name', 'coach_buddy_tone'],
   'lib/ui2/onboarding/pairing.dart:key': [
     'onboard.skipped_pairing', 'onboard.saw_profile_setup'],
   'lib/ui2/nudges.dart:_lastShownKey(a)': ['nudge.discord.last_shown_ms'],

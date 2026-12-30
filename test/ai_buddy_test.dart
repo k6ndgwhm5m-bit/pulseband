@@ -12,6 +12,7 @@ import 'package:openstrap_edge/coach/coach_prompt.dart';
 import 'package:openstrap_edge/data/local_repository.dart';
 import 'package:openstrap_edge/l10n/app_localizations.dart';
 import 'package:openstrap_edge/state/prefs.dart';
+import 'package:openstrap_edge/theme/theme_controller.dart';
 import 'package:openstrap_edge/ui2/screens/buddy.dart';
 import 'package:openstrap_edge/ui2/screens/coach.dart';
 import 'package:openstrap_edge/ui2/ui2.dart';
@@ -22,8 +23,13 @@ Future<void> _pump(WidgetTester t, Widget home) async {
   t.view.physicalSize = const Size(390 * 3, 1600 * 3);
   t.view.devicePixelRatio = 3;
   addTearDown(t.view.reset);
-  await t.pumpWidget(ChangeNotifierProvider(
-    create: (_) => CoachConfig(),
+  await t.pumpWidget(MultiProvider(
+    providers: [
+      ChangeNotifierProvider(create: (_) => CoachConfig()),
+      ChangeNotifierProvider(
+          create: (_) =>
+              ThemeController.seed(AppThemeChoice.light, Brightness.light)),
+    ],
     child: MaterialApp(
       theme: buildTheme(Brightness.light),
       localizationsDelegates: AppLocalizations.localizationsDelegates,

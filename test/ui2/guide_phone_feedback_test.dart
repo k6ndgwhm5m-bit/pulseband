@@ -49,11 +49,11 @@ void main() { TestWidgetsFlutterBinding.ensureInitialized(); setUpAll(() async {
       expect(over.single.rect.left, r.left); expect(over.single.rect.right, r.right); expect(over.single.rect.top, r.top);
       expect(over.single.rect.bottom, lessThanOrEqualTo(r.bottom + .5), reason: 'the dim covers the drawn box down to the screen edge'); return 'dim'; } return 'placeholder'; }
   // WHY: the target's own card stays lit and the next main card dims as one unit.
-  // # catches: dimming the ring card or leaving the log card bright.
+  // # catches: dimming the ring card or leaving the steps card bright.
   testWidgets('heart-rate-zones step 1 on Home: own card lit and next card dim', (t) async { final key = GlobalKey();
     await _start(t, 'heart-rate-zones', key); final o = _overlay(t); final ring = t.getRect(find.ancestor(of: find.text('STRAIN'), matching: find.byType(Surface)).last);
     expect(look(o, ring), 'lit', reason: 'the target\'s own card');
-    final review = t.getRect(find.ancestor(of: find.text('Log'), matching: find.byType(Surface)).last); expect(look(o, review), 'dim'); });
+    final review = t.getRect(find.ancestor(of: find.text('Steps'), matching: find.byType(Surface)).last); expect(look(o, review), 'dim'); });
   // WHY: main's window-edit Surface is the target card; the card after it is another unit. They must use the same card-window rule as the other screens.
   // # catches: dimming the edit action, nested dims or leaving the next section lit.
   testWidgets('fix-sleep-times step 1 on Sleep: window card lit and the next card dimmed', (t) async { final key = GlobalKey();
