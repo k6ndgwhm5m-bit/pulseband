@@ -13,10 +13,15 @@ import '../../l10n/app_localizations.dart';
 import '../../state/prefs.dart';
 import '../../theme/theme_switcher.dart' show themedRoute;
 import '../ui2.dart';
+import 'buddy_mascot.dart';
 import 'coach.dart' show coachReady, kCoachAccent, openCoach;
 import 'home_screen.dart' show pad;
 import 'journal_compose.dart' show OsTextField;
 import 'metric_detail.dart' show detailLinkRow;
+
+/// The personality saved last, or null while none is chosen.
+BuddyTone? buddyTone() =>
+    BuddyTone.of(Prefs.getString(Prefs.coachBuddyTone, ''));
 
 String _name() => buddyNameClean(Prefs.getString(Prefs.coachBuddyName, ''));
 
@@ -56,6 +61,7 @@ class _BuddyCardState extends State<BuddyCard> {
           }
           if (mounted) setState(() {});
         },
+        leading: BuddyMascot(size: 40, tone: buddyTone()),
       ),
     );
   }
@@ -75,7 +81,7 @@ class BuddyScreen extends StatefulWidget {
 class _BuddyScreenState extends State<BuddyScreen> {
   late final TextEditingController _field =
       TextEditingController(text: Prefs.getString(Prefs.coachBuddyName, ''));
-  BuddyTone? _tone = BuddyTone.of(Prefs.getString(Prefs.coachBuddyTone, ''));
+  BuddyTone? _tone = buddyTone();
 
   /// Settings whose newest write was refused, and each one's write count.
   final Set<String> _refused = {};
@@ -158,7 +164,16 @@ class _BuddyScreenState extends State<BuddyScreen> {
           ),
           Expanded(
             child: ListView(padding: underHomeBar(c, pad), children: [
-              const SizedBox(height: S.x2),
+              const SizedBox(height: S.x4),
+              Center(
+                child: BuddyMascot(
+                  size: 168,
+                  tone: _tone,
+                  semanticLabel:
+                      l?.buddyMascotLabel ?? 'Your buddy. Tap to play.',
+                ),
+              ),
+              const SizedBox(height: S.x4),
               OsTextField(
                 fieldKey: BuddyScreen.nameKey,
                 controller: _field,

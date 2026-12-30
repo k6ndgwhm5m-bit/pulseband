@@ -3213,6 +3213,7 @@
     }
   },
   "homeStepSensorStrapPhone": "Браслет + телефон",
+  "stepsLive": "Сейчас",
   "homeStepSensorStrap": "Браслет",
   "homeStepSensorPhone": "Телефон",
   "homeStepSensorDevice": "Устройство",
@@ -10755,6 +10756,7 @@
   "phoneImportWhoopKept": "{n, plural, one{{n} день уже был в приложении и остаётся без изменений.} few{{n} дня уже были в приложении и остаются без изменений.} many{{n} дней уже были в приложении и остаются без изменений.} other{{n} дня уже были в приложении и остаются без изменений.}}",
   "@phoneImportWhoopKept": {"placeholders": {"n": {"type": "int"}}},
   "phoneImportWhoopSummaries": "Дни загружены, но тренды не обновились. Запустите импорт ещё раз.",
+  "buddyMascotLabel": "Ваш приятель. Нажмите, чтобы поиграть.",
   "buddyTitle": "Ваш ИИ-напарник",
   "buddyCardAsk": "Спросите о сне, восстановлении или тренировках",
   "buddyCardSetUp": "Дайте ему имя и характер",

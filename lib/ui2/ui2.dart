@@ -13,6 +13,7 @@ export 'discard_dialog.dart';
 export 'glass_tab_bar.dart';
 export 'grammar.dart';
 export 'live_hr.dart';
+export 'live_steps.dart';
 export 'ecg_widgets.dart';
 export 'nudges.dart';
 export 'paint_activity.dart';

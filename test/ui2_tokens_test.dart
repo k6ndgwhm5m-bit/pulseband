@@ -90,7 +90,10 @@ final _rules = <_Rule>[
     // carries no information and no action, so there is nothing for a slider
     // role or a 44 pt target to give access to.
     allow: {_gestureFile, 'lib/ui2/guides/live_guide_overlay.dart', 'lib/ui2/skeleton/skeleton.dart', 'lib/ui2/activity/stopwatch.dart',
-      'lib/ui2/athlete/athlete_emblem.dart'},
+      'lib/ui2/athlete/athlete_emblem.dart',
+      // The buddy's eyes following a finger is decoration; the tap that makes
+      // him play is a Pressable.
+      'lib/ui2/screens/buddy_mascot.dart'},
   ),
 ];
 
@@ -205,6 +208,9 @@ const _notComponents = {
   // Owns the band's live stream while mounted; the card it draws, LiveHrCard,
   // is in the gallery (pumped by test/today_live_hr_test.dart).
   'TodayLiveHr',
+  // Hands today's live count to a builder and draws nothing itself (pumped by
+  // test/live_steps_test.dart).
+  'LiveSteps',
   // Ghost run: live panel and summary cards read old routes through a loader
   // and own a race (GhostPanel is pumped by test/ghost_live_test.dart).
   'GhostLive', 'GhostPanel', 'GhostSummary', 'GhostSummaryCard',

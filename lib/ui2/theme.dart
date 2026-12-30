@@ -518,6 +518,24 @@ class Motion {
   static const awardFrame = Duration(milliseconds: 33);
 }
 
+/// Pigments of the AI buddy's character. Drawn art like [Award]: never text ink,
+/// so not in [C.all]. The same in light and dark, as a character keeps his
+/// colours.
+abstract final class BuddyInk {
+  static const Color friendlyHi = Color(0xFFB49BFF);
+  static const Color friendlyLo = Color(0xFF7C4DEB);
+  static const Color calmHi = Color(0xFF7FE3D6);
+  static const Color calmLo = Color(0xFF1F9E98);
+  static const Color calmLid = Color(0xFF5CC9BE);
+  static const Color toughHi = Color(0xFFFFB067);
+  static const Color toughLo = Color(0xFFE8562F);
+  static const Color ink = Color(0xFF1B1630);
+  static const Color white = Color(0xFFFFFFFF);
+  static const Color heart = Color(0xFFFF4D74);
+  static const Color cheek = Color(0xFFFF8FAE);
+  static const Color trace = Color(0xFF4FE3A1);
+}
+
 /// Pigments of the streak tier art. This is drawn art, not text ink: it is not
 /// in [C.all] and is not swept by the contrast test (graphics threshold 3:1;
 /// the light variants use deeper stops so they hold on the pale face). Named by

@@ -6647,6 +6647,7 @@
   "@homeStepSensorStrapPhone": {
     "description": "Step count sensor label: both the strap and phone counted."
   },
+  "stepsLive": "สด",
   "homeStepSensorStrap": "สายรัด",
   "@homeStepSensorStrap": {
     "description": "Step count sensor label: the strap counted."
@@ -17947,6 +17948,7 @@
   "phoneImportWhoopKept": "{n, plural, other{มี {n} วันอยู่ในแอปแล้วและจะคงเดิม}}",
   "@phoneImportWhoopKept": {"placeholders": {"n": {"type": "int"}}},
   "phoneImportWhoopSummaries": "นำเข้าวันต่าง ๆ แล้ว แต่แนวโน้มยังไม่อัปเดต ลองนำเข้าอีกครั้ง",
+  "buddyMascotLabel": "เพื่อนคู่ใจของคุณ แตะเพื่อเล่น",
   "buddyTitle": "เพื่อนคู่ใจ AI ของคุณ",
   "buddyCardAsk": "ถามเรื่องการนอน Recovery หรือการฝึก",
   "buddyCardSetUp": "ตั้งชื่อและเลือกบุคลิก",

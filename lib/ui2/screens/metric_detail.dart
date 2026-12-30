@@ -942,8 +942,22 @@ class _MetricDetailState extends DetailState<MetricDetail, _MetricReading> {
 
   /// Today's count against the goal, from the accepted reading and never
   /// [shape]: the ring holds it through a refresh.
-  RingReading _goalRing(MetricData? d, Color color) {
-    final steps = d == null ? null : denseDays(d.series, 1).lastOrNull;
+  /// Today's stored count, or the live one once that has passed it.
+  static double _withLive(double stored, StepsSoFar? live) =>
+      live != null && live.total > stored ? live.total.toDouble() : stored;
+
+  /// [none], until today's first live steps are in: Home already shows them, and
+  /// "nothing recorded" beside that would be wrong.
+  static Widget _liveOr(bool live, Widget Function(BuildContext, double) hero,
+          Widget none) =>
+      live
+          ? LiveSteps(
+              builder: (c, n) =>
+                  n == null ? none : hero(c, n.total.toDouble()))
+          : none;
+
+  RingReading _goalRing(MetricData? d, Color color, {double? steps}) {
+    steps ??= d == null ? null : denseDays(d.series, 1).lastOrNull;
     return RingReading(
       color: color,
       frac: steps == null || d!.stepGoal <= 0 ? null : steps / d.stepGoal,
@@ -1007,6 +1021,9 @@ class _MetricDetailState extends DetailState<MetricDetail, _MetricReading> {
         // dates.
         final series = denseDays(all, win, asOf: _asOf = DateTime.now());
         final vals = [for (final v in series) ?v];
+        // One device picked in the filter is that device's count, not the day's.
+        final liveToday =
+            widget.metricKey == 'steps' && win == 1 && _device == null;
         // Last night WAS measured and refused. "Not produced a value yet"
         // promises a number that is not coming; say why it is blank instead.
         final refusedToday = win == 1 &&
@@ -1023,7 +1040,10 @@ class _MetricDetailState extends DetailState<MetricDetail, _MetricReading> {
             icon: spec.icon,
           ),
         ] else if (vals.isEmpty) ...[
-          StatusCard(
+          _liveOr(
+            liveToday,
+            (c, v) => _hero(c, spec, all, [v], [v], win, d.wear, d.algoBreaks, d),
+            StatusCard(
             win == 1
                 ? (l?.metricDetailNothingRecordedToday ??
                     'Nothing recorded today')
@@ -1057,6 +1077,7 @@ class _MetricDetailState extends DetailState<MetricDetail, _MetricReading> {
                 : '',
             icon: spec.icon,
           ),
+          ),
         if (win > 1) ..._refusedLatest(P.of(c), l, d),
         // An absent count can still have a saved goal. An unread profile
         // cannot: never offer the editor with a made-up default.
@@ -1070,19 +1091,28 @@ class _MetricDetailState extends DetailState<MetricDetail, _MetricReading> {
         const SizedBox(height: S.x5),
         investigateRow(c, () => go(c, Investigate(widget.metricKey))),
       ] else ...[
-        _hero(c, spec, all, series, vals, win, d.wear, d.algoBreaks, d),
+        if (liveToday)
+          LiveSteps(builder: (c, live) {
+            final v = _withLive(vals.last, live);
+            return _hero(c, spec, all, [v], [v], win, d.wear, d.algoBreaks, d);
+          })
+        else
+          _hero(c, spec, all, series, vals, win, d.wear, d.algoBreaks, d),
         // Today's count against the goal set on this screen's own edit
         // affordance — a trend average has no goal to be measured against, so
         // this stays win == 1 only, same gate as the Breakdown link below.
         if (widget.metricKey == 'steps' && win == 1) ...[
           const SizedBox(height: S.x5),
-          OwnLoading(child: _StepGoalGauge(
-              section: model.key,
-              ring: _goalRing(value?.data, spec.color),
-              steps: vals.last,
-              goal: d.stepGoal,
-              color: spec.color,
-              onSaved: _load)),
+          OwnLoading(child: LiveSteps(builder: (c, live) {
+            final v = liveToday ? _withLive(vals.last, live) : vals.last;
+            return _StepGoalGauge(
+                section: model.key,
+                ring: _goalRing(value?.data, spec.color, steps: v),
+                steps: v,
+                goal: d.stepGoal,
+                color: spec.color,
+                onSaved: _load);
+          })),
         ],
         // On Today the window holds one value, and its lowest, typical and
         // highest would all be that same number. The normal range is a
@@ -2324,8 +2354,10 @@ List<Widget> dayNavRow(
 /// A plain door onto another screen. Deliberately quiet: a doorway is not a
 /// card, and a metric screen that grows a second loud card stops having a
 /// headline.
+///
+/// [leading] stands in for the icon.
 Widget detailLinkRow(BuildContext c, IconData icon, String title, String sub,
-    VoidCallback onTap) {
+    VoidCallback onTap, {Widget? leading}) {
   final p = P.of(c);
   return Pressable(
     onTap: onTap,
@@ -2334,7 +2366,7 @@ Widget detailLinkRow(BuildContext c, IconData icon, String title, String sub,
       padding: const EdgeInsets.all(S.x4),
       decoration: BoxDecoration(color: p.card2, borderRadius: R.rMd),
       child: Row(children: [
-        Icon(icon, size: 17, color: p.ink3),
+        leading ?? Icon(icon, size: 17, color: p.ink3),
         const SizedBox(width: S.x3),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

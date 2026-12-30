@@ -35,6 +35,7 @@ import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../coach/coach_config.dart';
+import '../../coach/coach_prompt.dart' show BuddyTone;
 import '../../coach/coach_engine.dart' show CoachSessionMeta;
 import '../../data/day_label.dart';
 import '../../health/cuff_readings.dart' show CuffReading;
@@ -49,6 +50,7 @@ import '../../compute/findings.dart';
 import '../../models/metric.dart';
 import '../../state/app_state.dart' show AppState;
 import '../../models/activity_suggestion.dart';
+import '../screens/buddy_mascot.dart';
 import '../screens/detected_activities.dart';
 import '../screens/log_sheet.dart' show LogSheet;
 import '../guides/help_entry.dart';
@@ -851,6 +853,14 @@ Map<String, Widget> extraCases() => {
       ...awardGalleryCases(),
       ...streakScreensGalleryCases(),
       // The athlete type emblem at its three drawn sizes, and its share card.
+      // The AI buddy: each personality, and working on an answer.
+      'buddy mascot': Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          for (final tone in BuddyTone.values)
+            BuddyMascot(size: 72, tone: tone, semanticLabel: 'Your buddy'),
+        ],
+      ),
       'athlete emblem': Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [

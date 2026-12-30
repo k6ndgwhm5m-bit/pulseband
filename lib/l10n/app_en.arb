@@ -7127,6 +7127,8 @@
   "@homeStepSensorStrapPhone": {
     "description": "Step count sensor label: both the strap and phone counted."
   },
+  "stepsLive": "Live",
+  "@stepsLive": {"description": "After the step count: the band is counting this second."},
   "homeStepSensorStrap": "Strap",
   "@homeStepSensorStrap": {
     "description": "Step count sensor label: the strap counted."
@@ -20816,6 +20818,8 @@
   "@healthLogsAndNumbers": {"description": "Short label or question in the reorganised layout: Your logs and your numbers"},
   "healthWhatChangedSub": "Any day against your own usual",
   "@healthWhatChangedSub": {"description": "Short label or question in the reorganised layout: Any day against your own usual"},
+  "buddyMascotLabel": "Your buddy. Tap to play.",
+  "@buddyMascotLabel": {"description": "Screen-reader label of the animated AI buddy character. Tapping it makes it jump and wave."},
   "buddyTitle": "Your AI buddy",
   "@buddyTitle": {"description": "AI buddy: Your AI buddy"},
   "buddyCardAsk": "Ask about your sleep, recovery or training",

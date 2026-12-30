@@ -40,7 +40,8 @@ import '../../state/prefs.dart';
 import '../../state/app_state.dart';
 import '../ui2.dart';
 import 'ai_briefing.dart';
-import 'buddy.dart' show BuddyScreen;
+import 'buddy.dart' show BuddyScreen, buddyTone;
+import 'buddy_mascot.dart';
 import '../../integrations/oauth_loopback.dart';
 import '../../integrations/openrouter.dart';
 import '../guides/guide_runner.dart' show GuideRunner;
@@ -705,16 +706,7 @@ class _CoachScreenState extends State<CoachScreen> {
                 padding: const EdgeInsets.fromLTRB(S.x5, S.x2, S.x5, 0),
                 child: Row(
                   children: [
-                    RepaintBoundary(
-                      child: SizedBox(
-                        width: 14,
-                        height: 14,
-                        child: CircularProgressIndicator.adaptive(
-                          strokeWidth: 2,
-                          valueColor: AlwaysStoppedAnimation<Color>(p.on(kCoachAccent)),
-                        ),
-                      ),
-                    ),
+                    BuddyMascot(size: 32, tone: buddyTone(), thinking: true),
                     const SizedBox(width: S.x3),
                     Expanded(
                       child: Semantics(
@@ -816,19 +808,27 @@ class _CoachScreenState extends State<CoachScreen> {
           Surface(
             color: p.wash(kCoachAccent),
             elevation: 0,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            child: Row(
               children: [
-                Text(
-                  cfg.usesApple
-                      ? (l?.coachIntroBodyApple ??
-                          'Ask about your last two weeks. It can’t log or chart '
-                              'anything.')
-                      : (l?.coachIntroBody ??
-                          'Ask about anything the app measures, and it can log food, '
-                              'water, workouts, doses and how you felt — always asking '
-                              'first.'),
-                  style: F.body.copyWith(color: p.ink, height: 1.45),
+                BuddyMascot(
+                  size: 96,
+                  tone: buddyTone(),
+                  semanticLabel:
+                      l?.buddyMascotLabel ?? 'Your buddy. Tap to play.',
+                ),
+                const SizedBox(width: S.x3),
+                Expanded(
+                  child: Text(
+                    cfg.usesApple
+                        ? (l?.coachIntroBodyApple ??
+                            'Ask about your last two weeks. It can’t log or chart '
+                                'anything.')
+                        : (l?.coachIntroBody ??
+                            'Ask about anything the app measures, and it can log food, '
+                                'water, workouts, doses and how you felt — always asking '
+                                'first.'),
+                    style: F.body.copyWith(color: p.ink, height: 1.45),
+                  ),
                 ),
               ],
             ),

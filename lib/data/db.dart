@@ -5489,7 +5489,13 @@ class LocalDb {
   /// is documented emitting 22-27 false steps/min during dishes, reaching and
   /// driving while missing slow walking — O'Connell 2017,
   /// doi:10.1371/journal.pone.0169616).
-  static Future<ResolvedDaySteps> resolvedStepsForDay(String day) async {
+  static Future<ResolvedDaySteps> resolvedStepsForDay(String day) async =>
+      resolveDaySteps(await coverageSpansForDay(day));
+
+  /// [day]'s stored spans, unresolved: what [resolvedStepsForDay] feeds the
+  /// ladder. Separate so the live count can put the walk in progress through
+  /// the same ladder instead of adding it on top of a finished total.
+  static Future<List<CoverageSpan>> coverageSpansForDay(String day) async {
     final db = await instance;
     final rows = await db.query(
       'live_coverage',
@@ -5497,7 +5503,7 @@ class LocalDb {
       where: 'day = ?',
       whereArgs: [day],
     );
-    return resolveDaySteps([
+    return [
       for (final r in rows)
         CoverageSpan(
           startTs: (r['start_ts'] as num).toInt(),
@@ -5513,7 +5519,7 @@ class LocalDb {
           // exactly as it did before the column existed.
           deviceId: (r['device_id'] as String?) ?? kPrimaryDeviceId,
         ),
-    ]);
+    ];
   }
 
   /// [day]'s resolved step TOTAL. See [resolvedStepsForDay] for the split.

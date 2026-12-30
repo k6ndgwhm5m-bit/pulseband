@@ -549,6 +549,13 @@ String? stepSensorLabel(Metric m, [AppLocalizations? l]) {
   if (used.contains('wearable_pedometer')) {
     return l?.homeStepSensorDevice ?? 'Device';
   }
+  return stepSensorName(strap: strap, phone: phone, l);
+}
+
+/// The same label from which sensors counted, for a total that is not a stored
+/// [Metric].
+String? stepSensorName(AppLocalizations? l,
+    {required bool strap, required bool phone}) {
   if (strap && phone) return l?.homeStepSensorStrapPhone ?? 'Strap + phone';
   if (strap) return l?.homeStepSensorStrap ?? 'Strap';
   if (phone) return l?.homeStepSensorPhone ?? 'Phone';
@@ -4042,9 +4049,19 @@ class _HomeScreenState extends State<HomeScreen>
 
   /// The day's steps, full width right under the rings: the one number people
   /// open Home for between two nights. The only place Home shows the count.
-  Widget _steps(BuildContext c, HomeData d, {required bool isToday}) {
+  Widget _steps(BuildContext c, HomeData d, {required bool isToday}) =>
+      isToday && widget.data == null
+          ? LiveSteps(
+              builder: (c, live) => _stepsTile(c, d, isToday: true, live: live))
+          : _stepsTile(c, d, isToday: isToday);
+
+  Widget _stepsTile(BuildContext c, HomeData d,
+      {required bool isToday, StepsSoFar? live}) {
     final l = AppLocalizations.of(c);
     final activity = Shown.data<HomeData>(c, HomeRingKind.strain) ?? d;
+    // Home still holding an earlier day must not take today's count.
+    if (activity.dayId != null && activity.dayId != todayLabel()) live = null;
+    final steps = stepsShown(activity.steps, live);
     Widget detail(String key) =>
         isToday || _day == null ? MetricDetail(key) : metricDayScreen(key, _day!);
     // Steps keeps its tile whether or not a counter reported. Zero steps is a
@@ -4059,22 +4076,25 @@ class _HomeScreenState extends State<HomeScreen>
       l?.homeSteps ?? 'Steps',
       d.failedRings.contains(HomeRingKind.strain)
             ? '?'
-            : activity.steps.value == null ? (l?.homeStepsNone ?? 'No count') : thousands(activity.steps.value),
+            : steps == null ? (l?.homeStepsNone ?? 'No count') : thousands(steps),
       // The sensor rides the line that is already there rather than adding a
       // row: the day is resolved per window now, so "8,412" can be the strap's
       // count, the phone's, or both, and the card has to say which. The split
       // behind a mixed day is on Nerd stats, one tap down.
       sub: d.failedRings.contains(HomeRingKind.strain)
             ? ''
-            : activity.steps.value == null
+            : steps == null
           ? (l?.homeStepsNotRecorded ?? 'Not recorded')
           : [
               if (activity.stepGoal > 0)
                 l?.homeStepsPercentGoal(
-                        ((activity.steps.value! / activity.stepGoal) * 100).clamp(0, 999).round(),
+                        ((steps / activity.stepGoal) * 100).clamp(0, 999).round(),
                       ) ??
-                    '${((activity.steps.value! / activity.stepGoal) * 100).clamp(0, 999).round()}% of goal',
-              ?stepSensorLabel(activity.steps, l),
+                    '${((steps / activity.stepGoal) * 100).clamp(0, 999).round()}% of goal',
+              ?(live != null && steps != activity.steps.value
+                  ? stepSensorName(strap: live.strap, phone: live.phone, l)
+                  : stepSensorLabel(activity.steps, l)),
+              if (stepsAreLive(activity.steps, live)) l?.stepsLive ?? 'Live',
             ].join(' · '),
         section: HomeRingKind.strain, onTap: d.failedRings.contains(HomeRingKind.strain)
             ? null
@@ -4084,10 +4104,10 @@ class _HomeScreenState extends State<HomeScreen>
         RingReading(
           color: C.green,
           frac: d.failedRings.contains(HomeRingKind.strain) ||
-                  activity.steps.value == null ||
+                  steps == null ||
                   activity.stepGoal <= 0
               ? null
-              : activity.steps.value! / activity.stepGoal,
+              : steps / activity.stepGoal,
         ),
         section: HomeRingKind.strain,
         placeholder: C.green,

@@ -1084,8 +1084,9 @@ class AppState extends ChangeNotifier {
 
   /// Only gen4: every other band either counts on its own chip or streams no
   /// motion we can count.
-  bool get _countsBandStepsAllDay =>
-      bandStepsAllDay &&
+  bool get _countsBandStepsAllDay => bandStepsAllDay && _stepsFromMotion;
+
+  bool get _stepsFromMotion =>
       (paired?.generation ?? engine.state.generation) == 'gen4';
 
   /// The field moves only once the pref write is accepted.
@@ -1394,11 +1395,9 @@ class AppState extends ChangeNotifier {
   /// Steps the PHONE has banked for today, mirroring `liveStepsForDay`'s own
   /// source rule (phone wins only when it actually has data).
   ///
-  /// No screen reads this today. It fed `todayStepsFromPhone`, the phone-vs-band
-  /// precedence gate — deleted with [liveSteps], because no screen ever added a
-  /// live band count on top of the day total, so there was never a double-count
-  /// for it to arbitrate. The precedence rule that DOES matter is
-  /// `LocalDb.liveStepsForDay`'s, which the derivation reads.
+  /// No screen reads this. The live total ([stepsSoFarToday]) does not add a
+  /// band count to this one: it puts every span through `resolveDaySteps`, the
+  /// precedence rule the derivation reads too.
   int phoneStepsToday = 0;
 
   /// Which local day [phoneStepsToday] was read for. The cache is worthless
@@ -5533,6 +5532,218 @@ class AppState extends ChangeNotifier {
     return _committedRaw + ana.pedometer(_magMin);
   }
 
+  // ── today's steps, counting as the wearer walks ────────────────────────────
+  // The published total only sees stored spans, and only after a derive. This
+  // is the same ladder over the same rows plus the runs still in memory, so it
+  // moves with each step and can never count a walk twice.
+
+  /// Today's stored spans, as last read, and what they were read for.
+  List<CoverageSpan>? _todaySpans;
+  String? _todaySpansDay;
+  int _todaySpansReset = 0;
+  int _todaySpansReadMs = 0;
+
+  /// Bumped whenever [_todaySpans] changes, so a read that started before a
+  /// span was stored does not put the older list back.
+  int _todaySpansRev = 0;
+  bool _todaySpansLoading = false;
+  static const int _kTodaySpansMaxAgeMs = 30 * 1000;
+
+  /// Runs a finished session is storing right now: in neither [_gaitRuns] nor
+  /// the table yet.
+  final List<LiveStepRun> _finalizingRuns = [];
+
+  int _liveStepsViews = 0;
+  (int, int, String)? _stepsSoFarKey;
+  ResolvedDaySteps? _stepsSoFar;
+
+  /// The minute still filling is recounted whole each time, and one more
+  /// second can take back the last step or two. Below this the count holds
+  /// rather than ticking backwards.
+  static const int _kStepsHold = 10;
+
+  /// How long after the last motion frame the count still reads as live.
+  static const Duration liveStepsMaxAge = Duration(seconds: 6);
+
+  /// A screen showing [stepsSoFarToday] is open. Pair with
+  /// [releaseLiveStepsView].
+  void retainLiveStepsView() {
+    _liveStepsViews++;
+    unawaited(refreshStepsSoFar());
+  }
+
+  void releaseLiveStepsView() {
+    if (_liveStepsViews > 0) _liveStepsViews--;
+  }
+
+  /// True while the band's motion is arriving fast enough to count.
+  bool get countingStepsLive => countingStepsLiveAt(
+      DateTime.now().millisecondsSinceEpoch);
+
+  @visibleForTesting
+  bool countingStepsLiveAt(int nowMs) {
+    final last = _liveLastIngestMs;
+    if (last == null || _liveTooSlow) return false;
+    // A session that is not on foot is not counted, so it is not live either.
+    final w = activeWorkout;
+    if (w != null && !isGaitStepType(w.type)) return false;
+    return (nowMs - last).abs() <= liveStepsMaxAge.inMilliseconds;
+  }
+
+  /// Today's steps including the walk in progress, or null when that is not
+  /// known (nothing read yet, another day, nothing counted). Never stored.
+  ResolvedDaySteps? get stepsSoFarToday {
+    final spans = _todaySpans;
+    final day = todayLabel();
+    // Any other band publishes its own chip's count, which these spans are not.
+    if (spans == null ||
+        !_stepsFromMotion ||
+        _todaySpansDay != day ||
+        ResetGate.active ||
+        ResetGate.changedSince(_todaySpansReset)) {
+      _stepsSoFarKey = null;
+      _stepsSoFar = null;
+      return null;
+    }
+    // Read on every notify, and the partial minute is up to 6000 samples: once
+    // per live tick is enough.
+    final key = (_lastLiveUiNotifyMs, _todaySpansRev, day);
+    final was = _stepsSoFarKey;
+    if (key == was) return _stepsSoFar;
+    final now = _resolveStepsSoFar(spans, day);
+    final held = was != null && was.$3 == day ? _stepsSoFar : null;
+    _stepsSoFarKey = key;
+    if (held != null &&
+        now != null &&
+        now.total < held.total &&
+        held.total - now.total <= _kStepsHold) {
+      return held;
+    }
+    return _stepsSoFar = now;
+  }
+
+  ResolvedDaySteps? _resolveStepsSoFar(List<CoverageSpan> stored, String day) {
+    final live = GaitRuns();
+    void add(LiveStepRun run) {
+      // Being stored right now, and the row is already there.
+      if (stored.any((s) =>
+          s.fromBand && s.startTs == run.startTs && s.endTs == run.endTs)) {
+        return;
+      }
+      live.addChunk(
+        endTs: run.endTs,
+        seconds: run.seconds,
+        rawSteps: run.rawSteps,
+        floorTs: run.startTs,
+      );
+    }
+
+    final pending = _bankingRunsGeneration;
+    if (pending == null || !ResetGate.changedSince(pending)) {
+      _bankingRuns.forEach(add);
+    }
+    _finalizingRuns.forEach(add);
+    final collected = _gaitRunsGeneration;
+    if (collected == null || !ResetGate.changedSince(collected)) {
+      _gaitRuns.runs.forEach(add);
+      // The minute still filling, held to the same measured-rate gate as a
+      // finished one.
+      final last = _liveLastIngestMs;
+      final hz = achievedSampleRateHz(_magMin.length, _chunkStartMs, last);
+      if (last != null && hz != null && hz >= kMinLiveSampleRateHz) {
+        final end = _bandTsAt(last);
+        final floor = _bandTsAt(_liveFirstIngestMs ?? last);
+        if (end != null && floor != null) {
+          live.addChunk(
+            endTs: end,
+            seconds: (_magMin.length / kLiveSampleRateHz).round(),
+            rawSteps: ana.pedometer(_magMin),
+            floorTs: floor,
+          );
+        }
+      }
+    }
+    final resolved = resolveDaySteps([
+      ...stored,
+      for (final run in live.runs)
+        // The day a run is stored under is the day it started on.
+        if (dayLabelOf(
+                DateTime.fromMillisecondsSinceEpoch(run.startTs * 1000)) ==
+            day)
+          CoverageSpan(
+            startTs: run.startTs,
+            endTs: run.endTs,
+            steps: creditedStepsForRun(
+              rawSteps: run.rawSteps,
+              seconds: run.seconds,
+              runs: _liveStepCalibration ?? const [],
+              fallbackGain: ana.StepParams.gain,
+            ),
+            fromBand: true,
+          ),
+    ]);
+    return resolved.total > 0 ? resolved : null;
+  }
+
+  /// Re-read today's stored spans. Best-effort: a failed read keeps the last
+  /// list, and the next one tries again.
+  Future<void> refreshStepsSoFar() async {
+    if (_todaySpansLoading || _disposed) return;
+    _todaySpansLoading = true;
+    try {
+      // The credited count needs the wearer's calibration, and the getter
+      // cannot wait for it.
+      await _liveStepCalibrationRuns();
+      while (!_disposed && !ResetGate.active) {
+        final rev = _todaySpansRev;
+        final reset = ResetGate.generation;
+        final day = todayLabel();
+        final rows = await LocalDb.coverageSpansForDay(day);
+        if (rev != _todaySpansRev || ResetGate.changedSince(reset)) continue;
+        _todaySpans = rows;
+        _todaySpansDay = day;
+        _todaySpansReset = reset;
+        _todaySpansRev++;
+        _todaySpansReadMs = DateTime.now().millisecondsSinceEpoch;
+        if (!_disposed) notifyListeners();
+        return;
+      }
+    } catch (e) {
+      _log('[steps] live total not refreshed: $e');
+    } finally {
+      _todaySpansLoading = false;
+    }
+  }
+
+  /// Today's stored spans without a database. Tests only.
+  @visibleForTesting
+  void debugSetTodaySpans(List<CoverageSpan> spans) {
+    _todaySpans = spans;
+    _todaySpansDay = todayLabel();
+    _todaySpansReset = ResetGate.generation;
+    _todaySpansReadMs = DateTime.now().millisecondsSinceEpoch;
+    _todaySpansRev++;
+    notifyListeners();
+  }
+
+  /// A run was just stored: keep it in the live total without a gap until the
+  /// next read finds it.
+  void _noteSpanStored(LiveStepRun run, int steps, String day) {
+    final spans = _todaySpans;
+    if (spans != null && _todaySpansDay == day) {
+      _todaySpans = [
+        ...spans,
+        CoverageSpan(
+          startTs: run.startTs,
+          endTs: run.endTs,
+          steps: steps,
+          fromBand: true,
+        ),
+      ];
+    }
+    _todaySpansRev++;
+  }
+
   /// The strap's live RAW step count for this connected session — what the
   /// calibration screen shows while the wearer walks.
   ///
@@ -5743,6 +5954,13 @@ class AppState extends ChangeNotifier {
     }
     if (nowMs - _lastLiveUiNotifyMs >= 1000) {
       _lastLiveUiNotifyMs = nowMs;
+      if (_liveStepsViews > 0) {
+        final now = DateTime.now().millisecondsSinceEpoch;
+        if (_todaySpansDay != todayLabel() ||
+            (now - _todaySpansReadMs).abs() > _kTodaySpansMaxAgeMs) {
+          unawaited(refreshStepsSoFar());
+        }
+      }
       notifyListeners(); // live readout re-counts the partial minute on read
     }
   }
@@ -5822,12 +6040,16 @@ class AppState extends ChangeNotifier {
     // CLAIM(orphan-checkpoint-preserved): no live runs means nothing was banked;
     // retain a killed session's checkpoint for recovery after the next connect.
     if (runs.isEmpty) return;
+    _finalizingRuns.addAll(runs);
     try {
       await _bankGaitRuns(runs, resetGeneration: resetGeneration);
     } catch (_) {
       // Reset cancelled this session; disconnect finalization is unawaited.
       if (!ResetGate.changedSince(resetGeneration)) rethrow;
       return;
+    } finally {
+      _finalizingRuns.removeWhere(runs.contains);
+      _todaySpansRev++;
     }
     if (ResetGate.changedSince(resetGeneration)) return;
     // The session ended cleanly and is now durably recorded — the checkpoint
@@ -5951,6 +6173,7 @@ class AppState extends ChangeNotifier {
         source: kStepSourceStrap,
         resetGeneration: resetGeneration,
       );
+      _noteSpanStored(run, steps, day);
       // AGENTS.md §4.7 — the other two callers of `addLiveCoverage` are
       // enumerated here so this capability cannot be wired into one path and
       // forgotten in the rest:

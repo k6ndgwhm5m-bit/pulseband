@@ -159,27 +159,36 @@ class _BodySignalsState extends State<BodySignals> with RevisionReload {
         _pressure(c),
       ]);
 
-  Widget _steps(BuildContext c) {
+  Widget _steps(BuildContext c) =>
+      LiveSteps(builder: (c, live) => _stepsRow(c, live));
+
+  Widget _stepsRow(BuildContext c, StepsSoFar? live) {
     final l = AppLocalizations.of(c);
     final counted = widget.health?.daily('steps') ?? Metric.empty;
+    final steps = stepsShown(counted, live);
     final phoneOn = _app(c, (a) => a.phoneStepsEnabled) ?? false;
     final name = uiText(c, 'Steps');
     final whoop4 =
         _app(c, (a) => bandLabelFor(a.paired?.generation)) == 'WHOOP 4';
     final bandAllDay = _app(c, (a) => a.bandStepsAllDay) ?? false;
-    if (counted.value != null && !phoneOn && whoop4 && !bandAllDay) {
+    if (steps != null && !phoneOn && whoop4 && !bandAllDay) {
       // With all-day counting off, a WHOOP 4 counts only while the app is open
       // or a workout runs, so this figure is part of the day and must not pass
       // for all of it.
       return SetRow(LucideIcons.footprints, C.green, name,
-          value: thousands(counted.value),
+          value: thousands(steps),
           sub: 'Only while the app is open. Tap to count with your phone too.',
           onTap: () => _turnOnSteps(c));
     }
-    if (counted.value != null) {
+    if (steps != null) {
       return SetRow(LucideIcons.footprints, C.green, name,
-          value: thousands(counted.value),
-          sub: stepSensorLabel(counted, l) ?? '',
+          value: thousands(steps),
+          sub: [
+            ?(live != null && steps != counted.value
+                ? stepSensorName(strap: live.strap, phone: live.phone, l)
+                : stepSensorLabel(counted, l)),
+            if (stepsAreLive(counted, live)) l?.stepsLive ?? 'Live',
+          ].join(' · '),
           onTap: () => go(c, const MetricDetail('steps')));
     }
     if (!phoneOn && whoop4 && bandAllDay) {
