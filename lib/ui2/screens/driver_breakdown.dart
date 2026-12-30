@@ -145,6 +145,23 @@ class DriverFacts {
       : (usual! - halfBand!, usual! + halfBand!);
 }
 
+/// An input that moved the score by 0.0 ranked in the middle of your own
+/// history, so no screen may call it outside your usual. The spread gate alone
+/// can: over very steady nights the spread is so narrow that a difference too
+/// small to print clears it.
+bool rankedAtCentre(num? contribution) =>
+    contribution != null && roundsToZero(displayFixed(contribution.abs(), 1));
+
+/// Whether the reading and your usual print as the same figure.
+bool _printsAsUsual(DriverFacts f) {
+  final d = f.delta;
+  return f.numeric &&
+      f.value != null &&
+      f.usual != null &&
+      d != null &&
+      metricValue(f.spec.unit, d.abs()) == metricValue(f.spec.unit, 0);
+}
+
 /// Join the three stores into one list, in the breakdown's own order.
 ///
 /// [breakdown] is `readiness_glassbox.value.breakdown`, [baselines] the day
@@ -202,14 +219,14 @@ List<DriverFacts> driverFacts({
 /// This is PRESENTATION, not inference: the contributions are already signed,
 /// so which half of the screen a driver lands on is arithmetic. `neither` holds
 /// the inputs that could not be used at all AND the ones that were used and
-/// moved the score by exactly nothing — a row under "what helped" showing
+/// moved the score by nothing (0.0) — a row under "what helped" showing
 /// `+0.0` is a small lie, and a row that is absent is not a row that helped.
 ({List<DriverFacts> helped, List<DriverFacts> held, List<DriverFacts> neither})
     splitDrivers(List<DriverFacts> f) {
   final helped = <DriverFacts>[], held = <DriverFacts>[], neither = <DriverFacts>[];
   for (final d in f) {
     final c = d.used ? d.contribution : null;
-    if (c == null || c == 0) {
+    if (c == null || rankedAtCentre(c)) {
       neither.add(d);
     } else if (c > 0) {
       helped.add(d);
@@ -245,7 +262,7 @@ String? driverValueLine(BuildContext c, DriverFacts f) {
   if (v == null) return null;
   final now = '${metricValue(f.spec.unit, v)}$suffix';
   if (u == null || d == null) return now;
-  if (metricValue(f.spec.unit, d.abs()) == metricValue(f.spec.unit, 0)) {
+  if (_printsAsUsual(f)) {
     return l?.driverBreakdownRightOnUsual(now) ?? '$now · right on your usual';
   }
   final deltaStr = '${metricValue(f.spec.unit, d.abs())}$suffix';
@@ -283,9 +300,10 @@ List<String> driverQualifiers(BuildContext c, DriverFacts f) {
     // A raw sensor deviation says so, every time it appears.
     if (!f.numeric)
       l?.driverBreakdownRelativeUncalibrated ?? 'relative, uncalibrated',
-    if (f.used && !f.beyondUsualSpread)
+    if (f.used && (!f.beyondUsualSpread || rankedAtCentre(f.contribution)))
       l?.driverBreakdownWithinUsualSpread ?? 'within your usual spread'
-    else if (f.used && m != null)
+    // "Right on your usual" is already said above; "outside" would deny it.
+    else if (f.used && m != null && !_printsAsUsual(f))
       m.abs() >= 1
           ? (l?.driverBreakdownBiggerThanNoise ?? 'bigger than measurement noise')
           : (l?.driverBreakdownSmallerThanNoise ??

@@ -11,6 +11,7 @@ import 'package:openstrap_edge/data/local_repository.dart';
 import 'package:openstrap_edge/models/metric.dart';
 import 'package:openstrap_edge/state/app_state.dart';
 import 'package:openstrap_edge/ui2/screens/buddy.dart';
+import 'package:openstrap_edge/ui2/screens/driver_breakdown.dart';
 import 'package:openstrap_edge/ui2/screens/screens.dart';
 import 'package:openstrap_edge/ui2/ui2.dart';
 
@@ -108,6 +109,56 @@ void main() {
     await t.pumpAndSettle();
     expect(find.textContaining('pulling your score down'), findsOneWidget);
     expect(find.text('−6.2'), findsOneWidget);
+  });
+
+  testWidgets('a reading in the middle of its history is not called outside it',
+      (t) async {
+    _screen(t, 3000);
+    const score = Metric(value: 74, confidence: .8, tier: MetricTier.high);
+    await t.pumpWidget(_app(ReadinessDetail(data: _recovery(score, 0.01))));
+    await t.pumpAndSettle();
+    expect(find.textContaining('no, outside your usual range'), findsNothing);
+    expect(find.textContaining('yes, within your usual range'), findsOneWidget);
+  });
+
+  testWidgets('"right on your usual" and "outside your usual" never meet',
+      (t) async {
+    List<DriverFacts> facts(double contribution, double value) => driverFacts(
+          breakdown: [
+            {
+              'label': 'resp',
+              'used': true,
+              'weight': .18,
+              'weighted_contribution': contribution,
+              'past_mdc': true,
+            },
+          ],
+          baselines: {
+            'resp': {
+              'value': value,
+              'baseline': 13.5,
+              'spread': .01,
+              'delta': value - 13.5,
+              'mdc_multiples': .1,
+            },
+          },
+        );
+    late BuildContext c;
+    await t.pumpWidget(_app(Builder(builder: (x) {
+      c = x;
+      return const SizedBox();
+    })));
+    String said(List<DriverFacts> f) => driverQualifiers(c, f.single).join(' · ');
+
+    // In the middle of the history: inside the usual, and it moved nothing.
+    expect(driverValueLine(c, facts(0, 13.52).single),
+        contains('right on your usual'));
+    expect(said(facts(0, 13.52)), contains('within your usual spread'));
+    expect(splitDrivers(facts(0.02, 13.52)).neither, hasLength(1));
+    // Off the middle, but by less than the figure shows: no claim either way.
+    expect(said(facts(2, 13.52)), isNot(contains('usual spread')));
+    // A difference that can be read keeps its verdict.
+    expect(said(facts(2, 14.5)), contains('outside your usual spread'));
   });
 
   testWidgets('a day with no steps says so plainly', (t) async {

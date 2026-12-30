@@ -22,7 +22,7 @@ import '../../models/metric.dart';
 import '../../models/payloads.dart' show todayHeadlineOf;
 import '../ui2.dart';
 import 'coach.dart' show AskCoachRow;
-import 'driver_breakdown.dart' show driverAbsenceCard;
+import 'driver_breakdown.dart' show driverAbsenceCard, rankedAtCentre;
 import 'detail_load.dart';
 import 'home_screen.dart';
 import 'investigate.dart';
@@ -728,7 +728,8 @@ class _ReadinessDetailState extends DetailState<ReadinessDetail, ReadinessData> 
     // Which way an input moved the score is only true when there is a score,
     // and an input that moved it by 0.0 moved it neither way.
     final moved = scored && contribution != null && !roundsToZero(shown);
-    final pastMdc = r['past_mdc'] == true;
+    final pastMdc =
+        r['past_mdc'] == true && !rankedAtCentre(contribution);
     // No weight, or an input that carried none, means no percentage — `?? 0`
     // printed a confident "0% weight" for a number nobody reported.
     final share = !used || raw == null || wsum <= 0 ? null : raw / wsum;
