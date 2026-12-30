@@ -99,4 +99,21 @@ void main() {
     expect(painted, 1);
     expect(s.moving, isFalse);
   });
+
+  testWidgets('behind another tab he stops, and goes on when it is opened again',
+      (t) async {
+    Widget tabs(int open) => IndexedStack(
+        index: open, children: [buddy(), const SizedBox(width: 9, height: 9)]);
+    await _show(t, tabs(0));
+    final s = _state(t);
+    expect(s.moving, isTrue);
+    await _show(t, tabs(1));
+    await t.pump();
+    expect(s.moving, isFalse);
+    expect(t.binding.transientCallbackCount, 0);
+    await _show(t, tabs(0));
+    await t.pump();
+    expect(s.moving, isTrue);
+    await t.pumpWidget(const SizedBox());
+  });
 }

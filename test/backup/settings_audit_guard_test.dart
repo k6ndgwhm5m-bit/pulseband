@@ -55,6 +55,8 @@ const _mustTravel = {
   'ui.wearable_show_estimates', 'ui.wearable_side_by_side',
   // Settings › Vitals only: the user's choice, restored with the rest.
   'ui.vitals_only',
+  // Home opened with everything on it, and Poses read aloud: the user's choice.
+  'ui.home_show_all', 'ui.pose_voice',
   'ui.whats_new_seen_version',
   'sleep.bedtime_guard_enabled', 'sleep_hmm_stages',
   'rough_night.ask', 'rough_night.dismissed', 'rough_night.no_drink',

@@ -68,6 +68,10 @@ class BuddyMascotState extends State<BuddyMascot>
   double _el = 0;
   double _wokeAt = 0;
   bool _paused = false;
+
+  /// A tab behind the open one is kept built, and its animations are not
+  /// stopped for it.
+  bool _shown = true;
   int _taps = 0;
 
   /// How far sideways the finger on him has gone, and where it was.
@@ -93,6 +97,7 @@ class BuddyMascotState extends State<BuddyMascot>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _shown = Visibility.of(context);
     _sync();
   }
 
@@ -174,7 +179,7 @@ class BuddyMascotState extends State<BuddyMascot>
 
   void _sync() {
     life.still = !Motion.enabled(context);
-    final want = !life.still && !_paused && !_done;
+    final want = !life.still && !_paused && _shown && !_done;
     if (want && !_ticker.isActive) {
       _ticker.start();
     } else if (!want && _ticker.isActive) {
