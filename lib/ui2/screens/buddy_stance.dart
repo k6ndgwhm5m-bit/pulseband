@@ -151,7 +151,7 @@ class _Move {
 
   /// +1 bends a joint to the left of the line from its root to its end, -1 to
   /// the right (looking along it).
-  final double nearElbow, farElbow, nearKnee, farKnee;
+  final double nearElbow, farElbow, nearKnee;
 
   /// The legs stay straight, as in a plank.
   final bool straight;
@@ -164,7 +164,6 @@ class _Move {
       this.nearElbow = 1,
       this.farElbow = 1,
       this.nearKnee = -1,
-      this.farKnee = -1,
       this.straight = false,
       this.gaze = const Offset(3.4, 0)});
 }
@@ -386,7 +385,7 @@ class StancePainter extends CustomPainter implements GuideDecoration {
 
     if (!m.front) limb(farRoot, p.farHand, _arm, m.farElbow, 5.6, far);
     final leg = m.straight ? 0.0 : (m.front ? _frontLeg : _leg);
-    limb(p.hip + hips, p.farFoot, leg, m.farKnee, 7.4, behind);
+    limb(p.hip + hips, p.farFoot, leg, -1, 7.4, behind);
     foot(p.farFoot, behind);
     limb(p.hip - hips, p.nearFoot, leg, m.nearKnee, 7.4, lo);
     foot(p.nearFoot, lo);

@@ -5107,5 +5107,9 @@
   "poseCameraFailedBody": "Ferme les autres apps qui utilisent l’appareil photo, puis réessaie.",
   "poseVoiceOff": "Ne plus le dire à voix haute",
   "poseVoiceOn": "Le dire à voix haute",
-  "poseFlip": "Changer de caméra"
+  "poseFlip": "Changer de caméra",
+  "buddyPlay": "Jouer",
+  "buddyPlayCatches": "Attrapées",
+  "buddyThrow": "Lancer la balle",
+  "buddyPlayHow": "Lance la balle. Caresse ton compagnon pour voir des cœurs."
 }

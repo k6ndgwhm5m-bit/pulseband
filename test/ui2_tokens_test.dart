@@ -93,7 +93,9 @@ final _rules = <_Rule>[
       'lib/ui2/athlete/athlete_emblem.dart',
       // The buddy's eyes following a finger is decoration; the tap that makes
       // him play is a Pressable.
-      'lib/ui2/screens/buddy_mascot.dart'},
+      'lib/ui2/screens/buddy_mascot.dart',
+      // Dragging the ball; a screen reader's tap throws it as well.
+      'lib/ui2/screens/buddy_play.dart'},
   ),
 ];
 
@@ -208,6 +210,8 @@ const _notComponents = {
   // Whole screens; the second needs the phone's camera (both pumped by
   // test/buddy_poses_test.dart).
   'BuddyPosesScreen', 'PoseCameraScreen',
+  // A whole screen (pumped by test/buddy_play_test.dart).
+  'BuddyPlayScreen',
   // Owns the band's live stream while mounted; the card it draws, LiveHrCard,
   // is in the gallery (pumped by test/today_live_hr_test.dart).
   'TodayLiveHr',

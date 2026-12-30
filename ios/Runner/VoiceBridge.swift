@@ -79,7 +79,7 @@ final class VoiceBridge: NSObject, AVSpeechSynthesizerDelegate {
   private func askThenListen(_ language: String) {
     let asked = turn
     SFSpeechRecognizer.requestAuthorization { status in
-      AVAudioApplication.requestRecordPermission { microphone in
+      Self.askForMicrophone { microphone in
         DispatchQueue.main.async { [weak self] in
           guard let self, self.turn == asked else { return }
           guard status == .authorized, microphone else {
@@ -89,6 +89,14 @@ final class VoiceBridge: NSObject, AVSpeechSynthesizerDelegate {
           self.listen(language)
         }
       }
+    }
+  }
+
+  private static func askForMicrophone(_ answer: @escaping (Bool) -> Void) {
+    if #available(iOS 17, *) {
+      AVAudioApplication.requestRecordPermission(completionHandler: answer)
+    } else {
+      AVAudioSession.sharedInstance().requestRecordPermission(answer)
     }
   }
 
@@ -125,7 +133,7 @@ final class VoiceBridge: NSObject, AVSpeechSynthesizerDelegate {
     let request = SFSpeechAudioBufferRecognitionRequest()
     request.requiresOnDeviceRecognition = true
     request.shouldReportPartialResults = true
-    request.addsPunctuation = true
+    if #available(iOS 16, *) { request.addsPunctuation = true }
     do {
       try session.setCategory(
         .playAndRecord, mode: .measurement, options: [.duckOthers, .defaultToSpeaker])
@@ -202,7 +210,10 @@ final class VoiceBridge: NSObject, AVSpeechSynthesizerDelegate {
     let base = language.prefix { $0 != "_" && $0 != "-" }
     // The best voice on the phone for their variant, then for the language.
     let voices = AVSpeechSynthesisVoice.speechVoices()
-      .filter { !$0.voiceTraits.contains(.isNoveltyVoice) }
+      .filter {
+        if #available(iOS 17, *) { return !$0.voiceTraits.contains(.isNoveltyVoice) }
+        return true
+      }
     let near = voices.filter { $0.language == own }
     let any = voices.filter { $0.language.hasPrefix(base) }
     utterance.voice =

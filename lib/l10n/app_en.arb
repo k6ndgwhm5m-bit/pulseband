@@ -20949,5 +20949,13 @@
   "poseVoiceOn": "Say it aloud",
   "@poseVoiceOn": {"description": "AI buddy, talking and exercise positions: Say it aloud"},
   "poseFlip": "Switch camera",
-  "@poseFlip": {"description": "AI buddy, talking and exercise positions: Switch camera"}
+  "@poseFlip": {"description": "AI buddy, talking and exercise positions: Switch camera"},
+  "buddyPlay": "Play",
+  "@buddyPlay": {"description": "Playing ball with the AI buddy: Play"},
+  "buddyPlayCatches": "Catches",
+  "@buddyPlayCatches": {"description": "Playing ball with the AI buddy: Catches"},
+  "buddyThrow": "Throw the ball",
+  "@buddyThrow": {"description": "Playing ball with the AI buddy: Throw the ball"},
+  "buddyPlayHow": "Throw the ball. Stroke your buddy for hearts.",
+  "@buddyPlayHow": {"description": "Playing ball with the AI buddy: Throw the ball. Stroke your buddy for hearts."}
 }

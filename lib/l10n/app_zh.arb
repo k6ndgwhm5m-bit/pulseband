@@ -5107,5 +5107,9 @@
   "poseCameraFailedBody": "请关闭其他使用相机的应用，然后重试。",
   "poseVoiceOff": "停止朗读",
   "poseVoiceOn": "朗读出来",
-  "poseFlip": "切换相机"
+  "poseFlip": "切换相机",
+  "buddyPlay": "玩耍",
+  "buddyPlayCatches": "接住次数",
+  "buddyThrow": "扔球",
+  "buddyPlayHow": "扔出球。抚摸你的伙伴会冒出爱心。"
 }

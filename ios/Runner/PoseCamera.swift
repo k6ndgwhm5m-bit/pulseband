@@ -59,7 +59,8 @@ private final class PoseCameraView: NSObject, FlutterPlatformView,
   private let request = VNDetectHumanBodyPoseRequest()
   private var last = 0.0
   // Main thread only.
-  private var level: AVCaptureDevice.RotationCoordinator?
+  /// The `RotationCoordinator`, kept alive here; its type needs iOS 17.
+  private var level: AnyObject?
   private var watching: NSKeyValueObservation?
   private var closed = false
 
@@ -87,6 +88,11 @@ private final class PoseCameraView: NSObject, FlutterPlatformView,
     NotificationCenter.default.addObserver(
       self, selector: #selector(broke),
       name: AVCaptureSession.runtimeErrorNotification, object: session)
+    if #unavailable(iOS 17) {
+      NotificationCenter.default.addObserver(
+        self, selector: #selector(turned),
+        name: UIDevice.orientationDidChangeNotification, object: nil)
+    }
   }
 
   deinit {
@@ -151,6 +157,10 @@ private final class PoseCameraView: NSObject, FlutterPlatformView,
 
   /// Turns the picture with the phone, on screen and for Vision alike.
   private func keepLevel(_ device: AVCaptureDevice) {
+    guard #available(iOS 17, *) else {
+      turned()
+      return
+    }
     let level = AVCaptureDevice.RotationCoordinator(
       device: device, previewLayer: holder.preview)
     self.level = level
@@ -172,6 +182,26 @@ private final class PoseCameraView: NSObject, FlutterPlatformView,
           seen.videoRotationAngle = angle
         }
       }
+    }
+  }
+
+  /// The same before iOS 17: turned with the screen.
+  @objc private func turned() {
+    let way: AVCaptureVideoOrientation
+    switch holder.window?.windowScene?.interfaceOrientation {
+    case .landscapeLeft: way = .landscapeLeft
+    case .landscapeRight: way = .landscapeRight
+    case .portraitUpsideDown: way = .portraitUpsideDown
+    default: way = .portrait
+    }
+    if let shown = holder.preview.connection, shown.isVideoOrientationSupported {
+      shown.videoOrientation = way
+    }
+    queue.async { [weak self] in
+      guard let seen = self?.output.connection(with: .video),
+        seen.isVideoOrientationSupported
+      else { return }
+      seen.videoOrientation = way
     }
   }
 

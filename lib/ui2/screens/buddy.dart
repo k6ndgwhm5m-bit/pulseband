@@ -15,6 +15,7 @@ import '../../theme/theme_switcher.dart' show themedRoute;
 import '../../voice/buddy_voice.dart';
 import '../ui2.dart';
 import 'buddy_mascot.dart';
+import 'buddy_play.dart';
 import 'buddy_poses.dart' show BuddyPosesScreen;
 import 'coach.dart' show coachReady, kCoachAccent, openCoach;
 import 'home_screen.dart' show pad;
@@ -83,9 +84,8 @@ class _BuddyCardState extends State<BuddyCard> {
         ]),
       ),
       const SizedBox(height: S.x2),
-      Wrap(
-        alignment: WrapAlignment.center,
-        spacing: S.x2,
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _way(c, LucideIcons.messageCircle, l?.buddyChat ?? 'Chat', chat),
           if (BuddyVoice.supported)
@@ -94,6 +94,9 @@ class _BuddyCardState extends State<BuddyCard> {
           _way(c, LucideIcons.personStanding, l?.buddyPoses ?? 'Poses',
               () => open(() => screen(
                   const BuddyPosesScreen(), 'BuddyPosesScreen'))),
+          _way(c, LucideIcons.gamepad2, l?.buddyPlay ?? 'Play',
+              () => open(() => screen(
+                  const BuddyPlayScreen(), 'BuddyPlayScreen'))),
         ],
       ),
     ]);
@@ -102,15 +105,20 @@ class _BuddyCardState extends State<BuddyCard> {
   /// One of the things to do with him.
   Widget _way(BuildContext c, IconData icon, String label, VoidCallback tap) {
     final p = P.of(c);
-    return Pressable(
-      onTap: tap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: S.x4, vertical: S.x2),
-        decoration: BoxDecoration(color: p.card, borderRadius: R.rPill),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(icon, size: 16, color: p.on(kCoachAccent)),
-          const SizedBox(width: S.x2),
-          Flexible(child: Text(label, style: F.cap.copyWith(color: p.ink))),
+    return Expanded(
+      child: Pressable(
+        onTap: tap,
+        child: Column(children: [
+          Container(
+            padding: const EdgeInsets.all(S.x3),
+            decoration: BoxDecoration(color: p.card, shape: BoxShape.circle),
+            child: Icon(icon, size: 20, color: p.on(kCoachAccent)),
+          ),
+          const SizedBox(height: S.x1),
+          Text(label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: F.cap.copyWith(color: p.ink)),
         ]),
       ),
     );

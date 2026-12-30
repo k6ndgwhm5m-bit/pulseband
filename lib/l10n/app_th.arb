@@ -18014,5 +18014,9 @@
   "poseCameraFailedBody": "ปิดแอปอื่นที่ใช้กล้อง แล้วลองอีกครั้ง",
   "poseVoiceOff": "หยุดพูดออกเสียง",
   "poseVoiceOn": "พูดออกเสียง",
-  "poseFlip": "สลับกล้อง"
+  "poseFlip": "สลับกล้อง",
+  "buddyPlay": "เล่น",
+  "buddyPlayCatches": "รับได้",
+  "buddyThrow": "โยนลูกบอล",
+  "buddyPlayHow": "โยนลูกบอล ลูบเพื่อนของคุณเพื่อดูหัวใจ"
 }

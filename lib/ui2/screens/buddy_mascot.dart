@@ -1,7 +1,8 @@
 // THE BUDDY, DRAWN: a small round character with a band round his middle and a
 // heart on his antenna.
 //
-// He breathes, blinks, looks where a finger is and plays when tapped. He is
+// He breathes, blinks, looks where a finger is, plays when tapped and gives
+// hearts when stroked. He is
 // decoration: the heart keeps its own time and is never the wearer's pulse, and
 // nothing he does states a reading.
 //
@@ -9,6 +10,7 @@
 
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart' show Ticker;
 
@@ -32,12 +34,21 @@ class BuddyMascot extends StatefulWidget {
   /// takes no taps, is silent to a screen reader and rests instead of dozing.
   final String? semanticLabel;
 
+  /// Going up makes him jump for joy.
+  final int cheers;
+
+  /// Something he keeps his eyes on, -1 to 1 each way. It keeps him awake for
+  /// as long as it moves.
+  final ValueListenable<Offset>? watching;
+
   const BuddyMascot({
     super.key,
     required this.size,
     this.tone,
     this.thinking = false,
     this.semanticLabel,
+    this.cheers = 0,
+    this.watching,
   });
 
   @override
@@ -59,6 +70,10 @@ class BuddyMascotState extends State<BuddyMascot>
   bool _paused = false;
   int _taps = 0;
 
+  /// How far sideways the finger on him has gone, and where it was.
+  double _rubbed = 0;
+  Offset _rubAt = Offset.zero;
+
   bool get _plays => widget.semanticLabel != null;
   double get _stay => _plays ? _awakeMs : _restMs;
 
@@ -69,6 +84,7 @@ class BuddyMascotState extends State<BuddyMascot>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    widget.watching?.addListener(_watch);
     final s = WidgetsBinding.instance.lifecycleState;
     _paused = s != null && s != AppLifecycleState.resumed;
     if (!widget.thinking) life.start(BuddyMove.wave);
@@ -83,7 +99,11 @@ class BuddyMascotState extends State<BuddyMascot>
   @override
   void didUpdateWidget(BuddyMascot oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.tone != widget.tone) {
+    if (oldWidget.watching != widget.watching) {
+      oldWidget.watching?.removeListener(_watch);
+      widget.watching?.addListener(_watch);
+    }
+    if (oldWidget.tone != widget.tone || widget.cheers > oldWidget.cheers) {
       _wake(BuddyMove.jump);
     } else if (oldWidget.thinking != widget.thinking) {
       _wake(BuddyMove.none);
@@ -111,6 +131,31 @@ class BuddyMascotState extends State<BuddyMascot>
   void _play() {
     _wake(BuddyMove.values[1 + (++_taps) % (BuddyMove.values.length - 1)]);
     // With motion off nothing ticks, so the new face is painted here.
+    if (!_ticker.isActive) life.refresh();
+  }
+
+  void _watch() {
+    life.target = widget.watching!.value;
+    _wokeAt = life.t;
+    if (!_ticker.isActive) _wake(BuddyMove.none);
+  }
+
+  void _touch(Offset at) {
+    _rubbed = 0;
+    _rubAt = at;
+    _look(at);
+  }
+
+  /// Stroked from side to side, once per touch: hearts. Up and down is the page
+  /// being scrolled.
+  void _stroke(Offset at) {
+    final before = _rubbed;
+    _rubbed += (at.dx - _rubAt.dx).abs();
+    _rubAt = at;
+    _look(at);
+    final enough = widget.size * 1.2;
+    if (before >= enough || _rubbed < enough) return;
+    _wake(BuddyMove.love);
     if (!_ticker.isActive) life.refresh();
   }
 
@@ -162,6 +207,7 @@ class BuddyMascotState extends State<BuddyMascot>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    widget.watching?.removeListener(_watch);
     _ticker.dispose();
     life.dispose();
     super.dispose();
@@ -185,8 +231,8 @@ class BuddyMascotState extends State<BuddyMascot>
       semanticLabel: widget.semanticLabel,
       onTap: _play,
       child: Listener(
-        onPointerDown: (e) => _look(e.localPosition),
-        onPointerMove: (e) => _look(e.localPosition),
+        onPointerDown: (e) => _touch(e.localPosition),
+        onPointerMove: (e) => _stroke(e.localPosition),
         onPointerUp: (_) => life.target = Offset.zero,
         onPointerCancel: (_) => life.target = Offset.zero,
         child: art,

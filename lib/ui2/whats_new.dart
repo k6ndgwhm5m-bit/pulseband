@@ -24,6 +24,7 @@ import 'ui2.dart';
 const Map<String, List<String>> kWhatsNew = {
   '0.15.0': [
     'A calmer Home: your rings, your buddy and your steps. Tap Show more for the rest.',
+    'Play ball with your buddy, or stroke it for hearts.',
     'Talk to your buddy out loud, and it answers in its own voice.',
     'Your buddy shows six exercise positions, and can check yours with the camera.',
   ],
