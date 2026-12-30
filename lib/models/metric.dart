@@ -243,5 +243,8 @@ String? whyFromNote(String? note, {String unit = 'nights'}) {
   // The pipeline's own "we could not attribute this" marker. It exists so an
   // absence never has to borrow a plausible reason, so it renders as no reason.
   if (s == 'unknown_cause') return null;
+  // The step resolver's absence is written for Nerd stats ("a 1 Hz wrist
+  // stream…"). Each screen has its own plain, translated line for it.
+  if (s.startsWith('no step count:')) return null;
   return _machineNote.hasMatch(s) ? null : s;
 }

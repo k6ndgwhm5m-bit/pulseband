@@ -141,6 +141,7 @@ class _ActivityPickerState extends State<ActivityPicker> {
     return Scaffold(
       backgroundColor: p.bg,
       body: SafeArea(
+        bottom: false,
         child: Column(children: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: S.x4),
@@ -183,7 +184,7 @@ class _ActivityPickerState extends State<ActivityPicker> {
             const SizedBox(height: S.x4),
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(S.x4, 0, S.x4, S.x10),
+                padding: underHomeBar(c, const EdgeInsets.fromLTRB(S.x4, 0, S.x4, S.x10)),
                 children: [
                   if (searching)
                     if (results.isEmpty)

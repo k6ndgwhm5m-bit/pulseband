@@ -710,18 +710,24 @@ class _ReadinessDetailState extends DetailState<ReadinessDetail, ReadinessData> 
       child: Column(children: [
         for (var i = 0; i < rows.length; i++) ...[
           if (i > 0) Divider(color: p.line, height: 1),
-          _row(c, p, rows[i], wsum),
+          _row(c, p, rows[i], wsum, scored: d.readiness.value != null),
         ],
       ]),
     );
   }
 
-  Widget _row(BuildContext c, P p, Map<String, dynamic> r, double wsum) {
+  Widget _row(BuildContext c, P p, Map<String, dynamic> r, double wsum,
+      {required bool scored}) {
     final l = AppLocalizations.of(c);
     final key = r['label']?.toString() ?? '';
     final raw = (r['weight'] as num?)?.toDouble();
     final contribution = (r['weighted_contribution'] as num?);
     final used = r['used'] == true;
+    final shown =
+        contribution == null ? '' : displayFixed(contribution.abs(), 1);
+    // Which way an input moved the score is only true when there is a score,
+    // and an input that moved it by 0.0 moved it neither way.
+    final moved = scored && contribution != null && !roundsToZero(shown);
     final pastMdc = r['past_mdc'] == true;
     // No weight, or an input that carried none, means no percentage — `?? 0`
     // printed a confident "0% weight" for a number nobody reported.
@@ -735,7 +741,7 @@ class _ReadinessDetailState extends DetailState<ReadinessDetail, ReadinessData> 
         l?.readinessDetailWithinSpread ?? 'yes, within your usual range',
       if (used && pastMdc)
         l?.readinessDetailOutsideRange ?? 'no, outside your usual range',
-      if (used && pastMdc && contribution != null)
+      if (used && pastMdc && moved)
         contribution >= 0
             ? (l?.readinessDetailLiftingScore ?? 'lifting your score')
             : (l?.readinessDetailLoweringScore ?? 'pulling your score down'),
@@ -767,13 +773,14 @@ class _ReadinessDetailState extends DetailState<ReadinessDetail, ReadinessData> 
         ),
         // No contribution number means no number — never a bare em-dash. The
         // sub-line above says which case it is.
-        if (used && contribution != null) ...[
+        if (used && scored && contribution != null) ...[
           const SizedBox(width: S.x3),
           Text(
-            '${contribution >= 0 ? '+' : '−'}'
-            '${displayFixed(contribution.abs(), 1)}',
+            signed(contribution.toDouble(), shown),
             style: F.n17.copyWith(
-                color: p.on(contribution >= 0 ? C.green : C.orange)),
+                color: moved
+                    ? p.on(contribution >= 0 ? C.green : C.orange)
+                    : p.ink2),
           ),
         ],
         ],

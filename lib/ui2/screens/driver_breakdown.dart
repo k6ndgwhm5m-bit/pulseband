@@ -377,6 +377,8 @@ class _DriverTile extends StatelessWidget {
     final p = P.of(c);
     final l = AppLocalizations.of(c);
     final contribution = f.used ? f.contribution : null;
+    final shown =
+        contribution == null ? '' : displayFixed(contribution.abs(), 1);
     final value = driverValueLine(c, f);
     final quals = driverQualifiers(c, f).join(' · ');
     // The pipeline's own reason, never a written-here one. `need_baseline:
@@ -403,10 +405,11 @@ class _DriverTile extends StatelessWidget {
         if (contribution != null) ...[
           const SizedBox(width: S.x3),
           Text(
-            '${contribution >= 0 ? '+' : '−'}'
-            '${displayFixed(contribution.abs(), 1)}',
-            style: F.n17
-                .copyWith(color: p.on(contribution >= 0 ? C.green : C.orange)),
+            signed(contribution.toDouble(), shown),
+            style: F.n17.copyWith(
+                color: roundsToZero(shown)
+                    ? p.ink2
+                    : p.on(contribution >= 0 ? C.green : C.orange)),
           ),
         ],
         if (onTap != null) ...[

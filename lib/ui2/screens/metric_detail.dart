@@ -1962,7 +1962,7 @@ builder: (c, _, _) => Scrubber(
   String _signed(num? v, String? unit) {
     if (v == null) return '';
     final s = v.abs() >= 10 ? v.abs().round().toString() : displayFixed(v.abs(), 1);
-    return '${v >= 0 ? '+' : '−'}$s${unit == null || unit.isEmpty ? '' : ' $unit'}';
+    return '${signed(v.toDouble(), s)}${unit == null || unit.isEmpty ? '' : ' $unit'}';
   }
 
   String _fmt(MetricSpec spec, double v) => metricValue(spec.unit, v);
@@ -2171,6 +2171,7 @@ Widget detailScaffold(BuildContext c, String title, List<Widget> body,
   return Scaffold(
     backgroundColor: p.bg,
     body: SafeArea(
+      bottom: false,
       child: Column(children: [
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: S.x4),
@@ -2181,7 +2182,7 @@ Widget detailScaffold(BuildContext c, String title, List<Widget> body,
         ),
         Expanded(
           child: ListView(
-              padding: const EdgeInsets.fromLTRB(S.x4, 0, S.x4, S.x12),
+              padding: underHomeBar(c, const EdgeInsets.fromLTRB(S.x4, 0, S.x4, S.x12)),
               children: body),
         ),
       ]),

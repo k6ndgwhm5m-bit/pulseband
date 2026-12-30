@@ -257,8 +257,13 @@ class ReadingVerdict extends StatelessWidget {
 String vsUsualText(AppLocalizations? l, String diff, String usual) =>
     l?.trendVsUsual(diff, usual) ?? '$diff from your usual $usual';
 
-/// A signed difference, "+3" / "−3", with the minus a real minus sign.
-String signed(double d, String abs) => '${d < 0 ? '−' : '+'}$abs';
+/// A signed difference, "+3" / "−3", with the minus a real minus sign. One that
+/// rounds to nothing ("0", "0.0", "0m") carries no sign: "+0" is neither.
+String signed(double d, String abs) =>
+    roundsToZero(abs) ? abs : '${d < 0 ? '−' : '+'}$abs';
+
+/// Whether a formatted figure shows nothing but zeros.
+bool roundsToZero(String abs) => !abs.contains(RegExp('[1-9]'));
 
 /// Metric keys the pipeline publishes a personal baseline for, mapped to their
 /// key in a day bundle's `baselines` block. Spelled the `MetricSpec` way.

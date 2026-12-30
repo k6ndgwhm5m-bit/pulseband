@@ -150,13 +150,14 @@ class _BuddyScreenState extends State<BuddyScreen> {
     return Scaffold(
       backgroundColor: p.bg,
       body: SafeArea(
+        bottom: false,
         child: Column(children: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: S.x4),
             child: NavBar(l?.buddyTitle ?? 'Your AI buddy'),
           ),
           Expanded(
-            child: ListView(padding: pad, children: [
+            child: ListView(padding: underHomeBar(c, pad), children: [
               const SizedBox(height: S.x2),
               OsTextField(
                 fieldKey: BuddyScreen.nameKey,

@@ -3846,7 +3846,7 @@ class _HomeScreenState extends State<HomeScreen>
       if (!bare) ...[
         const _RecoveryStallCard(),
         _steps(c, d, isToday: isToday),
-        if (isToday) const BuddyCard(),
+        if (isToday) ...[const SizedBox(height: S.x3), const BuddyCard()],
       ],
       if (isToday && widget.data == null)
         const TodayLiveHr(key: ValueKey('home-live-hr')),

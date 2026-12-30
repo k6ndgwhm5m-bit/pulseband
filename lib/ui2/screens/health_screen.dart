@@ -337,12 +337,11 @@ int? _behind(String? dayId, [DateTime? now]) {
   final z = block?['value'] as num?;
   final devC = (block?['dev_c'] as num?)?.toDouble();
   if (z == null && devC == null) return null;
-  String sign(num v) => v >= 0 ? '+' : '−';
   final shown = devC == null ? null : (units?.tempDeltaValue(devC) ?? devC);
   return (
     value: shown != null
-        ? '${sign(shown)}${shown.abs().toStringAsFixed(1)}'
-        : '${sign(z!)}${z.abs().toStringAsFixed(2)}',
+        ? signed(shown, shown.abs().toStringAsFixed(1))
+        : signed(z!.toDouble(), z.abs().toStringAsFixed(2)),
     unit: devC != null ? (units?.tempUnit ?? '°C') : 'SD',
     sub: [
       if (block?['provisional'] == true) l?.wearableProvisional ?? 'Provisional',

@@ -993,8 +993,9 @@ class _NapProposalEditorState extends State<NapProposalEditor> {
     return Scaffold(
       backgroundColor: P.of(c).bg,
       body: SafeArea(
+        bottom: false,
         child: ListView(
-          padding: pad,
+          padding: underHomeBar(c, pad),
           children: [
             NavBar(second
                 ? (l?.activityEditSecondSleep ?? 'Edit second sleep')

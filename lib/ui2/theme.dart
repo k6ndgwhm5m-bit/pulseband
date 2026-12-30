@@ -377,6 +377,12 @@ class F {
       fontFeatures: _tab);
 }
 
+/// [pad] plus the home indicator's height, for a list that runs to the bottom
+/// edge of the screen. With the inset outside the list (a bottom SafeArea) the
+/// content was cut off in a hard line above the indicator.
+EdgeInsets underHomeBar(BuildContext c, EdgeInsets pad) =>
+    pad.copyWith(bottom: pad.bottom + MediaQuery.paddingOf(c).bottom);
+
 /// ── SPACING ── 4pt base ───────────────────────────────────────────────────
 class S {
   static const x1 = 4.0;
