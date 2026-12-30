@@ -110,6 +110,10 @@ void main() {
     await _show(t, tabs(1));
     await t.pump();
     expect(s.moving, isFalse);
+    // The app's own theme fade (a new theme each _show) ends; an awake buddy
+    // would still be moving here.
+    await t.pump(const Duration(milliseconds: 500));
+    await t.pump();
     expect(t.binding.transientCallbackCount, 0);
     await _show(t, tabs(0));
     await t.pump();

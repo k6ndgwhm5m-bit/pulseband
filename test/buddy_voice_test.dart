@@ -140,9 +140,12 @@ void main() {
     }
 
     await http.runWithClient(() async {
-      final config = CoachConfig();
+      // Made on the real clock too: a save queues behind a future made here,
+      // which on the test's clock would never complete inside runAsync.
+      late final CoachConfig config;
       await t.runAsync(() async {
         await LocalDb.instance;
+        config = CoachConfig();
         await config.save(
             api: CoachApi.chatCompletions,
             baseUrl: 'http://127.0.0.1:1234/v1',
