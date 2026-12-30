@@ -4,6 +4,7 @@ import AudioToolbox
 import AVFoundation
 import BackgroundTasks
 import CoreMotion
+import WidgetKit
 #if canImport(FoundationModels)
 import FoundationModels
 #endif
@@ -197,6 +198,15 @@ enum ConfigBridge {
       switch call.method {
       case "appGroupIdentifier":
         result(OpenStrapShared.appGroup)
+      case "widgetStatus":
+        let s = OpenStrapShared.widgetStatus()
+        WidgetCenter.shared.getCurrentConfigurations { found in
+          // -1: iOS did not say how many are on the Home Screen.
+          let placed = (try? found.get().count) ?? -1
+          DispatchQueue.main.async {
+            result(["installed": s.installed, "shared": s.shared, "placed": placed])
+          }
+        }
       case "syncWatch":
         // Dart calls this right after writing the widget snapshot; mirror it to
         // the paired Apple Watch. Best-effort, never fails the Dart caller.

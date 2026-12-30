@@ -72,6 +72,12 @@ void main() {
     for (var i = 0; i < 40; i++) {
       await t.pump(const Duration(milliseconds: 20));
     }
+    // The card is on Home before anything has counted, and claims nothing.
+    final tile = find.ancestor(
+        of: find.text('Steps'), matching: find.byType(SignalCard));
+    expect(tile, findsOneWidget);
+    expect(find.descendant(of: tile, matching: find.text('No count')),
+        findsOneWidget);
     expect(find.text('64'), findsNothing);
     final at = DateTime.now().millisecondsSinceEpoch ~/ 1000;
     app.debugSetTodaySpans([
@@ -79,6 +85,7 @@ void main() {
     ]);
     await t.pump();
     expect(find.text('64'), findsOneWidget);
+    expect(tile, findsOneWidget);
     await t.pumpWidget(const SizedBox());
   });
 

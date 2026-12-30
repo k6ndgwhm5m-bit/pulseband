@@ -11,6 +11,7 @@ import 'package:openstrap_edge/ui2/profile/data.dart';
 import 'package:openstrap_edge/ui2/profile/profile.dart';
 import 'package:openstrap_edge/ui2/profile/settings.dart';
 import 'package:openstrap_edge/ui2/ui2.dart';
+import 'package:openstrap_edge/widget/widget_service.dart' show WidgetHealth;
 
 Future<void> _pump(WidgetTester t, Widget home) async {
   // Tall enough that the lazy list builds every group.
@@ -103,6 +104,29 @@ void main() {
     ]);
     await t.tap(find.text('Re-analyze everything'));
     expect(ran, 1);
+  });
+
+  testWidgets('Widgets: absent until iOS answers, then says what is wrong',
+      (t) async {
+    await _pump(t, const MoreSettingsView(section: SettingsSection.app));
+    expect(find.text('Widgets'), findsNothing);
+    var sent = 0;
+    await _pump(
+        t,
+        MoreSettingsView(
+            section: SettingsSection.app,
+            widgets: WidgetHealth.missing,
+            onUpdateWidgets: () => sent++));
+    expect(find.textContaining('Not in this install'), findsOneWidget);
+    await t.tap(find.text('Widgets'));
+    expect(sent, 1);
+    await _pump(
+        t,
+        const MoreSettingsView(
+            section: SettingsSection.app,
+            widgets: WidgetHealth.ready,
+            widgetsUpdated: true));
+    expect(find.text('Updated'), findsOneWidget);
   });
 
   testWidgets('Re-analyze cannot be started twice', (t) async {

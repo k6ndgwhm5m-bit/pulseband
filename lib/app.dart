@@ -23,6 +23,7 @@ import 'state/units_controller.dart';
 import 'telemetry/telemetry_service.dart';
 import 'theme/theme_controller.dart';
 import 'theme/theme_switcher.dart';
+import 'ui2/live_steps.dart' show stepsSoFarOf;
 import 'widget/widget_service.dart';
 import 'ui2/activity/catalogue.dart';
 import 'ui2/activity/live.dart';
@@ -104,6 +105,7 @@ class _OpenStrapAppState extends State<OpenStrapApp> with WidgetsBindingObserver
       });
 
       final app = context.read<AppState>();
+      WidgetService.stepsSoFar = () => stepsSoFarOf(app);
       if (app.isPaired) app.openSession();
     });
   }
@@ -137,6 +139,7 @@ class _OpenStrapAppState extends State<OpenStrapApp> with WidgetsBindingObserver
   void dispose() {
     settingsRestoredSignal.removeListener(_onSettingsRestored);
     WidgetsBinding.instance.removeObserver(this);
+    WidgetService.stepsSoFar = null;
     _guideRunner.dispose();
     super.dispose();
   }
@@ -219,6 +222,8 @@ class _OpenStrapAppState extends State<OpenStrapApp> with WidgetsBindingObserver
         // Backgrounded: hand the band to the iOS restore path so it can wake-and-drain
         // in the background (no-op on Android, where the foreground service holds it).
         app.pauseForBackground();
+        // The Home Screen is what is looked at next: leave the walk so far on it.
+        unawaited(WidgetService.refresh(app.repo));
       }
     }
   }

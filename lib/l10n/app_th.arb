@@ -18062,5 +18062,11 @@
   "poseKneesStraight": "เหยียดเข่าให้ตรง",
   "poseOtherLeg": "ยืนด้วยขาอีกข้าง",
   "poseSitDown": "นั่งลงเพื่อเริ่ม",
-  "poseKeepGoing": "ทำต่อไป"
+  "poseKeepGoing": "ทำต่อไป",
+  "settingsWidgetsRowTitle": "วิดเจ็ต",
+  "settingsWidgetsMissing": "ไม่มีในการติดตั้งนี้ ติดตั้งแอปใหม่โดยเก็บส่วนขยายของแอปไว้",
+  "settingsWidgetsCutOff": "วิดเจ็ตอ่านตัวเลขของแอปไม่ได้ ติดตั้งแอปใหม่",
+  "settingsWidgetsNone": "พร้อมแล้ว เพิ่มวิดเจ็ตจากหน้าจอโฮม",
+  "settingsWidgetsReady": "เชื่อมต่อแล้ว แตะเพื่ออัปเดตตอนนี้",
+  "settingsWidgetsUpdated": "อัปเดตแล้ว"
 }

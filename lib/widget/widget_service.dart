@@ -25,10 +25,24 @@ import '../models/metric.dart';
 import '../models/payloads.dart';
 import '../ui2/baseline_gauge.dart' show baselineNights, usualZ;
 import '../ui2/charts.dart' show Hypnogram, SleepStage;
+import '../ui2/live_steps.dart' show StepsSoFar, stepsShown;
 import '../ui2/screens/home_screen.dart' show readinessBand, sleepStagesOf, thousands;
 import '../ui2/sleep_ring_model.dart';
 import '../ui2/theme.dart' show P;
 import '../ui2/trend.dart' show Side, UsualRange, kUsualMinDays, usualWord;
+
+/// What stands between this install and working widgets.
+enum WidgetHealth {
+  /// The widgets were left out when the app was installed.
+  missing,
+
+  /// They are installed, but cannot read what the app writes.
+  cutOff,
+
+  /// Nothing is wrong and none is on the Home Screen yet.
+  none,
+  ready,
+}
 
 class WidgetService {
   static const _platform = MethodChannel('openstrap/ios_config');
@@ -75,6 +89,26 @@ class WidgetService {
   }
 
   static bool _inited = false;
+
+  /// Today's count so far, as Home draws it, or null when nothing counted. Set
+  /// by the app while it is open: the stored count only moves after a derive,
+  /// and the widget must not sit behind the number on Home.
+  static StepsSoFar? Function()? stepsSoFar;
+
+  /// What this install's widgets can do, asked of iOS. Null off iOS, or when
+  /// it did not answer.
+  static Future<WidgetHealth?> health() async {
+    if (defaultTargetPlatform != TargetPlatform.iOS) return null;
+    try {
+      final m = await _platform.invokeMapMethod<String, Object?>('widgetStatus');
+      if (m == null) return null;
+      if (m['installed'] != true) return WidgetHealth.missing;
+      if (m['shared'] != true) return WidgetHealth.cutOff;
+      return m['placed'] == 0 ? WidgetHealth.none : WidgetHealth.ready;
+    } catch (_) {
+      return null;
+    }
+  }
   static Future<void> init() async {
     if (_inited) return;
     try {
@@ -101,8 +135,11 @@ class WidgetService {
   /// intents at all — they answered with whatever the last BGTask wake wrote.
   ///
   /// Best-effort; never throws into the caller.
-  static Future<void> refresh(LocalRepository? repo) async {
+  /// [force] writes and redraws even when nothing changed since the last push.
+  static Future<void> refresh(LocalRepository? repo,
+      {bool force = false}) async {
     if (repo == null) return;
+    if (force) _lastPushFingerprint = null;
     try {
       final t = TodayData.fromJson(await repo.getToday());
       // The usual ranges the resting HR and HRV rings are read against: the
@@ -428,6 +465,10 @@ class WidgetService {
                       '${avgModel.pct}% of ${_hm(avgModel.targetMin)} avg',
                   frac: min(1.0, avgModel.sweep));
       final goal = t.stepGoal ?? 0;
+      // A payload still holding an earlier day must not take today's count.
+      final today = t.status?.todayDay;
+      final steps = stepsShown(t.steps,
+          today == null || today == todayLabel() ? stepsSoFar?.call() : null);
       final rings = [
         // Vitals only: no recovery or strain ring at all. The slots go empty
         // (state 2, no words) and the main widget draws the vitals face.
@@ -489,16 +530,16 @@ class WidgetService {
             l,
             readFailed: baselinesFailed),
         // Today's count, as on Home. Not a score, so Vitals only keeps it.
-        t.steps.isEmpty
+        steps == null
             ? _gapRing('steps', t.steps, l?.homeStepsNone ?? 'No count', l,
                 unit: 'days')
             : _Ring('steps',
-                value: thousands(t.steps.value),
+                value: thousands(steps),
                 sub: goal <= 0
                     ? ''
                     : (l?.homeStepsOfGoal(thousands(goal)) ??
                         'of ${thousands(goal)}'),
-                frac: goal <= 0 ? null : t.steps.value! / goal),
+                frac: goal <= 0 ? null : steps / goal),
       ];
       final buddyName =
           buddyNameClean(Prefs.getString(Prefs.coachBuddyName, ''));

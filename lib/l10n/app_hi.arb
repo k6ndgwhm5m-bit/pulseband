@@ -5155,5 +5155,11 @@
   "poseKneesStraight": "घुटने सीधे करें",
   "poseOtherLeg": "दूसरे पैर पर खड़े हों",
   "poseSitDown": "शुरू करने के लिए बैठें",
-  "poseKeepGoing": "करते रहें"
+  "poseKeepGoing": "करते रहें",
+  "settingsWidgetsRowTitle": "विजेट",
+  "settingsWidgetsMissing": "इस इंस्टॉल में नहीं हैं। ऐप फिर से इंस्टॉल करें और उसके ऐप एक्सटेंशन रहने दें",
+  "settingsWidgetsCutOff": "ये ऐप के आँकड़े नहीं पढ़ पा रहे। ऐप फिर से इंस्टॉल करें",
+  "settingsWidgetsNone": "तैयार। अपनी होम स्क्रीन से एक जोड़ें",
+  "settingsWidgetsReady": "जुड़े हुए हैं। अभी अपडेट करने के लिए टैप करें",
+  "settingsWidgetsUpdated": "अपडेट हो गए"
 }

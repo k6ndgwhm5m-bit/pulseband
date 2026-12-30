@@ -30,8 +30,8 @@ enum OpenStrapShared {
   }
 
   /// The groups in the provisioning profile this bundle was signed with.
-  private static func profileGroups() -> [String] {
-    guard let url = Bundle.main.url(forResource: "embedded", withExtension: "mobileprovision"),
+  private static func profileGroups(_ bundle: Bundle = .main) -> [String] {
+    guard let url = bundle.url(forResource: "embedded", withExtension: "mobileprovision"),
           let data = try? Data(contentsOf: url),
           let start = data.range(of: Data("<?xml".utf8)),
           let end = data.range(of: Data("</plist>".utf8), in: start.lowerBound..<data.endIndex),
@@ -44,6 +44,28 @@ enum OpenStrapShared {
   }
 
   static func defaults() -> UserDefaults? { UserDefaults(suiteName: appGroup) }
+
+  /// Whether the widgets came with this install, and whether they can read what
+  /// the app writes. A sideloading tool can drop the extension, or sign the two
+  /// sides without a shared App Group; both leave the widgets missing or empty
+  /// with nothing on screen to say why.
+  static func widgetStatus() -> (installed: Bool, shared: Bool) {
+    let files = Bundle.main.builtInPlugInsURL.flatMap {
+      try? FileManager.default.contentsOfDirectory(at: $0, includingPropertiesForKeys: nil)
+    } ?? []
+    let widget = files.filter { $0.pathExtension == "appex" }
+      .compactMap { Bundle(url: $0) }
+      .first {
+        ($0.object(forInfoDictionaryKey: "NSExtension") as? [String: Any])?[
+          "NSExtensionPointIdentifier"] as? String == "com.apple.widgetkit-extension"
+      }
+    guard let widget else { return (false, false) }
+    guard FileManager.default.containerURL(
+      forSecurityApplicationGroupIdentifier: appGroup) != nil else { return (true, false) }
+    // No profile inside the widget says nothing either way.
+    let profile = widget.url(forResource: "embedded", withExtension: "mobileprovision")
+    return (true, profile == nil || profileGroups(widget).contains(appGroup))
+  }
 
   /// `has_data` is the phone saying the snapshot is non-empty and describes a
   /// recent day — but it is a bool frozen when the phone last pushed, so on a

@@ -38,6 +38,7 @@ import '../../platform/tasker_bridge.dart';
 import '../../notify/notification_prefs.dart';
 import '../../notify/notification_service.dart';
 import '../../platform/app_icon.dart';
+import '../../widget/widget_service.dart' show WidgetHealth, WidgetService;
 import '../../state/app_state.dart';
 import '../../state/clock_format.dart';
 import '../../state/locale_controller.dart';
@@ -132,6 +133,10 @@ class _MoreSettingsState extends State<MoreSettings>
   /// not drawn at all where the OS cannot change it.
   AppIconChoice? _icon;
 
+  /// What iOS says about this install's widgets; null keeps the row off.
+  WidgetHealth? _widgets;
+  bool _widgetsUpdated = false;
+
   /// Android's battery-optimization exemption, asked of the OS. Null until it
   /// answers and always null elsewhere, which keeps the row off iOS.
   bool? _bgExempt;
@@ -145,6 +150,7 @@ class _MoreSettingsState extends State<MoreSettings>
     AppLock.instance.addListener(_vitalsOnlyChanged);
     _readVersion();
     _readIcon();
+    _readWidgets();
     if (defaultTargetPlatform == TargetPlatform.android) {
       WidgetsBinding.instance.addObserver(this);
       _readBackground();
@@ -185,6 +191,18 @@ class _MoreSettingsState extends State<MoreSettings>
         _oemAutostart = oem;
       });
     }
+  }
+
+  Future<void> _readWidgets() async {
+    final now = await WidgetService.health();
+    if (mounted && now != null) setState(() => _widgets = now);
+  }
+
+  /// Send the numbers again and ask again, so a fixed install says so.
+  Future<void> _updateWidgets() async {
+    await WidgetService.refresh(context.read<AppState>().repo, force: true);
+    await _readWidgets();
+    if (mounted) setState(() => _widgetsUpdated = true);
   }
 
   Future<void> _readIcon() async {
@@ -376,6 +394,9 @@ class _MoreSettingsState extends State<MoreSettings>
       hrBroadcastBusy: app.hrBroadcastBusy,
       appIcon: _icon,
       onPickIcon: _pickIcon,
+      widgets: _widgets,
+      widgetsUpdated: _widgetsUpdated,
+      onUpdateWidgets: _updateWidgets,
       backgroundExempt: _bgExempt,
       showOemAutostart: _oemAutostart,
       onRequestBackgroundExempt: app.requestIgnoreBatteryOptimizations,
@@ -990,6 +1011,11 @@ class MoreSettingsView extends StatelessWidget {
   final AppIconChoice? appIcon;
   final ValueChanged<AppIconChoice>? onPickIcon;
 
+  /// The Home Screen widgets of this install. Null draws no row.
+  final WidgetHealth? widgets;
+  final bool widgetsUpdated;
+  final VoidCallback? onUpdateWidgets;
+
   /// Android only: whether the app is exempt from battery optimization. Null
   /// draws no row — iOS has no such switch, and an unanswered check is not a
   /// reason to show "Allow". Without the exemption Doze, or an OEM task
@@ -1077,6 +1103,9 @@ class MoreSettingsView extends StatelessWidget {
     this.vitalsOnly = false,
     this.appIcon,
     this.onPickIcon,
+    this.widgets,
+    this.widgetsUpdated = false,
+    this.onUpdateWidgets,
     this.backgroundExempt,
     this.showOemAutostart = false,
     this.onRequestBackgroundExempt,
@@ -1349,6 +1378,26 @@ class MoreSettingsView extends StatelessWidget {
                       onTap: onCycleAppearance),
                   if (appIcon != null)
                     _IconRow(chosen: appIcon!, onPick: onPickIcon),
+                  if (widgets case final w?)
+                    SetRow(LucideIcons.layoutGrid, C.blue,
+                        l?.settingsWidgetsRowTitle ?? 'Widgets',
+                        sub: switch (w) {
+                          WidgetHealth.missing => l?.settingsWidgetsMissing ??
+                              'Not in this install. Install the app again and '
+                                  'keep its app extensions',
+                          WidgetHealth.cutOff => l?.settingsWidgetsCutOff ??
+                              'They can’t read the app’s numbers. Install the '
+                                  'app again',
+                          WidgetHealth.none => l?.settingsWidgetsNone ??
+                              'Ready. Add one from your Home Screen',
+                          WidgetHealth.ready => l?.settingsWidgetsReady ??
+                              'Connected. Tap to update them now',
+                        },
+                        value: widgetsUpdated && w == WidgetHealth.ready
+                            ? l?.settingsWidgetsUpdated ?? 'Updated'
+                            : '',
+                        chevron: false,
+                        onTap: onUpdateWidgets),
                   SetRow(LucideIcons.activity, C.red,
                       l?.settingsVitalsOnlyRowTitle ?? 'Vitals only',
                       sub: l?.settingsVitalsOnlyRowSub ??

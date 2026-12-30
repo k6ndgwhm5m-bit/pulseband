@@ -5155,5 +5155,11 @@
   "poseKneesStraight": "Estira las rodillas",
   "poseOtherLeg": "Ponte sobre la otra pierna",
   "poseSitDown": "Siéntate para empezar",
-  "poseKeepGoing": "Sigue así"
+  "poseKeepGoing": "Sigue así",
+  "settingsWidgetsRowTitle": "Widgets",
+  "settingsWidgetsMissing": "No están en esta instalación. Instala la app de nuevo y conserva sus extensiones",
+  "settingsWidgetsCutOff": "No pueden leer los datos de la app. Instala la app de nuevo",
+  "settingsWidgetsNone": "Listos. Añade uno desde tu pantalla de inicio",
+  "settingsWidgetsReady": "Conectados. Toca para actualizarlos ahora",
+  "settingsWidgetsUpdated": "Actualizados"
 }

@@ -4088,16 +4088,13 @@ class _HomeScreenState extends State<HomeScreen>
         ),
       );
 
-  /// A day with nothing stored yet still counts the walk in progress. Until
-  /// there is one there is no tile: the card above says why the day is empty.
-  Widget _bareSteps(BuildContext c, HomeData d) => LiveSteps(
-        builder: (c, live) => live == null ||
-                (d.dayId != null && d.dayId != todayLabel())
-            ? const SizedBox.shrink()
-            : Padding(
-                padding: const EdgeInsets.only(bottom: S.x3),
-                child: _stepsTile(c, d, isToday: true, live: live),
-              ),
+  /// The steps on a day with nothing stored yet. The tile is always there: it
+  /// counts the walk in progress, and says "No count" until there is one.
+  Widget _bareSteps(BuildContext c, HomeData d) => Padding(
+        padding: const EdgeInsets.only(bottom: S.x3),
+        child: LiveSteps(
+          builder: (c, live) => _stepsTile(c, d, isToday: true, live: live),
+        ),
       );
 
   /// The day's steps, full width under the rings: the one number people

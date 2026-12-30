@@ -22,6 +22,11 @@ import 'ui2.dart';
 ///
 /// MAINTAINERS: add the current release here when it ships. No entry = no sheet.
 const Map<String, List<String>> kWhatsNew = {
+  '0.17.1': [
+    'Steps now always have their place on Home, even before your first count of the day.',
+    'Widgets show the same step count as Home when you leave the app.',
+    'Settings, Appearance has a new Widgets line that tells you if something is stopping them.',
+  ],
   '0.17.0': [
     'New body tests with your camera: balance, strength and flexibility. Find them under Health, Tools.',
     'Your buddy shows each test, talks you through it and remembers your results.',

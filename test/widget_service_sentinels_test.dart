@@ -6,6 +6,7 @@
 
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
@@ -85,6 +86,45 @@ void main() {
       expect(written['ring_steps_state'], isNot(0));
       expect(written['ring_steps_value'], isNot(contains(RegExp(r'\d'))));
       expect(written['ring_steps_frac'], -1);
+    });
+
+    test('the walk so far is what the widget shows, as on Home', () async {
+      addTearDown(() => WidgetService.stepsSoFar = null);
+      WidgetService.stepsSoFar =
+          () => (total: 6900, strap: true, phone: false, counting: true);
+      await WidgetService.push(TodayData.fromJson(payload(6242)));
+      expect(written['ring_steps_value'], '6,900');
+      // Nothing stored yet: the walk alone.
+      await WidgetService.push(TodayData.fromJson(payload(null)));
+      expect(written['ring_steps_state'], 0);
+      expect(written['ring_steps_value'], '6,900');
+      // A payload still on another day does not take today's walk.
+      final old = payload(null);
+      (old['status'] as Map)['today_day'] = '2026-01-01';
+      await WidgetService.push(TodayData.fromJson(old));
+      expect(written['ring_steps_state'], isNot(0));
+    });
+
+    test('what iOS says about the widgets is told apart', () async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      Object? answer;
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(
+              const MethodChannel('openstrap/ios_config'), (_) async => answer);
+      Future<WidgetHealth?> says(bool installed, bool shared, int placed) {
+        answer = {'installed': installed, 'shared': shared, 'placed': placed};
+        return WidgetService.health();
+      }
+
+      expect(await says(false, false, 0), WidgetHealth.missing);
+      expect(await says(true, false, 1), WidgetHealth.cutOff);
+      expect(await says(true, true, 0), WidgetHealth.none);
+      expect(await says(true, true, 2), WidgetHealth.ready);
+      // iOS did not count them: not a claim that there are none.
+      expect(await says(true, true, -1), WidgetHealth.ready);
+      answer = null;
+      expect(await WidgetService.health(), isNull);
     });
 
     test("another day's count is not today's", () {

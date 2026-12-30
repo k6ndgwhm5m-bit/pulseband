@@ -10870,5 +10870,11 @@
   "poseKneesStraight": "Выпрямите колени",
   "poseOtherLeg": "Встаньте на другую ногу",
   "poseSitDown": "Сядьте, чтобы начать",
-  "poseKeepGoing": "Продолжайте"
+  "poseKeepGoing": "Продолжайте",
+  "settingsWidgetsRowTitle": "Виджеты",
+  "settingsWidgetsMissing": "Их нет в этой установке. Установите приложение заново, сохранив его расширения",
+  "settingsWidgetsCutOff": "Они не могут прочитать данные приложения. Установите приложение заново",
+  "settingsWidgetsNone": "Готовы. Добавьте виджет на экран «Домой»",
+  "settingsWidgetsReady": "Подключены. Нажмите, чтобы обновить сейчас",
+  "settingsWidgetsUpdated": "Обновлено"
 }

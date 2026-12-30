@@ -5155,5 +5155,11 @@
   "poseKneesStraight": "Streck die Knie",
   "poseOtherLeg": "Steh auf dem anderen Bein",
   "poseSitDown": "Setz dich zum Start hin",
-  "poseKeepGoing": "Weiter so"
+  "poseKeepGoing": "Weiter so",
+  "settingsWidgetsRowTitle": "Widgets",
+  "settingsWidgetsMissing": "Fehlen in dieser Installation. Installiere die App erneut und behalte ihre App-Erweiterungen",
+  "settingsWidgetsCutOff": "Sie können die Werte der App nicht lesen. Installiere die App erneut",
+  "settingsWidgetsNone": "Bereit. Füge eins auf deinem Home-Bildschirm hinzu",
+  "settingsWidgetsReady": "Verbunden. Tippe, um sie jetzt zu aktualisieren",
+  "settingsWidgetsUpdated": "Aktualisiert"
 }

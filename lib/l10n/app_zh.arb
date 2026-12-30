@@ -5155,5 +5155,11 @@
   "poseKneesStraight": "伸直膝盖",
   "poseOtherLeg": "换另一条腿站",
   "poseSitDown": "先坐下再开始",
-  "poseKeepGoing": "继续"
+  "poseKeepGoing": "继续",
+  "settingsWidgetsRowTitle": "小组件",
+  "settingsWidgetsMissing": "此安装中没有小组件。请重新安装应用，并保留其应用扩展",
+  "settingsWidgetsCutOff": "小组件无法读取应用的数据。请重新安装应用",
+  "settingsWidgetsNone": "已就绪。请从主屏幕添加一个",
+  "settingsWidgetsReady": "已连接。点按即可立即更新",
+  "settingsWidgetsUpdated": "已更新"
 }

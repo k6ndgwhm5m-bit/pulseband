@@ -20,6 +20,19 @@ import '../state/app_state.dart';
 /// counting this second.
 typedef StepsSoFar = ({int total, bool strap, bool phone, bool counting});
 
+/// [a]'s count so far today, or null when nothing has counted.
+StepsSoFar? stepsSoFarOf(AppState a) {
+  final s = a.stepsSoFarToday;
+  return s == null
+      ? null
+      : (
+          total: s.total,
+          strap: s.strap > 0,
+          phone: s.phone > 0,
+          counting: a.countingStepsLive,
+        );
+}
+
 /// The number to print for today: the live total once it has passed the stored
 /// one. Null when neither exists. A day another device's own counter answered
 /// for ([stored] says so) is left alone.
@@ -75,17 +88,7 @@ class _LiveStepsState extends State<LiveSteps> {
   @override
   Widget build(BuildContext c) {
     if (_app == null) return widget.builder(c, null);
-    final now = c.select<AppState, StepsSoFar?>((a) {
-      final s = a.stepsSoFarToday;
-      return s == null
-          ? null
-          : (
-              total: s.total,
-              strap: s.strap > 0,
-              phone: s.phone > 0,
-              counting: a.countingStepsLive,
-            );
-    });
+    final now = c.select<AppState, StepsSoFar?>(stepsSoFarOf);
     if (now != null && now.counting && _stale?.isActive != true) {
       _stale = Timer(AppState.liveStepsMaxAge * 1.05, () {
         if (mounted) setState(() {});

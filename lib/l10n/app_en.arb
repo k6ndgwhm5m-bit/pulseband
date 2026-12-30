@@ -21045,5 +21045,17 @@
   "poseSitDown": "Sit down to begin",
   "@poseSitDown": {"description": "Body tests and positions in front of the camera: Sit down to begin"},
   "poseKeepGoing": "Keep going",
-  "@poseKeepGoing": {"description": "Body tests and positions in front of the camera: Keep going"}
+  "@poseKeepGoing": {"description": "Body tests and positions in front of the camera: Keep going"},
+  "settingsWidgetsRowTitle": "Widgets",
+  "@settingsWidgetsRowTitle": {"description": "Settings, Appearance: the Home Screen widgets row and what state they are in"},
+  "settingsWidgetsMissing": "Not in this install. Install the app again and keep its app extensions",
+  "@settingsWidgetsMissing": {"description": "Settings, Appearance: the Home Screen widgets row and what state they are in"},
+  "settingsWidgetsCutOff": "They can’t read the app’s numbers. Install the app again",
+  "@settingsWidgetsCutOff": {"description": "Settings, Appearance: the Home Screen widgets row and what state they are in"},
+  "settingsWidgetsNone": "Ready. Add one from your Home Screen",
+  "@settingsWidgetsNone": {"description": "Settings, Appearance: the Home Screen widgets row and what state they are in"},
+  "settingsWidgetsReady": "Connected. Tap to update them now",
+  "@settingsWidgetsReady": {"description": "Settings, Appearance: the Home Screen widgets row and what state they are in"},
+  "settingsWidgetsUpdated": "Updated",
+  "@settingsWidgetsUpdated": {"description": "Settings, Appearance: the Home Screen widgets row and what state they are in"}
 }
