@@ -40,3 +40,19 @@ If the app can't see Apple Health after installing, the sideloading tool did not
 ---
 
 Based on [OpenStrap Edge](https://github.com/OpenStrap/edge) (AGPL-3.0). Unofficial, not made or endorsed by OpenStrap or WHOOP, and not a medical device.
+
+## Updates on the phone, without a computer
+
+[SideStore](https://docs.sidestore.io/docs/installation/prerequisites) can show
+each new version on the iPhone and install it with a tap. It needs a computer
+once, to put SideStore itself on the phone.
+
+1. Back up first: SideStore may install Pulseband as a second app, with its own
+   empty data. Keep the old one until the new one has your data.
+2. Set up SideStore as its own guide describes, with its VPN switched on.
+3. In SideStore, open Sources, tap +, and add
+   `https://raw.githubusercontent.com/k6ndgwhm5m-bit/pulseband/main/updates/source.json`
+4. Install Pulseband from there. New versions then appear under My Apps.
+
+For each release: upload the `.ipa` to a GitHub release whose tag does not start
+with `v`, then run `tool/make_update_source.py` and push `updates/source.json`.
