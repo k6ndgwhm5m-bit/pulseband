@@ -240,7 +240,15 @@ void main() {
     expect(find.text('\u22123'), findsOneWidget);
     await choose(t, 0, lbl('2026-05-20')); // left takes the right's day
     expect(find.text('+3'), findsOneWidget);
-    expect(find.text('0'), findsNothing); // never a day against itself
+    // Never a day against itself: this row keeps its difference. The figures
+    // the two days share differ by a plain 0, with no sign.
+    final rhrRow = find.ancestor(
+        of: find.text('Resting heart rate'), matching: find.byType(Row)).first;
+    expect(
+        find.descendant(of: rhrRow, matching: find.text('0')), findsNothing);
+    expect(find.descendant(of: rhrRow, matching: find.text('+3')),
+        findsOneWidget);
+    expect(find.text('+0'), findsNothing);
     expect(src.calls.sublist(src.calls.length - 2), ['2026-05-20', '2026-05-19']);
   });
 
