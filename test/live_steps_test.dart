@@ -83,6 +83,50 @@ void main() {
           reason: 'what the screen said is what was stored');
     });
 
+    test('keeps counting evenly from one minute into the next', () async {
+      final app = _app();
+      final start = nowMs() - 200 * 1000;
+      var cursor = start;
+      var frame = 0;
+      final perSecond = <int>[];
+      for (var s = 0; s < 190; s++) {
+        for (var i = 0; i < 10; i++) {
+          app.debugFeedLiveAccel(walkFrame(frame++, 10), atMs: cursor);
+          cursor += 100;
+        }
+        perSecond.add(app.liveStrapRawSteps);
+      }
+      // Two steps a second, once the walk is recognised, across both minute
+      // ends: never back, never standing still, never a jump.
+      for (var s = 15; s < perSecond.length; s++) {
+        expect(perSecond[s] - perSecond[s - 1], inInclusiveRange(1, 4),
+            reason: 'second $s: ${perSecond[s - 1]} to ${perSecond[s]}');
+      }
+      expect(perSecond.last, closeTo(380, 12));
+    });
+
+    test('a short walk across a minute end is counted, once', () async {
+      final app = _app();
+      var cursor = nowMs() - 200 * 1000;
+      var frame = 0;
+      void feed(int seconds, {required bool walking}) {
+        for (var i = 0; i < seconds * 10; i++) {
+          app.debugFeedLiveAccel(
+              walking ? walkFrame(frame++, 10) : List.filled(10, 1.0),
+              atMs: cursor);
+          cursor += 100;
+        }
+      }
+
+      feed(54, walking: false);
+      feed(12, walking: true);
+      feed(54, walking: false);
+      final counted = app.liveStrapRawSteps;
+      expect(counted, closeTo(24, 8));
+      feed(65, walking: false);
+      expect(app.liveStrapRawSteps, counted, reason: 'standing adds nothing');
+    });
+
     test('a band that counts on its own chip has no live total here', () async {
       final app = _app(generation: 'gen5');
       final at = _todayTs();

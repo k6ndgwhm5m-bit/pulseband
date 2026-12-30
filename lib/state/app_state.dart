@@ -5387,6 +5387,15 @@ class AppState extends ChangeNotifier {
   // AN-2554's CONFIRM=8 regularity gate reads 0 at rest (rejects fidgeting).
   final List<double> _magMin = []; // current minute's magnitude signal
   int _committedRaw = 0; // raw (pre-gain) steps from completed minutes
+
+  /// The end of the last completed minute, counted together with the next one.
+  /// On its own every minute starts blind: the counter needs 8 s of regular
+  /// walking first, so the total stood still and then jumped at each boundary,
+  /// and a walk split across one could lose both short halves.
+  List<double> _stepLead = const [];
+  int _stepLeadSteps = 0; // what [_stepLead] counts alone, already credited
+  int? _partialStepsCache; // [_partialSteps] until [_magMin] changes
+  static const int _stepLeadSamples = 2000; // 20 s, whole counter segments
   int? _imu33LastMs; // last decoded 0x33 frame; preferred while it is arriving
   static const int _minuteSamples = 6000; // 60 s @ 100 Hz — calibration chunk
   int _lastWalkMs = 0; // last time steps were accumulated
@@ -5511,6 +5520,22 @@ class AppState extends ChangeNotifier {
     );
   }
 
+  /// Steps the minute in [_magMin] adds to the ones before it.
+  int _partialSteps() => _partialStepsCache ??= _stepsAfterLead(_magMin);
+
+  int _stepsAfterLead(List<double> signal) {
+    if (signal.isEmpty) return 0;
+    if (_stepLead.isEmpty) return ana.pedometer(signal);
+    return math.max(
+        0, ana.pedometer([..._stepLead, ...signal]) - _stepLeadSteps);
+  }
+
+  void _setStepLead(List<double> lead) {
+    _stepLead = lead;
+    _stepLeadSteps = lead.isEmpty ? 0 : ana.pedometer(lead);
+    _partialStepsCache = null;
+  }
+
   /// Steps counted on the live 100 Hz stream this connected session. Used for
   /// cadence calibration. 0 when not streaming.
   ///
@@ -5533,7 +5558,7 @@ class AppState extends ChangeNotifier {
     if (_magMin.isEmpty) return _committedRaw;
     final hz = _liveHz;
     if (hz != null && hz < kMinLiveSampleRateHz) return _committedRaw;
-    return _committedRaw + ana.pedometer(_magMin);
+    return _committedRaw + _partialSteps();
   }
 
   // ── today's steps, counting as the wearer walks ────────────────────────────
@@ -5562,9 +5587,10 @@ class AppState extends ChangeNotifier {
   ResolvedDaySteps? _stepsSoFar;
 
   /// The minute still filling is recounted whole each time, and one more
-  /// second can take back the last step or two. Below this the count holds
-  /// rather than ticking backwards.
-  static const int _kStepsHold = 10;
+  /// second can take back the last steps, up to a whole 8 s start of a walk
+  /// that turned out not to be one. Below this the count holds rather than
+  /// ticking backwards.
+  static const int _kStepsHold = 24;
 
   /// How long after the last motion frame the count still reads as live.
   static const Duration liveStepsMaxAge = Duration(seconds: 6);
@@ -5678,7 +5704,7 @@ class AppState extends ChangeNotifier {
           live.addChunk(
             endTs: end,
             seconds: (_magMin.length / kLiveSampleRateHz).round(),
-            rawSteps: ana.pedometer(_magMin),
+            rawSteps: _partialSteps(),
             floorTs: floor,
           );
         }
@@ -5884,7 +5910,8 @@ class AppState extends ChangeNotifier {
       // Append this frame's |a|(g) samples (gravity INCLUDED — AN-2554's
       // dynamic threshold rides the ~1 g baseline).
       _magMin.addAll(mags);
-    } else if (_magMin.isNotEmpty) {
+      _partialStepsCache = null;
+    } else if (_magMin.isNotEmpty || _stepLead.isNotEmpty) {
       // Close the partial minute rather than splice non-gait signal onto gait
       // signal and count the seam. What was walked before the session started
       // is counted on its own.
@@ -5921,6 +5948,7 @@ class AppState extends ChangeNotifier {
     while (_magMin.length >= _minuteSamples) {
       final minute = _magMin.sublist(0, _minuteSamples);
       _magMin.removeRange(0, _minuteSamples);
+      _partialStepsCache = null;
       // GATE 2 — the MEASURED rate of the samples in this chunk, not
       // kLiveSampleRateHz. See achievedSampleRateHz / kMinLiveSampleRateHz.
       final hz = achievedSampleRateHz(_minuteSamples, _chunkStartMs, nowMs);
@@ -5941,10 +5969,12 @@ class AppState extends ChangeNotifier {
       if (_liveTooSlow) {
         // ABSENT, never zero: nothing committed, nothing banked, no minute
         // handed to sessionCadenceSpm. `liveStepsAbsentReason` says why.
+        _setStepLead(const []);
         continue;
       }
       final before = _committedRaw;
-      final minuteSteps = ana.pedometer(minute);
+      final minuteSteps = _stepsAfterLead(minute);
+      _setStepLead(minute.sublist(_minuteSamples - _stepLeadSamples));
       _committedRaw += minuteSteps;
       if (_committedRaw > before) _lastWalkMs = nowMs;
       // A counting minute is a COVERED minute; a silent one is not, and does
@@ -5954,7 +5984,8 @@ class AppState extends ChangeNotifier {
       // A completed chunk is exactly 60 s, so its count is a steps-per-minute
       // reading — session cadence is a summary of these, not a second decode.
       // Workout-scoped: gen4's R10 is live-only, so there is no 24/7 cadence.
-      _workoutController.addWorkoutMinuteSteps(minuteSteps);
+      // Counted on its own, so steps walked just before it do not raise it.
+      _workoutController.addWorkoutMinuteSteps(ana.pedometer(minute));
       committedThisTick = true;
     }
     // Checkpoint once a minute (only on an actual commit, not every frame) so
@@ -5990,12 +6021,13 @@ class AppState extends ChangeNotifier {
     final last = _liveLastIngestMs;
     final hz = achievedSampleRateHz(_magMin.length, _chunkStartMs, last);
     if (last != null && hz != null && hz >= kMinLiveSampleRateHz) {
-      final steps = ana.pedometer(_magMin);
+      final steps = _partialSteps();
       _committedRaw += steps;
       if (steps > 0) _lastWalkMs = last;
       _addGaitChunk(last, _magMin.length, steps);
     }
     _magMin.clear();
+    _setStepLead(const []);
     _chunkStartMs = null;
     _chunkAfterGap = true;
   }
@@ -6022,6 +6054,7 @@ class AppState extends ChangeNotifier {
   void _resetLivePedometer() {
     _workoutController.rebaseWorkoutSteps();
     _magMin.clear();
+    _setStepLead(const []);
     _committedRaw = 0;
     _lastLiveUiNotifyMs = 0;
     _imu33LastMs = null;
@@ -6063,7 +6096,7 @@ class AppState extends ChangeNotifier {
         _liveLastIngestMs != null &&
         tailHz != null &&
         tailHz >= kMinLiveSampleRateHz) {
-      _addGaitChunk(_liveLastIngestMs!, _magMin.length, ana.pedometer(_magMin));
+      _addGaitChunk(_liveLastIngestMs!, _magMin.length, _partialSteps());
     }
     final runs = _gaitRuns.runs;
     // Collected under this generation, not the one current now (see

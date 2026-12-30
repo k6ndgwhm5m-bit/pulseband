@@ -902,6 +902,44 @@ void main() {
           isFalse);
     });
 
+    test("today's steps alone keep the widgets on", () async {
+      addTearDown(() => WidgetService.stepsSoFar = null);
+      Map<String, dynamic> day(int? steps, {bool prior = true}) => {
+            'daily': {
+              if (steps != null) 'steps': {'value': steps, 'unit': 'steps'},
+              'readiness': {'value': 74},
+            },
+            'sleep': {'duration_min': 437},
+            'status': {
+              'today_day': todayLabel(),
+              'activity_day': todayLabel(),
+              'overnight_day': '2020-01-01',
+              'showing_prior_overnight': prior,
+            },
+          };
+      // The last scored night is long gone: its numbers are refused, the
+      // steps are not.
+      await WidgetService.push(TodayData.fromJson(day(4200)));
+      expect(written['has_data'], isTrue);
+      expect(written['ring_steps_value'], '4,200');
+      expect(written['readiness'], -1);
+      expect(written['sleep_min'], -1);
+      // Nothing from today: still nothing to show.
+      await WidgetService.push(TodayData.fromJson(day(null)));
+      expect(written['has_data'], isFalse);
+      // An old night that was not refused never rides in on the steps.
+      await WidgetService.push(TodayData.fromJson(day(4200, prior: false)));
+      expect(written['has_data'], isFalse);
+      // Nothing stored at all, only the walk so far.
+      await WidgetService.push(TodayData.fromJson(const {}));
+      expect(written['has_data'], isFalse);
+      WidgetService.stepsSoFar =
+          () => (total: 900, strap: true, phone: false, counting: true);
+      await WidgetService.push(TodayData.fromJson(const {}));
+      expect(written['has_data'], isTrue);
+      expect(written['ring_steps_value'], '900');
+    });
+
     test('a stale snapshot is published with has_data false', () async {
       await WidgetService.push(at('2020-01-01'));
       expect(written['has_data'], isFalse);

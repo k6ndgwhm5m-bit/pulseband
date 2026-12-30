@@ -22,6 +22,11 @@ import 'ui2.dart';
 ///
 /// MAINTAINERS: add the current release here when it ships. No entry = no sheet.
 const Map<String, List<String>> kWhatsNew = {
+  '0.17.3': [
+    'Live steps count evenly now, without stopping and jumping every minute.',
+    'Short walks that used to be missed between two minutes are counted.',
+    'Widgets stay on with today\'s numbers, even when there is no recent night of sleep.',
+  ],
   '0.17.2': [
     'Live steps no longer lose what you walked when the band pauses, or get stuck.',
     'Steps from your iPhone keep updating while the live view is open.',

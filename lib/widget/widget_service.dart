@@ -419,7 +419,7 @@ class WidgetService {
       // native reader gates on (the WidgetKit home + lock-screen widgets, the
       // Watch mirror, the Siri intents); a snapshot the app KNOWS is over a
       // day old must not sit on a lock screen looking current.
-      final hasData = !t.isEmpty && !isStale(t);
+      // Decided below, once today's steps are known.
       // Headline composite Readiness — the Recovery ring on Home.
       // Settings › Vitals only: the scores stay calculated and stored, but
       // none of them is published. Every native reader (both widgets, the
@@ -502,6 +502,19 @@ class WidgetService {
       final today = t.status?.todayDay;
       final steps = stepsShown(t.steps,
           today == null || today == todayLabel() ? stepsSoFar?.call() : null);
+      // Today's own numbers keep the widgets alive when nothing else is there:
+      // a day with only steps, or a last scored night from days ago. That old
+      // night is already refused above ([heldWhy]), so all it leaves is its
+      // reason; without that refusal an old snapshot stays off the screen.
+      final countsToday = steps != null ||
+          (!vitalsOnly &&
+              !s.isEmpty &&
+              t.status?.activityDay == todayLabel());
+      final stale = isStale(t);
+      final hasData = (!t.isEmpty && !stale) ||
+          (countsToday &&
+              (today == null || today == todayLabel()) &&
+              (!stale || heldWhy != null));
       final rings = [
         // Vitals only: no recovery or strain ring at all. The slots go empty
         // (state 2, no words) and the main widget draws the vitals face.
