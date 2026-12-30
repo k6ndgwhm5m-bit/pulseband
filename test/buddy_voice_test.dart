@@ -1,5 +1,6 @@
 // Talking with the buddy: what is heard is sent like typed text, the answer is
 // read out, and then it listens again until told to stop or nothing is said.
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -106,9 +107,8 @@ void main() {
     final previous = PathProviderPlatform.instance;
     final root = Directory.systemTemp.createTempSync('buddy_voice');
     PathProviderPlatform.instance = _Documents(root.path);
-    addTearDown(() async {
+    addTearDown(() {
       PathProviderPlatform.instance = previous;
-      await LocalDb.close();
       root.deleteSync(recursive: true);
     });
     t.view.physicalSize = const Size(440, 1200);
@@ -190,6 +190,13 @@ void main() {
       expect(t.takeException(), isNull);
       await t.pumpWidget(const SizedBox());
       config.dispose();
+      // Closing waits for reads the screen started on the test's clock, so the
+      // clock has to keep moving; in a tear-down it would wait for ever.
+      var closed = false;
+      await t.runAsync(() async {
+        unawaited(LocalDb.close().whenComplete(() => closed = true));
+      });
+      await until(() => closed);
     }, () => client);
   });
 }
