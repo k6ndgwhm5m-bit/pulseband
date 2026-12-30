@@ -247,6 +247,8 @@ const Map<String, String> kPrefTypes = {
   'sleep.bedtime_guard_enabled': 'bool',
   'sleep_hmm_stages': 'bool',
   'theme_choice': 'string',
+  'ui.home_show_all': 'bool',
+  'ui.pose_voice': 'bool',
   'ui.shell_tab': 'int',
   'ui.shell_tab.v2': 'int',
   'ui.whats_new_seen_version': 'string',
