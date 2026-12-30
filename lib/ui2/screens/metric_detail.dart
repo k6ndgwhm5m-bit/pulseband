@@ -940,8 +940,6 @@ class _MetricDetailState extends DetailState<MetricDetail, _MetricReading> {
     winners: const {},
   );
 
-  /// Today's count against the goal, from the accepted reading and never
-  /// [shape]: the ring holds it through a refresh.
   /// Today's stored count, or the live one once that has passed it.
   static double _withLive(double stored, StepsSoFar? live) =>
       live != null && live.total > stored ? live.total.toDouble() : stored;
@@ -956,8 +954,12 @@ class _MetricDetailState extends DetailState<MetricDetail, _MetricReading> {
                   n == null ? none : hero(c, n.total.toDouble()))
           : none;
 
-  RingReading _goalRing(MetricData? d, Color color, {double? steps}) {
-    steps ??= d == null ? null : denseDays(d.series, 1).lastOrNull;
+  /// Today's count against the goal, from the accepted reading and never
+  /// [shape]: the ring holds it through a refresh, and stays empty until there
+  /// is a reading, since the goal comes with it.
+  RingReading _goalRing(MetricData? d, Color color, {StepsSoFar? live}) {
+    final stored = d == null ? null : denseDays(d.series, 1).lastOrNull;
+    final steps = stored == null ? null : _withLive(stored, live);
     return RingReading(
       color: color,
       frac: steps == null || d!.stepGoal <= 0 ? null : steps / d.stepGoal,
@@ -1107,7 +1109,8 @@ class _MetricDetailState extends DetailState<MetricDetail, _MetricReading> {
             final v = liveToday ? _withLive(vals.last, live) : vals.last;
             return _StepGoalGauge(
                 section: model.key,
-                ring: _goalRing(value?.data, spec.color, steps: v),
+                ring: _goalRing(value?.data, spec.color,
+                    live: liveToday ? live : null),
                 steps: v,
                 goal: d.stepGoal,
                 color: spec.color,

@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart' show Ticker;
 
 import '../../coach/coach_prompt.dart' show BuddyTone;
+import '../skeleton/guide_plot.dart' show GuideDecoration;
 import '../ui2.dart';
 
 /// What a tap makes him do, in the order taps go through them.
@@ -80,19 +81,19 @@ class BuddyMascotState extends State<BuddyMascot>
   }
 
   @override
-  void didUpdateWidget(BuddyMascot old) {
-    super.didUpdateWidget(old);
-    if (old.tone != widget.tone) {
+  void didUpdateWidget(BuddyMascot oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.tone != widget.tone) {
       _wake(BuddyMove.jump);
-    } else if (old.thinking != widget.thinking) {
+    } else if (oldWidget.thinking != widget.thinking) {
       _wake(BuddyMove.none);
     }
   }
 
   @override
-  void didChangeAppLifecycleState(AppLifecycleState s) {
+  void didChangeAppLifecycleState(AppLifecycleState state) {
     final was = _paused;
-    _paused = s != AppLifecycleState.resumed;
+    _paused = state != AppLifecycleState.resumed;
     if (was && !_paused) {
       _wake(BuddyMove.wave);
     } else {
@@ -230,7 +231,7 @@ class BuddyLife extends ChangeNotifier {
   void refresh() => notifyListeners();
 }
 
-class BuddyPainter extends CustomPainter {
+class BuddyPainter extends CustomPainter implements GuideDecoration {
   final BuddyLife life;
   final BuddyTone tone;
   final bool thinking;
@@ -294,7 +295,6 @@ class BuddyPainter extends CustomPainter {
       old.thinking != thinking ||
       old.dark != dark;
 
-  // PREVIEW-START
   Path _heart(double x, double y, double s) {
     final p = Path();
     p.moveTo(x, y + s * 0.9);
@@ -492,5 +492,4 @@ class BuddyPainter extends CustomPainter {
       _stroke(_curve(43.5, 61, 50, 67.5, 56.5, 61), 2.8, BuddyInk.ink);
     }
   }
-  // PREVIEW-END
 }
