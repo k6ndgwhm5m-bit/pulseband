@@ -83,7 +83,10 @@ void main() {
     app.debugSetTodaySpans([
       CoverageSpan(startTs: at - 1, endTs: at, steps: 64, fromBand: true),
     ]);
-    await t.pump();
+    // "No count" fades out and the number fades in.
+    for (var i = 0; i < 40; i++) {
+      await t.pump(const Duration(milliseconds: 20));
+    }
     expect(find.text('64'), findsOneWidget);
     expect(tile, findsOneWidget);
     await t.pumpWidget(const SizedBox());
