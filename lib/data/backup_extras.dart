@@ -176,6 +176,7 @@ const Map<String, String> kPrefTypes = {
   'athlete_type.told': 'string',
   'backup.cadence': 'string',
   'band.strap_name': 'string',
+  'body_tests': 'string',
   'clock_format': 'string',
   'coach_api': 'string',
   'coach_model': 'string',

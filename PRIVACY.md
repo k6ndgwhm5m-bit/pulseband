@@ -123,6 +123,14 @@ The buddy can use the camera to say how a squat or a plank looks.
 - **Nothing is kept.** No photo or video is taken, and neither the joints nor the
   repetitions are saved. The camera is on only while that screen is open.
 
+**Body tests (iPhone, optional)**
+Timed balance, strength and flexibility tests use the same camera view.
+
+- **Only the result is kept**, on the phone: which test, when, and one number
+  such as 42 seconds. No photo, video or joint is saved, and nothing is sent.
+  The numbers are part of a backup you make yourself, and are erased with the
+  rest of the App's data.
+
 **Voice cues (optional)**
 Spoken cues during workouts (rest, rest over and workout done) use a voice
 pack that you download yourself. Nothing is bundled with the App and nothing is

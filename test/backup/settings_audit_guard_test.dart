@@ -57,6 +57,8 @@ const _mustTravel = {
   'ui.vitals_only',
   // Home opened with everything on it, and Poses read aloud: the user's choice.
   'ui.home_show_all', 'ui.pose_voice',
+  // Body test results: the user's own record, restored with the rest.
+  'body_tests',
   'ui.whats_new_seen_version',
   'sleep.bedtime_guard_enabled', 'sleep_hmm_stages',
   'rough_night.ask', 'rough_night.dismissed', 'rough_night.no_drink',

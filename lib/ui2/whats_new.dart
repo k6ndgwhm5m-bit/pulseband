@@ -22,6 +22,11 @@ import 'ui2.dart';
 ///
 /// MAINTAINERS: add the current release here when it ships. No entry = no sheet.
 const Map<String, List<String>> kWhatsNew = {
+  '0.17.0': [
+    'New body tests with your camera: balance, strength and flexibility. Find them under Health, Tools.',
+    'Your buddy shows each test, talks you through it and remembers your results.',
+    'The camera now draws lines over your body, so you can see what it sees.',
+  ],
   '0.16.0': [
     'Your buddy now sits small at the side of every page. Tap to chat, talk, see poses or play.',
     'Hold your buddy and he reacts, even when he is asleep.',

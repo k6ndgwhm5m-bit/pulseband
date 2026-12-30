@@ -304,6 +304,27 @@ const _moves = {
     nearKnee: 1,
     gaze: Offset(0, .6),
   ),
+  Stance.forwardBend: _Move(
+    _Pose(
+      hip: Offset(46, 59),
+      shoulder: Offset(46, 38),
+      head: Offset(47, 23),
+      nearHand: Offset(50, 62),
+      farHand: Offset(53, 61),
+      nearFoot: Offset(47, 91),
+      farFoot: Offset(50, 90),
+    ),
+    _Pose(
+      hip: Offset(40, 58),
+      shoulder: Offset(59, 65),
+      head: Offset(74, 72),
+      nearHand: Offset(61, 89),
+      farHand: Offset(65, 88),
+      nearFoot: Offset(47, 91),
+      farFoot: Offset(50, 90),
+    ),
+    straight: true,
+  ),
 };
 
 class StancePainter extends CustomPainter implements GuideDecoration {

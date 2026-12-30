@@ -232,6 +232,9 @@ class Prefs {
   /// The buddy says its camera corrections out loud. Absent = on.
   static const String poseVoice = 'ui.pose_voice';
 
+  /// Body test results as JSON; read and written by `BodyTestLog` only.
+  static const String bodyTests = 'body_tests';
+
   /// Last-known WHOOP Heart Rate Broadcast (0x180D) toggle state, scoped per strap.
   static String hrBroadcastFor(String deviceId) =>
       'band.hr_broadcast.$deviceId';

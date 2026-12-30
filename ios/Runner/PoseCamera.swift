@@ -242,9 +242,15 @@ private final class PoseCameraView: NSObject, FlutterPlatformView,
         body = found
       }
     }
+    // The picture's shape goes along, so the joints can be drawn over it.
+    let sent: [String: Any]? = body.map { joints in
+      var all: [String: Any] = joints
+      all["shape"] = Double(shape)
+      return all
+    }
     DispatchQueue.main.async { [weak self] in
       guard let self, !self.closed else { return }
-      self.channel.invokeMethod("body", arguments: body)
+      self.channel.invokeMethod("body", arguments: sent)
     }
   }
 }

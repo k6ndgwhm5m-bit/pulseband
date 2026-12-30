@@ -48,6 +48,7 @@ import 'air_nights.dart' show AirNightsEntryCard;
 import 'athlete_type.dart';
 import 'blood_pressure.dart' show CuffBpEntryCard;
 import 'body_signals.dart';
+import 'body_tests.dart' show BodyTestsScreen;
 import 'ecg.dart' show EcgEntryCard, pairedIsMaverickOf;
 import 'calm_breathing.dart';
 import 'compare_days.dart';
@@ -59,6 +60,7 @@ import 'home_screen.dart';
 import 'investigate.dart';
 import 'journal_compose.dart';
 import 'metric_detail.dart';
+import 'pose_camera.dart' show poseCameraSupported;
 import 'wellness_screen.dart';
 import 'what_changed.dart';
 
@@ -911,6 +913,12 @@ class _HealthScreenState extends State<HealthScreen> with RevisionReload {
     return [
       const SizedBox(height: S.x5),
       settingsGroup(c, l?.healthTools ?? 'Tools', [
+        if (poseCameraSupported)
+          SetRow(LucideIcons.personStanding, C.domMove,
+              l?.bodyTests ?? 'Body tests',
+              sub: l?.bodyTestsSub ??
+                  'Balance, strength and flexibility with the camera',
+              onTap: () => go(c, const BodyTestsScreen())),
         SetRow(LucideIcons.wind, C.domMind, l?.toolBreathe ?? 'Breathe',
             onTap: () => go(c, const CalmBreathing())),
         SetRow(LucideIcons.timer, C.domMind,

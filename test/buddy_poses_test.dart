@@ -9,6 +9,7 @@ import 'package:openstrap_edge/pose/pose_check.dart';
 import 'package:openstrap_edge/state/prefs.dart';
 import 'package:openstrap_edge/ui2/screens/buddy_poses.dart';
 import 'package:openstrap_edge/ui2/screens/buddy_stance.dart';
+import 'package:openstrap_edge/ui2/screens/pose_camera.dart';
 import 'package:openstrap_edge/ui2/ui2.dart';
 import 'package:openstrap_edge/voice/buddy_voice.dart';
 
@@ -64,7 +65,7 @@ void main() {
         if (call.method == 'create') {
           id = (call.arguments as Map)['id'] as int;
           m.setMockMethodCallHandler(
-              MethodChannel('${PoseCameraScreen.viewType}_$id'), (c) async {
+              MethodChannel('${kPoseCameraView}_$id'), (c) async {
             camera.add(c);
             return null;
           });
@@ -83,7 +84,7 @@ void main() {
       await t.pump();
     }
 
-    String channel() => '${PoseCameraScreen.viewType}_$id';
+    String channel() => '${kPoseCameraView}_$id';
 
     /// The same body for longer than a cue takes to settle. The screen reads a
     /// real clock, so real time has to pass.

@@ -1,28 +1,26 @@
 // POSITIONS: the buddy shows one, and the phone's camera says how yours looks.
 //
-// The camera runs in ios/Runner/PoseCamera.swift, which finds the joints on the
-// phone and sends only their places here; `lib/pose/pose_check.dart` turns them
+// The camera (pose_camera.dart) finds the joints on the phone and sends only
+// their places here; `lib/pose/pose_check.dart` turns them
 // into one short correction. Nothing of it is kept.
 
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:geolocator/geolocator.dart' show Geolocator;
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../gps/screen_wake.dart';
 import '../../l10n/app_localizations.dart';
 import '../../pose/pose_check.dart';
 import '../../state/prefs.dart';
 import '../../theme/theme_switcher.dart' show themedRoute;
 import '../../voice/buddy_voice.dart';
 import '../ui2.dart';
+import 'body_tests.dart' show BodyTestsScreen;
 import 'buddy.dart' show buddyTone;
 import 'buddy_stance.dart';
 import 'coach.dart' show kCoachAccent;
 import 'home_screen.dart' show pad;
+import 'pose_camera.dart';
 
 String stanceName(Stance s, AppLocalizations? l) => switch (s) {
       Stance.squat => l?.stanceSquat ?? 'Squat',
@@ -31,6 +29,7 @@ String stanceName(Stance s, AppLocalizations? l) => switch (s) {
       Stance.plank => l?.stancePlank ?? 'Plank',
       Stance.armsUp => l?.stanceArmsUp ?? 'Overhead press',
       Stance.tree => l?.stanceTree ?? 'Tree pose',
+      Stance.forwardBend => l?.stanceForwardBend ?? 'Forward bend',
     };
 
 String stanceHow(Stance s, AppLocalizations? l) => switch (s) {
@@ -46,6 +45,8 @@ String stanceHow(Stance s, AppLocalizations? l) => switch (s) {
           'Push up from your shoulders until your arms are straight.',
       Stance.tree => l?.stanceTreeHow ??
           'Rest one foot against the other leg, stand tall, and hold.',
+      Stance.forwardBend => l?.stanceForwardBendHow ??
+          'Knees straight, then bend slowly from the hips towards your toes, and hold.',
     };
 
 String poseCueText(PoseCue cue, AppLocalizations? l) => switch (cue) {
@@ -64,10 +65,11 @@ String poseCueText(PoseCue cue, AppLocalizations? l) => switch (cue) {
       PoseCue.armsStraight => l?.poseArmsStraight ?? 'Straighten your arms',
       PoseCue.liftFoot => l?.poseLiftFoot ?? 'Lift one foot',
       PoseCue.standTall => l?.poseStandTall ?? 'Stand up tall',
+      PoseCue.kneesStraight => l?.poseKneesStraight ?? 'Straighten your knees',
+      PoseCue.otherLeg => l?.poseOtherLeg ?? 'Stand on the other leg',
+      PoseCue.sitDown => l?.poseSitDown ?? 'Sit down to begin',
+      PoseCue.keepGoing => l?.poseKeepGoing ?? 'Keep going',
     };
-
-/// The camera part exists on the iPhone only.
-bool get poseCameraSupported => defaultTargetPlatform == TargetPlatform.iOS;
 
 class BuddyPosesScreen extends StatefulWidget {
   const BuddyPosesScreen({super.key});
@@ -145,6 +147,15 @@ class _BuddyPosesScreenState extends State<BuddyPosesScreen> {
                       (_) => PoseCameraScreen(stance: _stance),
                       name: 'PoseCameraScreen')),
                 ),
+                const SizedBox(height: S.x2),
+                BigButton(
+                  l?.bodyTests ?? 'Body tests',
+                  soft: true,
+                  color: kCoachAccent,
+                  onTap: () => Navigator.of(c).push(themedRoute(
+                      (_) => const BodyTestsScreen(),
+                      name: 'BodyTestsScreen')),
+                ),
                 const SizedBox(height: S.x3),
                 Text(
                   l?.poseNote ??
@@ -166,142 +177,51 @@ class PoseCameraScreen extends StatefulWidget {
   final Stance stance;
   const PoseCameraScreen({super.key, required this.stance});
 
-  static const viewType = 'pulseband/pose_camera';
-
   @override
   State<PoseCameraScreen> createState() => _PoseCameraScreenState();
 }
 
 class _PoseCameraScreenState extends State<PoseCameraScreen> {
-  static const _owner = 'pose-camera';
-
   /// The same correction is said again only after this long.
   static const int _sayAgainMs = 6000;
 
   late final _coach = PoseCoach(widget.stance);
   final _voice = BuddyVoice();
-  final _clock = Stopwatch()..start();
-  MethodChannel? _channel;
-  bool _front = true;
   bool _aloud = Prefs.getBool(Prefs.poseVoice, true);
-
-  /// Why there is no picture: 'denied' or 'failed'.
-  String? _problem;
   PoseCue? _said;
   int _saidAt = 0;
 
   @override
-  void initState() {
-    super.initState();
-    ScreenWake.hold(_owner);
-  }
-
-  @override
   void dispose() {
-    _channel?.setMethodCallHandler(null);
     _voice.dispose();
-    ScreenWake.releaseOwner(_owner);
     super.dispose();
   }
 
-  void _created(int id) {
-    if (!mounted) return;
-    _channel = MethodChannel('${PoseCameraScreen.viewType}_$id')
-      ..setMethodCallHandler(_onCall);
-    // Asked for from here, so an answer cannot arrive before the handler.
-    _call('start', _front);
-  }
-
-  Future<void> _call(String method, bool front) async {
-    try {
-      await _channel?.invokeMethod<void>(method, {'front': front});
-    } catch (e) {
-      debugPrint('[pose] $method failed: $e');
-      if (mounted) setState(() => _problem = 'failed');
+  void _onBody(Body? body, int atMs) {
+    final (cue, reps, held) = (_coach.cue, _coach.reps, _coach.heldMs ~/ 1000);
+    _coach.add(body, atMs);
+    _say(atMs);
+    if (cue != _coach.cue ||
+        reps != _coach.reps ||
+        held != _coach.heldMs ~/ 1000) {
+      setState(() {});
     }
   }
 
-  Future<Object?> _onCall(MethodCall call) async {
-    if (!mounted) return null;
-    switch (call.method) {
-      case 'body':
-        final (cue, reps, held) =
-            (_coach.cue, _coach.reps, _coach.heldMs ~/ 1000);
-        _coach.add(bodyFrom(call.arguments), _clock.elapsedMilliseconds);
-        _say();
-        if (cue != _coach.cue ||
-            reps != _coach.reps ||
-            held != _coach.heldMs ~/ 1000) {
-          setState(() {});
-        }
-      case 'problem':
-        setState(() => _problem = '${call.arguments}');
-    }
-    return null;
-  }
-
-  void _say() {
+  void _say(int now) {
     if (!_aloud || _voice.state != VoiceState.idle) return;
     final cue = _coach.cue;
-    final now = _clock.elapsedMilliseconds;
     // Nobody in the picture, or simply between two repetitions: say nothing.
     if (cue == PoseCue.noBody || cue == PoseCue.ready) return;
     // "That's it" once each time they get there; a correction again if it
     // still holds.
-    if (cue == _said &&
-        (cue == PoseCue.good || now - _saidAt < _sayAgainMs)) {
+    if (cue == _said && (cue == PoseCue.good || now - _saidAt < _sayAgainMs)) {
       return;
     }
     _said = cue;
     _saidAt = now;
     final l = AppLocalizations.of(context);
     unawaited(_voice.speak(poseCueText(cue, l), l?.localeName ?? 'en'));
-  }
-
-  Widget _round(BuildContext c, IconData icon, String label, VoidCallback tap) {
-    final p = P.of(c);
-    return Pressable(
-      semanticLabel: label,
-      onTap: tap,
-      child: Container(
-        width: S.tap,
-        height: S.tap,
-        decoration: BoxDecoration(color: p.card, shape: BoxShape.circle),
-        child: Icon(icon, size: 20, color: p.ink),
-      ),
-    );
-  }
-
-  Widget _failed(BuildContext c, AppLocalizations? l) {
-    final denied = _problem == 'denied';
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(S.x5),
-        child: StatusCard(
-          denied
-              ? (l?.scanBarcodeNoAccessTitle ?? 'No camera access')
-              : (l?.scanBarcodeCameraFailedTitle ?? 'The camera did not start'),
-          denied
-              ? (l?.poseNoAccessBody ??
-                  'To check your position, allow the camera in Settings.')
-              : (l?.poseCameraFailedBody ??
-                  'Close other apps that use the camera, then try again.'),
-          fix: denied
-              ? (l?.activityLiveOpenSettings ?? 'Open Settings')
-              : (l?.homeTryAgain ?? 'Try again'),
-          icon: LucideIcons.cameraOff,
-          onFix: () async {
-            if (denied) {
-              Navigator.of(c).pop();
-              await Geolocator.openAppSettings();
-            } else {
-              // A new view asks for the camera again.
-              setState(() => _problem = null);
-            }
-          },
-        ),
-      ),
-    );
   }
 
   @override
@@ -312,94 +232,54 @@ class _PoseCameraScreenState extends State<PoseCameraScreen> {
     final held = widget.stance.held;
     final count = held ? _coach.heldMs ~/ 1000 : _coach.reps;
     final right = cue == PoseCue.good;
-    return Scaffold(
-      backgroundColor: p.bg,
-      body: Stack(fit: StackFit.expand, children: [
-        if (_problem != null)
-          _failed(c, l)
-        else if (poseCameraSupported)
-          UiKitView(
-            viewType: PoseCameraScreen.viewType,
-            onPlatformViewCreated: _created,
-          ),
-        SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(S.x4),
-            child: Column(children: [
-              Row(children: [
-                _round(c, LucideIcons.x, l?.scanBarcodeClose ?? 'Close',
-                    () => Navigator.of(c).pop()),
-                const Spacer(),
-                if (_problem == null) ...[
-                  _round(
-                      c,
-                      _aloud ? LucideIcons.volume2 : LucideIcons.volumeX,
-                      _aloud
-                          ? (l?.poseVoiceOff ?? 'Stop saying it aloud')
-                          : (l?.poseVoiceOn ?? 'Say it aloud'), () {
-                    setState(() => _aloud = !_aloud);
-                    Prefs.setBool(Prefs.poseVoice, _aloud);
-                    if (!_aloud) _voice.stop();
-                  }),
-                  const SizedBox(width: S.x2),
-                  _round(c, LucideIcons.switchCamera,
-                      l?.poseFlip ?? 'Switch camera', () {
-                    _front = !_front;
-                    _call('flip', _front);
-                  }),
-                ],
-              ]),
-              const Spacer(),
-              if (_problem == null)
-                Container(
-                  padding: const EdgeInsets.all(S.x4),
-                  decoration:
-                      BoxDecoration(color: p.card, borderRadius: R.rXl),
-                  child: Row(children: [
-                    BuddyStance(
-                        size: 72, stance: widget.stance, tone: buddyTone()),
-                    const SizedBox(width: S.x3),
-                    Expanded(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Semantics(
-                            liveRegion: true,
-                            child: Text(poseCueText(cue, l),
-                                style: F.t2.copyWith(
-                                    color: right ? p.on(C.green) : p.ink)),
-                          ),
-                          if (cue == PoseCue.noBody ||
-                              cue == PoseCue.notAllSeen)
-                            Text(
-                              widget.stance.sideOn
-                                  ? (l?.poseSideOn ??
-                                      'Stand the phone up and turn side-on to it')
-                                  : (l?.poseFacing ??
-                                      'Stand the phone up and face it'),
-                              style: F.cap.copyWith(color: p.ink3),
-                            ),
-                        ],
-                      ),
-                    ),
-                    if (count > 0) ...[
-                      const SizedBox(width: S.x3),
-                      Column(mainAxisSize: MainAxisSize.min, children: [
-                        Text('$count', style: F.t1.copyWith(color: p.ink)),
-                        Text(
-                            held
-                                ? (l?.poseSeconds ?? 'seconds')
-                                : (l?.poseReps ?? 'reps'),
-                            style: F.cap.copyWith(color: p.ink3)),
-                      ]),
-                    ],
-                  ]),
+    return PoseCameraFrame(
+      onBody: _onBody,
+      onAloud: (on) {
+        _aloud = on;
+        if (!on) _voice.stop();
+      },
+      right: right,
+      bottom: Container(
+        padding: const EdgeInsets.all(S.x4),
+        decoration: BoxDecoration(color: p.card, borderRadius: R.rXl),
+        child: Row(children: [
+          BuddyStance(size: 72, stance: widget.stance, tone: buddyTone()),
+          const SizedBox(width: S.x3),
+          Expanded(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Semantics(
+                  liveRegion: true,
+                  child: Text(poseCueText(cue, l),
+                      style: F.t2
+                          .copyWith(color: right ? p.on(C.green) : p.ink)),
                 ),
-            ]),
+                if (cue == PoseCue.noBody || cue == PoseCue.notAllSeen)
+                  Text(
+                    widget.stance.sideOn
+                        ? (l?.poseSideOn ??
+                            'Stand the phone up and turn side-on to it')
+                        : (l?.poseFacing ?? 'Stand the phone up and face it'),
+                    style: F.cap.copyWith(color: p.ink3),
+                  ),
+              ],
+            ),
           ),
-        ),
-      ]),
+          if (count > 0) ...[
+            const SizedBox(width: S.x3),
+            Column(mainAxisSize: MainAxisSize.min, children: [
+              Text('$count', style: F.t1.copyWith(color: p.ink)),
+              Text(
+                  held
+                      ? (l?.poseSeconds ?? 'seconds')
+                      : (l?.poseReps ?? 'reps'),
+                  style: F.cap.copyWith(color: p.ink3)),
+            ]),
+          ],
+        ]),
+      ),
     );
   }
 }

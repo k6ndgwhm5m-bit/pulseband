@@ -186,4 +186,18 @@ void main() {
     hold(_floor(.12), 500);
     expect(c.heldMs, held);
   });
+
+  test('a forward bend is read from the knees and the fold', () {
+    Body bend(JointAt shoulder, JointAt hip) => {
+          Joint.shoulderL: shoulder,
+          Joint.hipL: hip,
+          Joint.kneeL: const JointAt(.5, .68),
+          Joint.ankleL: const JointAt(.5, .85),
+        };
+    PoseCue at(JointAt s, JointAt h) => checkPose(Stance.forwardBend, bend(s, h));
+    expect(at(const JointAt(.5, .25), const JointAt(.5, .5)), PoseCue.goLower);
+    expect(at(const JointAt(.7, .65), const JointAt(.5, .5)), PoseCue.good);
+    expect(at(const JointAt(.6, .7), const JointAt(.35, .6)),
+        PoseCue.kneesStraight);
+  });
 }

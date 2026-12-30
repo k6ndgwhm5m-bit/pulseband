@@ -210,6 +210,9 @@ const _notComponents = {
   // Whole screens; the second needs the phone's camera (both pumped by
   // test/buddy_poses_test.dart).
   'BuddyPosesScreen', 'PoseCameraScreen',
+  // Whole screens round the same camera (pumped by test/body_tests_test.dart
+  // and test/buddy_poses_test.dart).
+  'BodyTestsScreen', 'BodyTestPage', 'BodyTestCameraScreen', 'PoseCameraFrame',
   // A whole screen (pumped by test/buddy_play_test.dart).
   'BuddyPlayScreen',
   // Owns the band's live stream while mounted; the card it draws, LiveHrCard,
