@@ -56,3 +56,16 @@ once, to put SideStore itself on the phone.
 
 For each release: upload the `.ipa` to a GitHub release whose tag does not start
 with `v`, then run `tool/make_update_source.py` and push `updates/source.json`.
+
+## Android
+
+1. Download `Pip.apk` (with the band) or `PipTrainer.apk` (only the buddy) on the phone, from the repository's **Releases** page. They need Android 8 or newer and a 64-bit phone.
+2. Open the file. Android asks once to allow installing apps from your browser; allow it, then press Install.
+
+You can also build them: **Actions → Android app → Run workflow**. Without your own signing key each build is signed with a throwaway one, so Android refuses to install it over an older one. Make a backup in the app before you remove the old one.
+
+## Pip Trainer on iPhone
+
+The same steps as in part 2, with `PipTrainer.ipa`. It installs next to Pip. A free Apple ID allows three sideloaded apps at a time, and each has to be renewed after 7 days.
+
+Chatting and talking need an AI model: choose one the first time you open the chat. The rest works without one.
