@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../skeleton/guide_plot.dart' show GuideDecoration;
 import '../ui2.dart';
 
 enum BandHeroState { ready, searching, connected, problem, bluetoothOff }
@@ -113,7 +114,7 @@ class _BandHeroState extends State<BandHero>
 }
 
 /// A soft light behind the band, and the rings.
-class _HeroPainter extends CustomPainter {
+class _HeroPainter extends CustomPainter implements GuideDecoration {
   final Animation<double> clock;
   final bool searching, moving;
   final Color glow, ring;
