@@ -155,10 +155,10 @@ class VoiceBridge(
             Log.w(TAG, "listening did not start", e)
             return problem("failed")
         }
-        wait(PATIENCE_MS)
+        silenceAfter(PATIENCE_MS)
     }
 
-    private fun wait(ms: Long) {
+    private fun silenceAfter(ms: Long) {
         main.removeCallbacks(silence)
         main.postDelayed(silence, ms)
     }
@@ -183,7 +183,7 @@ class VoiceBridge(
         override fun onPartialResults(results: Bundle?) {
             if (mine !== ears || !take(results)) return
             send("partial", mapOf("text" to heard))
-            wait(PAUSE_MS)
+            silenceAfter(PAUSE_MS)
         }
 
         override fun onResults(results: Bundle?) {
@@ -211,7 +211,7 @@ class VoiceBridge(
 
         override fun onEndOfSpeech() {
             // The last words are still being worked out.
-            if (mine === ears) wait(SETTLE_MS)
+            if (mine === ears) silenceAfter(SETTLE_MS)
         }
 
         override fun onReadyForSpeech(params: Bundle?) {}
