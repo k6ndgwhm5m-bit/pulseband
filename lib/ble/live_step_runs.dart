@@ -90,26 +90,18 @@ bool isGaitStepType(String? type) =>
 
 // ── GATE 2: the stream must actually be fast enough to count ────────────────
 //
-// OXWALK_VALIDATION §4, decimating the 100 Hz wrist set:
-//     100 Hz  MAPE 33.0%   50 Hz  33.6%   33 Hz  66.2%   25 Hz  90.8%
-// The cliff sits between 50 and 33 Hz, and native 25 Hz reads MAPE 91.9% with
-// NINE of 39 participants at exactly zero. The mechanism is that every constant
-// in `pedometer` except the interval bounds is expressed in SAMPLES, so
-// `window = 33` is 0.33 s at 100 Hz and 1.32 s at 25 Hz — wider than a whole
-// gait cycle.
+// The counter works in seconds, so it has to be told the rate the samples really
+// came at. Its error on the OxWalk wrist set then hardly moves with the rate:
+//     100 Hz  MAPE 16.7%   50 Hz  16.9%   25 Hz  17.3%
+// (An earlier counter worked in samples and lost most of the count below 50 Hz,
+// which is why the floor used to sit there.)
 //
-// 50 Hz is the floor because it is the last rate MEASURED to be indistinguishable
-// from 100 Hz (33.6% vs 33.0%); the next step down doubles the error. Anything
-// between them is unmeasured, so the floor sits on the last good measurement
-// rather than in the middle of the cliff.
+// 25 Hz is the floor because it is the slowest rate that was MEASURED. Under it
+// nothing is known, so nothing is counted.
 //
-// This must be MEASURED, never assumed: `kLiveSampleRateHz = 100.0` and
-// `_minuteSamples = 6000` rest on a `0x33` frame arrival rate that STEPS_ALGO §5
-// records as documented nowhere in this tree and impossible to recover from any
-// export (only historical `0x2f` records are archived; live frames are ephemeral
-// by design). If `0x33` runs slow, the shipped counter loses 60-90% of the count
-// silently.
-const double kMinLiveSampleRateHz = 50.0;
+// The rate must be MEASURED, never assumed: how fast a band sends its motion is
+// documented nowhere in this tree, and live frames are never stored.
+const double kMinLiveSampleRateHz = 25.0;
 
 /// A silence this long between two live frames is a stopped stream, not a
 /// stall inside a stream. The partial minute is closed at the gap (counted on
@@ -130,17 +122,46 @@ bool imu33IsLive(int? lastMs, int nowMs) =>
 ///
 /// Null when it cannot be measured (no span, no samples), which callers must
 /// treat as "do not count": an unmeasurable window is exactly the one this gate
-/// exists for. This also catches the gap `_magMin` cannot see — it concatenates
-/// frames with no gap detection, discarding `ImuFrame.idx` and comparing no
-/// inter-frame timestamps, so a dropped frame or a stalled link splices a hole
-/// out and the state machine reads it as contiguous. A hole big enough to matter
-/// drags the achieved rate under the floor and the window is refused; a hole too
-/// small to move the rate is too small to move the count.
+/// exists for. Holes in the stream pull this down; [liveSignalRateHz] tells a
+/// slow band from a fast one with holes in it.
 double? achievedSampleRateHz(int samples, int? startMs, int? endMs) {
   if (samples <= 0 || startMs == null || endMs == null || endMs <= startMs) {
     return null;
   }
   return samples * 1000 / (endMs - startMs);
+}
+
+/// How much of the silence before a frame of [samples] is a hole in the stream,
+/// not the wait for the frame itself. 0 for the ordinary unevenness of a link.
+int liveStallMs(int gapMs, int samples) {
+  final frameMs = samples * 10; // at 100 Hz, the fastest a band sends
+  return gapMs > 1500 && gapMs > 3 * frameMs ? gapMs - frameMs : 0;
+}
+
+/// The rate the band sampled at, which is what the counter must be told.
+///
+/// [stalledMs] is the part of the span that was silent ([liveStallMs]). A silent
+/// stretch is either lost signal, and then the band's rate is that of the rest,
+/// or signal that came late in one go, and then taking the silence out gives a
+/// rate no band sends: the plain rate over the span is the right one.
+///
+/// Near one of the usual rates it IS that rate, so the count on screen does not
+/// waver with the arrival times. Null when it cannot be measured.
+double? liveSignalRateHz(int samples, int? startMs, int? endMs,
+    {int stalledMs = 0}) {
+  final plain = achievedSampleRateHz(samples, startMs, endMs);
+  if (plain == null) return null;
+  var hz = plain;
+  if (stalledMs > 0 && plain < 90) {
+    final active =
+        achievedSampleRateHz(samples, startMs! + stalledMs, endMs) ?? plain;
+    if (active <= 110) hz = active;
+  }
+  if (hz >= 90) return 100;
+  for (final usual in const [50.0, 25.0]) {
+    if ((hz - usual).abs() <= usual * .08) return usual;
+  }
+  return hz;
 }
 
 /// One contiguous stretch of streamed signal in which the pedometer counted.

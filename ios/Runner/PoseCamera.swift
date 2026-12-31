@@ -38,8 +38,9 @@ private final class PreviewView: UIView {
 private final class PoseCameraView: NSObject, FlutterPlatformView,
   AVCaptureVideoDataOutputSampleBufferDelegate
 {
-  /// Pictures looked at per second. Enough to follow a squat, easy on the phone.
-  private static let rate = 12.0
+  /// Pictures looked at per second. Enough to follow a jump; a phone that cannot
+  /// keep up skips pictures rather than falling behind.
+  private static let rate = 20.0
 
   private static let joints: [(String, VNHumanBodyPoseObservation.JointName)] = [
     ("shoulderL", .leftShoulder), ("shoulderR", .rightShoulder),
@@ -58,6 +59,8 @@ private final class PoseCameraView: NSObject, FlutterPlatformView,
   private let queue = DispatchQueue(label: "pulseband.pose", qos: .userInitiated)
   private let request = VNDetectHumanBodyPoseRequest()
   private var last = 0.0
+  /// Where the person being followed was last seen, and when.
+  private var follow: (at: CGPoint, time: Double)?
   // Main thread only.
   /// The `RotationCoordinator`, kept alive here; its type needs iOS 17.
   private var level: AnyObject?
@@ -134,6 +137,7 @@ private final class PoseCameraView: NSObject, FlutterPlatformView,
     }
     queue.async { [weak self] in
       guard let self else { return }
+      self.follow = nil
       self.session.beginConfiguration()
       self.session.inputs.forEach { self.session.removeInput($0) }
       if self.session.canSetSessionPreset(.hd1280x720) {
@@ -219,9 +223,9 @@ private final class PoseCameraView: NSObject, FlutterPlatformView,
     try? VNImageRequestHandler(cvPixelBuffer: picture, orientation: .up)
       .perform([request])
 
-    // The person nearest the phone, when there is more than one.
-    var body: [String: [Double]]?
-    var tallest = 0.0
+    // With more than one person: the one followed so far, else the nearest.
+    if let seen = follow, now - seen.time > 1 { follow = nil }
+    var people: [(joints: [String: [Double]], centre: CGPoint, size: Double)] = []
     for person in request.results ?? [] {
       guard let points = try? person.recognizedPoints(.all) else { continue }
       var found: [String: [Double]] = [:]
@@ -236,12 +240,26 @@ private final class PoseCameraView: NSObject, FlutterPlatformView,
       guard let left = spots.map(\.x).min(), let right = spots.map(\.x).max(),
         let low = spots.map(\.y).min(), let high = spots.map(\.y).max()
       else { continue }
-      let size = Double(hypot(right - left, high - low))
-      if size > tallest {
-        tallest = size
-        body = found
+      people.append(
+        (
+          found, CGPoint(x: (left + right) / 2, y: (low + high) / 2),
+          Double(hypot(right - left, high - low))
+        ))
+    }
+    var chosen = people.max { $0.size < $1.size }
+    if let seen = follow?.at {
+      func away(_ p: CGPoint) -> Double { Double(hypot(p.x - seen.x, p.y - seen.y)) }
+      if let same = people.min(by: { away($0.centre) < away($1.centre) }),
+        away(same.centre) < 0.25
+      {
+        chosen = same
+      } else {
+        // Somebody else, and the one followed may be back in a moment.
+        chosen = nil
       }
     }
+    if let chosen { follow = (chosen.centre, now) }
+    let body = chosen?.joints
     // The picture's shape goes along, so the joints can be drawn over it.
     let sent: [String: Any]? = body.map { joints in
       var all: [String: Any] = joints

@@ -3029,7 +3029,8 @@ class AppState extends ChangeNotifier {
       if (_initDone != null) await _initDone;
       final since = DateTime.now().subtract(const Duration(days: 30));
       final logged = await LocalDb.exercisesLoggedSince(since.millisecondsSinceEpoch ~/ 1000);
-      final body = '${user?['sex'] ?? ''}'.toLowerCase() == 'f' ? 'female' : 'male';
+      final body =
+          workoutSex('${user?['sex'] ?? ''}') == 'female' ? 'female' : 'male';
       await ClipStore.instance.sync({
         for (final key in [...logged, ..._alsoClips])
           if (exerciseClips[key] case (final name, _)?) '$name-$body',
@@ -5191,19 +5192,24 @@ class AppState extends ChangeNotifier {
   /// day's total is current, and give a paused motion stream another go.
   void refreshBandSteps() {
     unawaited(bankLiveSteps());
-    _retryPausedStepStream(_kStepStreamRetryOpenMs);
+    _retryPausedStepStream(_kStepStreamRetryMs);
   }
 
   /// When the weak-link fallback was first seen holding back all-day counting.
   int? _stepStreamPausedMs;
-  static const int _kStepStreamRetryMs = 30 * 60 * 1000;
-  static const int _kStepStreamRetryOpenMs = 5 * 60 * 1000;
+  static const int _kStepStreamRetryMs = 5 * 60 * 1000;
+  static const int _kStepStreamRetryMaxMs = 30 * 60 * 1000;
+
+  /// The wait before the next try. Doubles while the link stays too weak, so a
+  /// band out of reach is not asked over and over, and starts again from the
+  /// shortest once a whole minute got through.
+  int _stepStreamWaitMs = _kStepStreamRetryMs;
 
   /// The engine drops the motion stream on a struggling link and never tries it
   /// again by itself, which would end the day's count at the first bad patch.
-  /// Try again once [afterMs] has passed; a link that is still too weak trips
-  /// the same detectors and waits another round.
-  void _retryPausedStepStream(int afterMs, {int? nowMs}) {
+  /// Try again once the wait ([atMostMs] at most) has passed; a link that is
+  /// still too weak trips the same detectors and waits another round.
+  void _retryPausedStepStream(int atMostMs, {int? nowMs}) {
     if (!engine.state.standardHrFallback || !_countsBandStepsAllDay) {
       _stepStreamPausedMs = null;
       return;
@@ -5212,8 +5218,10 @@ class AppState extends ChangeNotifier {
     final since = _stepStreamPausedMs ??= now;
     // A clock set back starts the wait over instead of extending it.
     if (now < since) _stepStreamPausedMs = now;
-    if (now - since < afterMs || !engine.isConnected) return;
+    final wait = math.min(_stepStreamWaitMs, atMostMs);
+    if (now - since < wait || !engine.isConnected) return;
     _stepStreamPausedMs = null;
+    _stepStreamWaitMs = math.min(_stepStreamWaitMs * 2, _kStepStreamRetryMaxMs);
     // Not from inside the engine's own state callback.
     scheduleMicrotask(
         () => unawaited(engine.clearRadioFallbackAndReconcile()));
@@ -5221,7 +5229,7 @@ class AppState extends ChangeNotifier {
 
   @visibleForTesting
   void debugRetryPausedStepStream(int nowMs) =>
-      _retryPausedStepStream(_kStepStreamRetryMs, nowMs: nowMs);
+      _retryPausedStepStream(_kStepStreamRetryMaxMs, nowMs: nowMs);
   void handleMemoryPressure() => _derive.handleMemoryPressure();
 
   /// A feature session (workout, breathing, ECG capture) is running — the
@@ -5393,11 +5401,12 @@ class AppState extends ChangeNotifier {
   /// walking first, so the total stood still and then jumped at each boundary,
   /// and a walk split across one could lose both short halves.
   List<double> _stepLead = const [];
+  double _stepLeadHz = kLiveSampleRateHz;
   int _stepLeadSteps = 0; // what [_stepLead] counts alone, already credited
   int? _partialStepsCache; // [_partialSteps] until [_magMin] changes
   static const int _stepLeadSamples = 2000; // 20 s, whole counter segments
   int? _imu33LastMs; // last decoded 0x33 frame; preferred while it is arriving
-  static const int _minuteSamples = 6000; // 60 s @ 100 Hz — calibration chunk
+  static const int _minuteSamples = 6000; // 60 s @ 100 Hz, longer if slower
   int _lastWalkMs = 0; // last time steps were accumulated
   int _lastProneMs = 0; // last time the wrist was in a flat/typing posture
   int _lastLiveUiNotifyMs = 0;
@@ -5503,8 +5512,8 @@ class AppState extends ChangeNotifier {
   }
 
   /// Record one completed pedometer chunk — [samples] of signal that finished
-  /// arriving at [endMs] (phone clock) and produced [rawSteps].
-  void _addGaitChunk(int endMs, int samples, int rawSteps) {
+  /// arriving at [endMs] (phone clock) at [hz] and produced [rawSteps].
+  void _addGaitChunk(int endMs, int samples, double hz, int rawSteps) {
     if (rawSteps <= 0 || samples <= 0) return;
     final endTs = _bandTsAt(endMs);
     final floorTs = _bandTsAt(_liveFirstIngestMs ?? endMs);
@@ -5514,27 +5523,38 @@ class AppState extends ChangeNotifier {
       endTs: endTs,
       // The chunk covers the time it SAMPLED, not the wall time it took to
       // dribble in over a flaky link — see live_step_runs.dart.
-      seconds: (samples / kLiveSampleRateHz).round(),
+      seconds: (samples / hz).round(),
       rawSteps: rawSteps,
       floorTs: floorTs,
     );
   }
 
   /// Steps the minute in [_magMin] adds to the ones before it.
-  int _partialSteps() => _partialStepsCache ??= _stepsAfterLead(_magMin);
+  int _partialSteps() => _partialStepsCache ??= _stepsAfterLead(
+      _magMin, _partialHz ?? _liveHz ?? kLiveSampleRateHz);
 
-  int _stepsAfterLead(List<double> signal) {
+  /// The rate of the minute still filling, null while it cannot be measured.
+  double? get _partialHz => liveSignalRateHz(
+      _magMin.length, _chunkStartMs, _liveLastIngestMs,
+      stalledMs: _chunkStallMs);
+
+  int _stepsAfterLead(List<double> signal, double hz) {
     if (signal.isEmpty) return 0;
-    if (!_walkCrosses(_stepLead, signal)) return ana.pedometer(signal);
+    if (hz != _stepLeadHz || !_walkCrosses(_stepLead, signal, hz)) {
+      return ana.pedometer(signal, sampleRateHz: hz);
+    }
     return math.max(
-        0, ana.pedometer([..._stepLead, ...signal]) - _stepLeadSteps);
+        0,
+        ana.pedometer([..._stepLead, ...signal], sampleRateHz: hz) -
+            _stepLeadSteps);
   }
 
   /// Whether the wrist was moving on both sides of the join. A walk that stops
   /// or starts right there is whole already, and counting across it would smear
   /// a step or two of it into the still minute.
-  static bool _walkCrosses(List<double> before, List<double> after) {
-    const second = 100;
+  static bool _walkCrosses(
+      List<double> before, List<double> after, double hz) {
+    final second = hz.round();
     if (before.length < second || after.length < second) return false;
     bool moving(List<double> mags, int from) {
       var sum = 0.0, squares = 0.0;
@@ -5550,9 +5570,11 @@ class AppState extends ChangeNotifier {
     return moving(before, before.length - second) && moving(after, 0);
   }
 
-  void _setStepLead(List<double> lead) {
+  void _setStepLead(List<double> lead, [double hz = kLiveSampleRateHz]) {
     _stepLead = lead;
-    _stepLeadSteps = lead.isEmpty ? 0 : ana.pedometer(lead);
+    _stepLeadHz = hz;
+    _stepLeadSteps =
+        lead.isEmpty ? 0 : ana.pedometer(lead, sampleRateHz: hz);
     _partialStepsCache = null;
   }
 
@@ -5566,17 +5588,11 @@ class AppState extends ChangeNotifier {
   /// it being raw.
   ///
   /// The still-filling partial minute is dropped once the stream has been
-  /// MEASURED below [kMinLiveSampleRateHz] — a count off a stream that slow is
-  /// 60-90% short, so it is absent rather than wrong.
-  ///
-  /// ponytail: the rate used here is the last COMPLETED chunk's, so the first
-  /// minute of a too-slow session can still show a live readout before the
-  /// first measurement lands. It is never banked (the commit path measures its
-  /// own chunk, below). Measure the partial too only if a rate that low is ever
-  /// seen on real hardware.
+  /// MEASURED below [kMinLiveSampleRateHz]: how well the counter does there is
+  /// not known, so the count is absent rather than a guess.
   int get _liveRaw {
     if (_magMin.isEmpty) return _committedRaw;
-    final hz = _liveHz;
+    final hz = _partialHz ?? _liveHz;
     if (hz != null && hz < kMinLiveSampleRateHz) return _committedRaw;
     return _committedRaw + _partialSteps();
   }
@@ -5716,14 +5732,14 @@ class AppState extends ChangeNotifier {
       // The minute still filling, held to the same measured-rate gate as a
       // finished one.
       final last = _liveLastIngestMs;
-      final hz = achievedSampleRateHz(_magMin.length, _chunkStartMs, last);
+      final hz = _partialHz;
       if (last != null && hz != null && hz >= kMinLiveSampleRateHz) {
         final end = _bandTsAt(last);
         final floor = _bandTsAt(_liveFirstIngestMs ?? last);
         if (end != null && floor != null) {
           live.addChunk(
             endTs: end,
-            seconds: (_magMin.length / kLiveSampleRateHz).round(),
+            seconds: (_magMin.length / hz).round(),
             rawSteps: _partialSteps(),
             floorTs: floor,
           );
@@ -5827,6 +5843,9 @@ class AppState extends ChangeNotifier {
   /// completes the chunk is exactly the wall time those samples took.
   int? _chunkStartMs;
 
+  /// How much of the current chunk's span was silent, see [liveStallMs].
+  int _chunkStallMs = 0;
+
   /// The partial minute was dropped because the stream stopped, so the next
   /// frame starts a fresh chunk clock at its own arrival: the previous frame's
   /// arrival is before the pause and would put the pause into the chunk's span.
@@ -5925,7 +5944,11 @@ class AppState extends ChangeNotifier {
       }
       if (_chunkStartMs == null) {
         _chunkStartMs = _chunkAfterGap ? nowMs : (_liveLastIngestMs ?? nowMs);
+        _chunkStallMs = 0;
         _chunkAfterGap = false;
+      }
+      if (lastIngest != null && _chunkStartMs! <= lastIngest) {
+        _chunkStallMs += liveStallMs(nowMs - lastIngest, mags.length);
       }
       // Append this frame's |a|(g) samples (gravity INCLUDED — AN-2554's
       // dynamic threshold rides the ~1 g baseline).
@@ -5971,8 +5994,10 @@ class AppState extends ChangeNotifier {
       _partialStepsCache = null;
       // GATE 2 — the MEASURED rate of the samples in this chunk, not
       // kLiveSampleRateHz. See achievedSampleRateHz / kMinLiveSampleRateHz.
-      final hz = achievedSampleRateHz(_minuteSamples, _chunkStartMs, nowMs);
+      final hz = liveSignalRateHz(_minuteSamples, _chunkStartMs, nowMs,
+          stalledMs: _chunkStallMs);
       _chunkStartMs = nowMs;
+      _chunkStallMs = 0;
       if (hz != null) {
         _liveHz = hz;
         if (!_liveHzLogged) {
@@ -5986,26 +6011,29 @@ class AppState extends ChangeNotifier {
         }
       }
       _liveTooSlow = hz == null || hz < kMinLiveSampleRateHz;
-      if (_liveTooSlow) {
+      if (hz == null || hz < kMinLiveSampleRateHz) {
         // ABSENT, never zero: nothing committed, nothing banked, no minute
         // handed to sessionCadenceSpm. `liveStepsAbsentReason` says why.
         _setStepLead(const []);
         continue;
       }
       final before = _committedRaw;
-      final minuteSteps = _stepsAfterLead(minute);
-      _setStepLead(minute.sublist(_minuteSamples - _stepLeadSamples));
+      _stepStreamWaitMs = _kStepStreamRetryMs;
+      final minuteSteps = _stepsAfterLead(minute, hz);
+      _setStepLead(minute.sublist(_minuteSamples - _stepLeadSamples), hz);
       _committedRaw += minuteSteps;
       if (_committedRaw > before) _lastWalkMs = nowMs;
       // A counting minute is a COVERED minute; a silent one is not, and does
       // not extend the run in progress. This is what keeps a 20-minute walk
       // inside a ten-hour connected session from claiming ten hours.
-      _addGaitChunk(nowMs, _minuteSamples, minuteSteps);
-      // A completed chunk is exactly 60 s, so its count is a steps-per-minute
-      // reading — session cadence is a summary of these, not a second decode.
+      _addGaitChunk(nowMs, _minuteSamples, hz, minuteSteps);
+      // Scaled to a steps-per-minute reading: a slower stream fills a longer
+      // chunk — session cadence is a summary of these, not a second decode.
       // Workout-scoped: gen4's R10 is live-only, so there is no 24/7 cadence.
       // Counted on its own, so steps walked just before it do not raise it.
-      _workoutController.addWorkoutMinuteSteps(ana.pedometer(minute));
+      _workoutController.addWorkoutMinuteSteps(
+          (ana.pedometer(minute, sampleRateHz: hz) * 60 * hz / _minuteSamples)
+              .round());
       committedThisTick = true;
     }
     // Checkpoint once a minute (only on an actual commit, not every frame) so
@@ -6039,12 +6067,12 @@ class AppState extends ChangeNotifier {
   /// already shown these steps, so dropping them would make the count fall.
   void _settlePartialMinute() {
     final last = _liveLastIngestMs;
-    final hz = achievedSampleRateHz(_magMin.length, _chunkStartMs, last);
+    final hz = _partialHz;
     if (last != null && hz != null && hz >= kMinLiveSampleRateHz) {
       final steps = _partialSteps();
       _committedRaw += steps;
       if (steps > 0) _lastWalkMs = last;
-      _addGaitChunk(last, _magMin.length, steps);
+      _addGaitChunk(last, _magMin.length, hz, steps);
     }
     _magMin.clear();
     _setStepLead(const []);
@@ -6107,16 +6135,13 @@ class AppState extends ChangeNotifier {
     // time says it arrived fast enough to count (GATE 2). The tail has its own
     // measurable span, so it is measured on its own rather than inheriting the
     // last chunk's rate.
-    final tailHz = achievedSampleRateHz(
-      _magMin.length,
-      _chunkStartMs,
-      _liveLastIngestMs,
-    );
+    final tailHz = _partialHz;
     if (_magMin.isNotEmpty &&
         _liveLastIngestMs != null &&
         tailHz != null &&
         tailHz >= kMinLiveSampleRateHz) {
-      _addGaitChunk(_liveLastIngestMs!, _magMin.length, _partialSteps());
+      _addGaitChunk(
+          _liveLastIngestMs!, _magMin.length, tailHz, _partialSteps());
     }
     final runs = _gaitRuns.runs;
     // Collected under this generation, not the one current now (see

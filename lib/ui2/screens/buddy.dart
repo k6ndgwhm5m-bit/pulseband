@@ -18,6 +18,7 @@ import '../guides/guide_runner.dart' show GuideRunner;
 import '../ui2.dart';
 import 'buddy_mascot.dart';
 import 'buddy_play.dart';
+import 'muscles.dart';
 import 'buddy_poses.dart' show BuddyPosesScreen;
 import 'coach.dart' show coachReady, kCoachAccent, openCoach;
 import 'home_screen.dart' show pad;
@@ -107,6 +108,8 @@ class _BuddyHubState extends State<BuddyHub> {
           l?.buddyPlay ?? 'Play',
           () => open(
               () => _push(c, const BuddyPlayScreen(), 'BuddyPlayScreen'))),
+      _way(c, LucideIcons.dumbbell, l?.muscleTitle ?? 'Muscles',
+          () => open(() => _push(c, const MusclesScreen(), 'MusclesScreen'))),
     ];
 
     return Scaffold(

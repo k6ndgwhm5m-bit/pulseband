@@ -100,7 +100,13 @@ void main() {
     await t.tap(find.byType(BuddyCompanion));
     await t.pumpAndSettle();
     expect(find.byType(BuddyHub), findsOneWidget);
-    for (final way in ['Chat', 'Poses', 'Play', 'Name and personality']) {
+    for (final way in [
+      'Chat',
+      'Poses',
+      'Play',
+      'Muscles',
+      'Name and personality'
+    ]) {
       expect(find.text(way), findsOneWidget, reason: way);
     }
     await t.tap(find.text('Play'));

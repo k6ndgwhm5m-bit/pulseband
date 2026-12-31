@@ -55,6 +55,12 @@ enum PoseCue {
   otherLeg,
   sitDown,
   keepGoing,
+  feetHidden,
+  turnSide;
+
+  /// Not enough of them in the picture for any verdict.
+  bool get unseen =>
+      this == noBody || this == notAllSeen || this == feetHidden;
 }
 
 /// Below this a joint counts as not seen.
@@ -110,18 +116,51 @@ const kHip = (Joint.hipL, Joint.hipR);
 const kKnee = (Joint.kneeL, Joint.kneeR);
 const kAnkle = (Joint.ankleL, Joint.ankleR);
 
-/// What this one picture says about [stance].
-PoseCue checkPose(Stance stance, Body? body) {
+/// Shoulder width against the length of the back, as seen: about .8 facing the
+/// phone and near 0 side-on. Null when either cannot be seen.
+double? _broad(Body b) {
+  final (sl, sr) = (b[Joint.shoulderL], b[Joint.shoulderR]);
+  final (hl, hr) = (b[Joint.hipL], b[Joint.hipR]);
+  if (sl == null || sr == null || hl == null || hr == null) return null;
+  final (s, h) = (_mid(sl, sr), _mid(hl, hr));
+  final back = math.sqrt(math.pow(s.x - h.x, 2) + math.pow(s.y - h.y, 2));
+  if (back <= 0) return null;
+  return math.sqrt(math.pow(sl.x - sr.x, 2) + math.pow(sl.y - sr.y, 2)) / back;
+}
+
+/// What is missing: only the feet, or more than that.
+PoseCue _missing(Body b) =>
+    bodySide(b, const [kShoulder, kHip]) != null &&
+            b[Joint.ankleL] == null &&
+            b[Joint.ankleR] == null
+        ? PoseCue.feetHidden
+        : PoseCue.notAllSeen;
+
+/// What this one picture says about [stance]. The cue before it, [was], keeps
+/// a few degrees in its favour, so a body right at a limit does not flicker
+/// between two cues.
+PoseCue checkPose(Stance stance, Body? body, {PoseCue? was}) {
   if (body == null) return PoseCue.noBody;
+  double keep(PoseCue c) => was == c ? 5 : 0;
+  // A knee bent towards the phone looks straight, so no verdict from there.
+  if (stance == Stance.squat ||
+      stance == Stance.lunge ||
+      stance == Stance.forwardBend) {
+    if ((_broad(body) ?? 0) > (was == PoseCue.turnSide ? .5 : .6)) {
+      return PoseCue.turnSide;
+    }
+  }
   switch (stance) {
     case Stance.squat:
       final s = bodySide(body, const [kShoulder, kHip, kKnee, kAnkle]);
-      if (s == null) return PoseCue.notAllSeen;
+      if (s == null) return _missing(body);
       final [shoulder, hip, knee, ankle] = s;
       final bend = jointAngle(hip, knee, ankle);
-      if (bend > 155) return PoseCue.ready;
-      if (bodyLean(hip, shoulder) > 50) return PoseCue.chestUp;
-      return bend > 110 ? PoseCue.goLower : PoseCue.good;
+      if (bend > 155 - keep(PoseCue.ready)) return PoseCue.ready;
+      if (bodyLean(hip, shoulder) > 50 - keep(PoseCue.chestUp)) return PoseCue.chestUp;
+      return bend > 110 - keep(PoseCue.goLower) + keep(PoseCue.good)
+          ? PoseCue.goLower
+          : PoseCue.good;
 
     case Stance.lunge:
       final (hl, kl, al) =
@@ -131,20 +170,26 @@ PoseCue checkPose(Stance stance, Body? body) {
       final s = bodySide(body, const [kShoulder, kHip]);
       if (hl == null || kl == null || al == null || //
           hr == null || kr == null || ar == null || s == null) {
-        return PoseCue.notAllSeen;
+        return _missing(body);
       }
       final left = jointAngle(hl, kl, al), right = jointAngle(hr, kr, ar);
-      if (math.min(left, right) > 150) return PoseCue.ready;
-      if (bodyLean(s[1], s[0]) > 25) return PoseCue.backUpright;
-      return math.max(left, right) > 125 ? PoseCue.goLower : PoseCue.good;
+      if (math.min(left, right) > 150 - keep(PoseCue.ready)) return PoseCue.ready;
+      if (bodyLean(s[1], s[0]) > 25 - keep(PoseCue.backUpright)) {
+        return PoseCue.backUpright;
+      }
+      return math.max(left, right) >
+              125 - keep(PoseCue.goLower) + keep(PoseCue.good)
+          ? PoseCue.goLower
+          : PoseCue.good;
 
     case Stance.pushUp:
     case Stance.plank:
       final s = bodySide(body, const [kShoulder, kHip, kAnkle]);
-      if (s == null) return PoseCue.notAllSeen;
+      if (s == null) return _missing(body);
       final [shoulder, hip, ankle] = s;
       if (bodyLean(ankle, shoulder) < 45) return PoseCue.getDown;
-      if (jointAngle(shoulder, hip, ankle) < 160) {
+      if (jointAngle(shoulder, hip, ankle) <
+          160 + keep(PoseCue.hipsUp) + keep(PoseCue.hipsDown)) {
         final t = (hip.x - ankle.x) / (shoulder.x - ankle.x);
         final line = ankle.y + (shoulder.y - ankle.y) * t;
         return hip.y > line ? PoseCue.hipsUp : PoseCue.hipsDown;
@@ -153,8 +198,10 @@ PoseCue checkPose(Stance stance, Body? body) {
       final arm = bodySide(body, const [kShoulder, kElbow, kWrist]);
       if (arm == null) return PoseCue.notAllSeen;
       final bend = jointAngle(arm[0], arm[1], arm[2]);
-      if (bend > 150) return PoseCue.ready;
-      return bend > 110 ? PoseCue.goLower : PoseCue.good;
+      if (bend > 150 - keep(PoseCue.ready)) return PoseCue.ready;
+      return bend > 110 - keep(PoseCue.goLower) + keep(PoseCue.good)
+          ? PoseCue.goLower
+          : PoseCue.good;
 
     case Stance.armsUp:
       var lowest = 180.0;
@@ -170,7 +217,9 @@ PoseCue checkPose(Stance stance, Body? body) {
         lowest = math.min(lowest, jointAngle(shoulder, elbow, wrist));
       }
       if (lowest < 110) return PoseCue.ready;
-      return lowest < 150 ? PoseCue.armsStraight : PoseCue.good;
+      return lowest < 150 + keep(PoseCue.armsStraight) - keep(PoseCue.good)
+          ? PoseCue.armsStraight
+          : PoseCue.good;
 
     case Stance.tree:
       final (sl, sr) = (body[Joint.shoulderL], body[Joint.shoulderR]);
@@ -178,21 +227,28 @@ PoseCue checkPose(Stance stance, Body? body) {
       final (al, ar) = (body[Joint.ankleL], body[Joint.ankleR]);
       if (sl == null || sr == null || hl == null || //
           hr == null || al == null || ar == null) {
-        return PoseCue.notAllSeen;
+        return _missing(body);
       }
       final hip = _mid(hl, hr);
       final leg = math.max(al.y, ar.y) - hip.y;
       if (leg <= 0) return PoseCue.notAllSeen;
       if ((al.y - ar.y).abs() < leg * .2) return PoseCue.liftFoot;
-      return bodyLean(hip, _mid(sl, sr)) > 12 ? PoseCue.standTall : PoseCue.good;
+      return bodyLean(hip, _mid(sl, sr)) >
+              12 - keep(PoseCue.standTall) / 2 + keep(PoseCue.good) / 2
+          ? PoseCue.standTall
+          : PoseCue.good;
 
     case Stance.forwardBend:
       final s = bodySide(body, const [kShoulder, kHip, kKnee, kAnkle]);
-      if (s == null) return PoseCue.notAllSeen;
+      if (s == null) return _missing(body);
       final [shoulder, hip, knee, ankle] = s;
-      if (jointAngle(hip, knee, ankle) < 155) return PoseCue.kneesStraight;
+      if (jointAngle(hip, knee, ankle) < 155 + keep(PoseCue.kneesStraight)) {
+        return PoseCue.kneesStraight;
+      }
       final fold = 180 - jointAngle(shoulder, hip, knee);
-      return fold < 60 ? PoseCue.goLower : PoseCue.good;
+      return fold < 60 + keep(PoseCue.goLower) - keep(PoseCue.good)
+          ? PoseCue.goLower
+          : PoseCue.good;
   }
 }
 
@@ -215,31 +271,45 @@ class PoseCoach {
   PoseCue _next = PoseCue.noBody;
   int _since = 0;
   int? _last;
+
+  /// A turning point has to be in this many pictures, and last this long, to
+  /// count. Shorter than [settleMs]: a brisk squat is at the bottom for a
+  /// moment only, and one odd picture still is not a repetition.
+  static const int _turnPictures = 2, _turnMs = 100;
   bool _deep = false;
+  int _same = 0;
 
   void add(Body? body, int atMs) {
-    final seen = checkPose(stance, body);
+    final seen = checkPose(stance, body, was: _next);
     if (seen != _next) {
       _next = seen;
       _since = atMs;
+      _same = 0;
     }
+    _same++;
     final last = _last;
     final gap = last == null ? 0 : atMs - last;
     _last = atMs;
     if (stance.held && cue == PoseCue.good && seen == PoseCue.good) {
       if (gap > 0 && gap <= _gapMs) heldMs += gap;
     }
-    if (atMs - _since < settleMs || cue == _next) return;
-    cue = _next;
-    if (stance.held) return;
-    if (cue == PoseCue.good) {
+    if (!stance.held) _count(atMs);
+    if (atMs - _since >= settleMs) cue = _next;
+  }
+
+  void _count(int atMs) {
+    final ms = atMs - _since;
+    if (_next == PoseCue.noBody) {
+      // They walked off half way through one.
+      if (ms >= settleMs) _deep = false;
+      return;
+    }
+    if (_same < _turnPictures || ms < _turnMs) return;
+    if (_next == PoseCue.good) {
       _deep = true;
-    } else if (_deep && (cue == PoseCue.ready || cue == PoseCue.armsUp)) {
+    } else if (_deep && (_next == PoseCue.ready || _next == PoseCue.armsUp)) {
       _deep = false;
       reps++;
-    } else if (cue == PoseCue.noBody) {
-      // They walked off half way through one.
-      _deep = false;
     }
   }
 }

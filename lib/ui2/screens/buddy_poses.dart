@@ -69,6 +69,9 @@ String poseCueText(PoseCue cue, AppLocalizations? l) => switch (cue) {
       PoseCue.otherLeg => l?.poseOtherLeg ?? 'Stand on the other leg',
       PoseCue.sitDown => l?.poseSitDown ?? 'Sit down to begin',
       PoseCue.keepGoing => l?.poseKeepGoing ?? 'Keep going',
+      PoseCue.feetHidden =>
+        l?.poseFeetHidden ?? 'Step back so I can see your feet',
+      PoseCue.turnSide => l?.poseTurnSide ?? 'Turn side-on to the phone',
     };
 
 class BuddyPosesScreen extends StatefulWidget {
@@ -200,12 +203,19 @@ class _PoseCameraScreenState extends State<PoseCameraScreen> {
   void _onBody(Body? body, int atMs) {
     final (cue, reps, held) = (_coach.cue, _coach.reps, _coach.heldMs ~/ 1000);
     _coach.add(body, atMs);
+    if (_coach.reps > reps) _sayCount();
     _say(atMs);
     if (cue != _coach.cue ||
         reps != _coach.reps ||
         held != _coach.heldMs ~/ 1000) {
       setState(() {});
     }
+  }
+
+  void _sayCount() {
+    if (!_aloud) return;
+    unawaited(_voice.speak('${_coach.reps}',
+        AppLocalizations.of(context)?.localeName ?? 'en'));
   }
 
   void _say(int now) {
@@ -256,7 +266,7 @@ class _PoseCameraScreenState extends State<PoseCameraScreen> {
                       style: F.t2
                           .copyWith(color: right ? p.on(C.green) : p.ink)),
                 ),
-                if (cue == PoseCue.noBody || cue == PoseCue.notAllSeen)
+                if (cue.unseen)
                   Text(
                     widget.stance.sideOn
                         ? (l?.poseSideOn ??

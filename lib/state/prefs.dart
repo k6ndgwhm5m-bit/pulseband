@@ -232,6 +232,15 @@ class Prefs {
   /// The buddy says its camera corrections out loud. Absent = on.
   static const String poseVoice = 'ui.pose_voice';
 
+  /// Best score of the buddy's running game; `_<seconds>` of the round follows.
+  static const String buddyRunBest = 'ui.buddy_run_best';
+
+  /// Off = that game sends nothing to jump over. Absent = on.
+  static const String buddyRunJumps = 'ui.buddy_run_jumps';
+
+  /// The body on the muscle page: 'female' or 'male'. Absent = not chosen.
+  static const String muscleBody = 'ui.muscle_body';
+
   /// Body test results as JSON; read and written by `BodyTestLog` only.
   static const String bodyTests = 'body_tests';
 

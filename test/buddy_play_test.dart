@@ -1,45 +1,38 @@
-// Playing with the buddy: every throw is caught in the end, the ball comes back
-// to be thrown again, and nothing keeps running once it lies still.
+// Buddy Run on screen: with taps from start to finish, and with the camera
+// only once somebody stands in the picture.
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:openstrap_edge/state/prefs.dart';
-import 'package:openstrap_edge/ui2/screens/buddy_mascot.dart';
 import 'package:openstrap_edge/ui2/screens/buddy_play.dart';
+import 'package:openstrap_edge/ui2/screens/pose_camera.dart';
 import 'package:openstrap_edge/ui2/ui2.dart';
+import 'package:openstrap_edge/voice/buddy_voice.dart';
 
-const _area = Size(358, 560);
-
-void _run(BuddyGame g, bool Function() until) {
-  for (var i = 0; i < 60 * 30 && !until(); i++) {
-    g.step(1 / 60);
-    expect(g.ball.dx, inInclusiveRange(BuddyGame.ballR, _area.width - BuddyGame.ballR));
-    expect(g.ball.dy, lessThanOrEqualTo(_area.height));
-    expect(g.buddyX, inInclusiveRange(BuddyGame.buddy / 2, _area.width - BuddyGame.buddy / 2));
-  }
-  expect(until(), isTrue, reason: '${g.phase} ${g.ball} ${g.v}');
-}
-
-Future<BuddyPlayScreenState> _show(WidgetTester t, {bool still = false}) async {
+Future<void> _pump(WidgetTester t, Widget home, {double text = 1}) async {
   t.view.physicalSize = const Size(390 * 3, 844 * 3);
   t.view.devicePixelRatio = 3;
   addTearDown(t.view.reset);
   await t.pumpWidget(MaterialApp(
-    theme: buildTheme(Brightness.light),
-    home: Builder(
-      builder: (c) => MediaQuery(
-        data: MediaQuery.of(c).copyWith(disableAnimations: still),
-        child: const BuddyPlayScreen(),
-      ),
-    ),
-  ));
+      theme: buildTheme(Brightness.light),
+      builder: (c, child) => MediaQuery(
+          data: MediaQuery.of(c).copyWith(textScaler: TextScaler.linear(text)),
+          child: child!),
+      home: home));
   await t.pump();
-  return t.state<BuddyPlayScreenState>(find.byType(BuddyPlayScreen));
 }
 
-Finder _ball() => find.byWidgetPredicate(
-    (w) => w is Semantics && w.properties.label == 'Throw the ball');
+/// Time passing in pictures of 50 ms.
+Future<void> _run(WidgetTester t, double seconds) async {
+  for (var i = 0; i < seconds * 20; i++) {
+    await t.pump(const Duration(milliseconds: 50));
+  }
+}
 
 void main() {
   setUp(() async {
@@ -47,123 +40,108 @@ void main() {
     await Prefs.reload();
   });
 
-  test('any throw is caught once, and the ball comes to rest', () {
-    for (final v in const [
-      Offset.zero,
-      Offset(-300, -900),
-      Offset(1900, 0),
-      Offset(-90000, -90000),
-      Offset(0, 1500),
-    ]) {
-      final g = BuddyGame()..layout(_area);
-      expect(g.grab(g.ball), isTrue);
-      g.drag(const Offset(300, 200));
-      expect(g.catches, 0);
-      g.release(v);
-      _run(g, () => g.phase == PlayPhase.caught);
-      expect(g.catches, 1);
-      expect(g.grab(g.ball), isFalse, reason: 'it is his for a moment');
-      _run(g, () => g.phase == PlayPhase.rest);
-      expect(g.catches, 1);
-      expect(g.moving, isFalse);
-      g.dispose();
+  testWidgets('taps play a whole round, and it can be played again',
+      (t) async {
+    await _pump(
+        t,
+        BuddyRunScreen(
+            camera: false, seconds: 12, random: math.Random(1)));
+    await _run(t, .2);
+    expect(find.textContaining('Get ready'), findsOneWidget);
+    await _run(t, 3.2);
+    // Every button at every moment: whatever comes is answered.
+    var presses = 0;
+    while (find.text('Nice run!').evaluate().isEmpty && presses++ < 60) {
+      for (final icon in [
+        LucideIcons.arrowUp,
+        LucideIcons.arrowDown,
+        LucideIcons.star
+      ]) {
+        final b = find.byIcon(icon);
+        if (b.evaluate().isNotEmpty) await t.tap(b, warnIfMissed: false);
+      }
+      await _run(t, .6);
     }
+    expect(find.text('Nice run!'), findsOneWidget);
+    expect(find.text('Score 0'), findsNothing);
+    // A best score is one you moved for.
+    expect(Prefs.getInt('${Prefs.buddyRunBest}_12', 0), 0);
+    await t.tap(find.text('Play again'));
+    await _run(t, .3);
+    expect(find.textContaining('Get ready'), findsOneWidget);
+    expect(t.takeException(), isNull);
+    await t.pumpWidget(const SizedBox());
   });
 
-  test('a touch beside the ball does not take it; one in the air can be caught',
-      () {
-    final g = BuddyGame()..layout(_area);
-    expect(g.grab(const Offset(20, 20)), isFalse);
-    g.toss();
+  testWidgets('without jumping there is no jump button; large text fits',
+      (t) async {
+    await _pump(
+        t, const BuddyRunScreen(camera: false, jumps: false),
+        text: 2);
+    await _run(t, 4);
+    expect(find.byIcon(LucideIcons.arrowUp), findsNothing);
+    expect(find.byIcon(LucideIcons.arrowDown), findsOneWidget);
+    expect(t.takeException(), isNull);
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('no camera on Android; the choice of jumping is kept',
+      (t) async {
+    await _pump(t, const BuddyPlayScreen());
+    expect(find.text('Start'), findsNothing);
+    await t.tap(find.text('No jumping'));
+    await t.pump();
+    expect(Prefs.getBool(Prefs.buddyRunJumps, true), isFalse);
+    await t.tap(find.text('2 min'));
+    await t.pump();
+    final play = find.text('Play with taps');
+    await t.ensureVisible(play);
+    await t.tap(play);
+    await _run(t, 1);
+    final game = t.widget<BuddyRunScreen>(find.byType(BuddyRunScreen));
+    expect((game.camera, game.seconds, game.jumps), (false, 120, false));
+    expect(t.takeException(), isNull);
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('with the camera it waits for somebody to stand there',
+      (t) async {
+    const codec = StandardMethodCodec();
+    var id = -1;
+    final m = t.binding.defaultBinaryMessenger;
+    m.setMockMethodCallHandler(SystemChannels.platform_views, (call) async {
+      if (call.method == 'create') {
+        id = (call.arguments as Map)['id'] as int;
+        m.setMockMethodCallHandler(
+            MethodChannel('${kPoseCameraView}_$id'), (_) async => null);
+      }
+      return null;
+    });
+    m.setMockMethodCallHandler(BuddyVoice.channel, (_) async => null);
+    addTearDown(() {
+      m.setMockMethodCallHandler(SystemChannels.platform_views, null);
+      m.setMockMethodCallHandler(BuddyVoice.channel, null);
+    });
+    await _pump(t, const BuddyRunScreen(camera: true));
+    await _run(t, 1);
+    expect(find.textContaining('Step back'), findsOneWidget);
+    // The camera's pictures come on a real clock.
     for (var i = 0; i < 10; i++) {
-      g.step(1 / 60);
+      await m.handlePlatformMessage(
+          '${kPoseCameraView}_$id',
+          codec.encodeMethodCall(const MethodCall('body', {
+            'shoulderL': [.4, .3, .9],
+            'shoulderR': [.6, .3, .9],
+            'hipL': [.45, .55, .9],
+            'hipR': [.55, .55, .9],
+          })),
+          (_) {});
+      await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 100)));
+      await t.pump(const Duration(milliseconds: 50));
     }
-    expect(g.grab(g.ball), isTrue);
-    expect(g.catches, 0);
-    g.dispose();
-  });
-
-  testWidgets('a flick: he looks, catches and jumps, then all is still',
-      (t) async {
-    final s = await _show(t);
-    expect(find.text('0'), findsOneWidget);
-    expect(s.moving, isFalse);
-    await t.flingFrom(t.getCenter(_ball()), const Offset(-120, -160), 900);
-    await t.pump();
-    expect(s.moving, isTrue);
-    final mascot = t.state<BuddyMascotState>(find.byType(BuddyMascot));
-    for (var i = 0; i < 1200 && s.game.catches == 0; i++) {
-      await t.pump(const Duration(milliseconds: 16));
-    }
-    await t.pump();
-    expect(find.text('1'), findsOneWidget);
-    expect(mascot.life.move, BuddyMove.jump);
-    for (var i = 0; i < 1200 && s.moving; i++) {
-      await t.pump(const Duration(milliseconds: 16));
-    }
-    expect(s.moving, isFalse);
+    expect(find.textContaining('Get ready'), findsOneWidget);
     expect(t.takeException(), isNull);
     await t.pumpWidget(const SizedBox());
-  });
-
-  testWidgets('a tap on the ball throws it', (t) async {
-    final s = await _show(t);
-    await t.tap(_ball());
-    await t.pump();
-    expect(s.game.phase, PlayPhase.thrown);
-    expect(s.game.v.dy, lessThan(-500));
-    await t.pumpWidget(const SizedBox());
-  });
-
-  testWidgets('a screen reader can throw it too', (t) async {
-    final handle = t.ensureSemantics();
-    final s = await _show(t);
-    t.semantics.tap(find.semantics.byLabel('Throw the ball'));
-    await t.pump();
-    expect(s.game.phase, PlayPhase.thrown);
-    await t.pumpWidget(const SizedBox());
-    handle.dispose();
-  });
-
-  testWidgets('leaving without having played is clean', (t) async {
-    await _show(t);
-    await t.pumpWidget(const SizedBox());
-    expect(t.takeException(), isNull);
-  });
-
-  testWidgets('reduced motion: caught at once, with nothing running',
-      (t) async {
-    final s = await _show(t, still: true);
-    await t.tap(_ball());
-    await t.pump();
-    expect(s.game.catches, 1);
-    expect(s.moving, isFalse);
-    expect(find.text('1'), findsOneWidget);
-  });
-
-  testWidgets('stroking him gives hearts, once per touch', (t) async {
-    await t.pumpWidget(MaterialApp(
-      theme: buildTheme(Brightness.light),
-      home: const Center(child: BuddyMascot(size: 132, semanticLabel: 'Buddy')),
-    ));
-    await t.pump(const Duration(seconds: 2));
-    final s = t.state<BuddyMascotState>(find.byType(BuddyMascot));
-    final g = await t.startGesture(t.getCenter(find.byType(BuddyMascot)));
-    await g.moveBy(const Offset(30, 0));
-    expect(s.life.move, isNot(BuddyMove.love));
-    for (var i = 0; i < 3; i++) {
-      await g.moveBy(const Offset(-50, 0));
-      await g.moveBy(const Offset(50, 0));
-    }
-    expect(s.life.move, BuddyMove.love);
-    await g.up();
-    await t.pump(const Duration(seconds: 2));
-    final down = await t.startGesture(t.getCenter(find.byType(BuddyMascot)));
-    for (var i = 0; i < 6; i++) {
-      await down.moveBy(const Offset(0, 60));
-    }
-    expect(s.life.move, isNot(BuddyMove.love), reason: 'that is a scroll');
-    await down.up();
-    await t.pumpWidget(const SizedBox());
-  });
+  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 }

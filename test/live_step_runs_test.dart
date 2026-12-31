@@ -328,18 +328,62 @@ void main() {
       expect(achievedSampleRateHz(6000, 100, 50), isNull);
     });
 
-    test('a 25 Hz stream banks NOTHING even though the signal counts', () async {
+    test('the band\'s own rate is told apart from holes in the stream', () {
+      double? rate(int samples, int spanMs, [int stalledMs = 0]) =>
+          liveSignalRateHz(samples, 1000, 1000 + spanMs, stalledMs: stalledMs);
+      expect(rate(6000, 61000), 100);
+      expect(rate(6000, 119000), 50);
+      expect(rate(6000, 85000), closeTo(70.6, .1));
+      // 60 s of signal with 40 s missing: still a 100 Hz band.
+      expect(rate(6000, 100000, 40000), 100);
+      // A 50 Hz band whose signal comes in clumps: nothing was missing.
+      expect(rate(3000, 60000, 45000), 50);
+      expect(rate(6000, 0), isNull);
+      expect(liveStallMs(1200, 10), 0);
+      expect(liveStallMs(5000, 10), 4900);
+      expect(liveStallMs(2000, 100), 0, reason: 'a whole second per frame');
+    });
+
+    test('a slower band counts the same walk', () async {
+      for (final hz in [25, 50]) {
+        final app = AppState.forTesting();
+        addTearDown(app.dispose);
+        for (var f = 0; f < 120 * hz / 10; f++) {
+          app.debugFeedLiveAccel([
+            for (var i = 0; i < 10; i++)
+              1 + .45 * math.sin(2 * math.pi * 2 * (f * 10 + i) / hz),
+          ], atMs: 1786800000000 + f * 10000 ~/ hz);
+        }
+        // Two minutes at two steps a second.
+        expect(app.liveStrapRawSteps, closeTo(240, 12), reason: '$hz Hz');
+        expect(app.liveStepsAbsentReason, isNull);
+      }
+    });
+
+    test('holes in the stream do not cost the minute around them', () async {
+      final app = AppState.forTesting();
+      addTearDown(app.dispose);
+      // 12 s of walking, 9 s lost, ten times: 120 s of signal over 210 s, which
+      // the plain rate (57 Hz) reads as a slow band.
+      var ms = 1786800000000;
+      for (var f = 0; f < 1200; f++) {
+        app.debugFeedLiveAccel(_walkFrame(f, 10), atMs: ms);
+        ms += f % 120 == 119 ? 9100 : 100;
+      }
+      expect(app.liveStrapRawSteps, closeTo(240, 12));
+    });
+
+    test('a stream under the floor banks NOTHING even though the signal counts',
+        () async {
       final app = AppState.forTesting();
       addTearDown(app.dispose);
       const recTs = 1786800000;
-      // Identical frames to the walk above, delivered at 400 ms instead of
-      // 100 ms: 6000 samples over 240 s = 25 Hz. OxWalk §4 measures MAPE 90.8%
-      // there, with nine of 39 participants reading exactly zero.
+      // The frames of the walk above, one a second: 10 Hz.
       for (var f = 0; f < 600; f++) {
         app.debugFeedLiveAccel(
           _walkFrame(f, 10),
           recTs: recTs,
-          atMs: recTs * 1000 + f * 400,
+          atMs: recTs * 1000 + f * 1000,
         );
       }
       expect(app.liveStepsAbsentReason, contains('too slowly'));

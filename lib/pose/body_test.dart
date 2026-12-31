@@ -169,7 +169,7 @@ class BodyTestRun {
     if (phase == TestPhase.done) return;
     _now = atMs;
     final read = _read(body);
-    final seen = read.cue != PoseCue.noBody && read.cue != PoseCue.notAllSeen;
+    final seen = !read.cue.unseen;
     if (seen) _lastSeen = atMs;
     _settle(read.cue, atMs);
     switch (phase) {

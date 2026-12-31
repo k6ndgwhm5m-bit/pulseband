@@ -213,8 +213,12 @@ const _notComponents = {
   // Whole screens round the same camera (pumped by test/body_tests_test.dart
   // and test/buddy_poses_test.dart).
   'BodyTestsScreen', 'BodyTestPage', 'BodyTestCameraScreen', 'PoseCameraFrame',
-  // A whole screen (pumped by test/buddy_play_test.dart).
-  'BuddyPlayScreen',
+  // Whole screens; the second runs on a ticker (pumped by
+  // test/buddy_play_test.dart).
+  'BuddyPlayScreen', 'BuddyRunScreen',
+  // A whole screen, and the drawn body that fills it (pumped by
+  // test/muscles_test.dart).
+  'MusclesScreen', 'BodyFigure',
   // Owns the band's live stream while mounted; the card it draws, LiveHrCard,
   // is in the gallery (pumped by test/today_live_hr_test.dart).
   'TodayLiveHr',

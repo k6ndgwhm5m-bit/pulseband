@@ -200,4 +200,53 @@ void main() {
     expect(at(const JointAt(.6, .7), const JointAt(.35, .6)),
         PoseCue.kneesStraight);
   });
+
+  test('brisk repetitions count, one odd picture does not', () {
+    final c = PoseCoach(Stance.squat);
+    var at = 0;
+    void show(Body b, int pictures) {
+      for (var i = 0; i < pictures; i++, at += 50) {
+        c.add(b, at);
+      }
+    }
+
+    show(_squat(175), 10);
+    for (var i = 0; i < 5; i++) {
+      show(_squat(130), 2);
+      show(_squat(95), 4); // 200 ms at the bottom
+      show(_squat(130), 2);
+      show(_squat(175), 4);
+    }
+    expect(c.reps, 5);
+    show(_squat(95), 1);
+    show(_squat(175), 10);
+    expect(c.reps, 5);
+  });
+
+  test('a body right at a limit keeps its cue', () {
+    expect(checkPose(Stance.squat, _squat(112)), PoseCue.goLower);
+    expect(checkPose(Stance.squat, _squat(112), was: PoseCue.good),
+        PoseCue.good);
+    expect(checkPose(Stance.squat, _squat(118), was: PoseCue.good),
+        PoseCue.goLower);
+  });
+
+  test('it says what is missing: the feet, or being side-on', () {
+    final noFeet = _squat(100)
+      ..remove(Joint.ankleL)
+      ..remove(Joint.ankleR);
+    expect(checkPose(Stance.squat, noFeet), PoseCue.feetHidden);
+    expect(checkPose(Stance.squat, {...noFeet}..remove(Joint.hipL)..remove(Joint.hipR)),
+        PoseCue.notAllSeen);
+    final facing = _squat(100);
+    for (final (j, dx) in [
+      (Joint.shoulderL, -.1),
+      (Joint.shoulderR, .1),
+      (Joint.hipL, -.06),
+      (Joint.hipR, .06),
+    ]) {
+      facing[j] = JointAt(facing[j]!.x + dx, facing[j]!.y);
+    }
+    expect(checkPose(Stance.squat, facing), PoseCue.turnSide);
+  });
 }

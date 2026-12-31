@@ -140,11 +140,11 @@ void main() {
   test('a slow partial is still refused at a gap', () async {
     final app = AppState.forTesting();
     addTearDown(app.dispose);
-    // 25 Hz: 10 samples every 400 ms.
+    // 10 Hz: 10 samples every second.
     for (var i = 0; i < 100; i++) {
-      app.debugFeedLiveAccel(_walkFrame(i, 10), atMs: _startMs + i * 400);
+      app.debugFeedLiveAccel(_walkFrame(i, 10), atMs: _startMs + i * 1000);
     }
-    _feed(app, _startMs + 100 * 400 + 60000, 1);
+    _feed(app, _startMs + 100 * 1000 + 60000, 1);
     expect(app.liveStrapRawSteps, lessThan(10));
   });
 

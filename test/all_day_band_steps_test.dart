@@ -47,17 +47,28 @@ void main() {
     expect(rig.app.debugLiveOwners.passiveStrapSteps, isFalse);
   });
 
-  test('a paused motion stream is tried again after half an hour', () async {
+  test('a paused motion stream is tried again soon, then less often', () async {
     final rig = LiveRig(band: BandProfile.gen4);
     addTearDown(rig.dispose);
     rig.app.bandStepsAllDay = true;
     rig.engine.state.standardHrFallback = true;
     const minute = 60 * 1000;
     rig.app.debugRetryPausedStepStream(1000 * minute);
-    rig.app.debugRetryPausedStepStream(1029 * minute);
+    rig.app.debugRetryPausedStepStream(1004 * minute);
     await pumpEventQueue();
     expect(rig.engine.state.standardHrFallback, isTrue);
-    rig.app.debugRetryPausedStepStream(1030 * minute);
+    rig.app.debugRetryPausedStepStream(1005 * minute);
+    await pumpEventQueue();
+    await rig.settle();
+    expect(rig.engine.state.standardHrFallback, isFalse);
+
+    // Still too weak: the next wait is twice as long.
+    rig.engine.state.standardHrFallback = true;
+    rig.app.debugRetryPausedStepStream(1006 * minute);
+    rig.app.debugRetryPausedStepStream(1015 * minute);
+    await pumpEventQueue();
+    expect(rig.engine.state.standardHrFallback, isTrue);
+    rig.app.debugRetryPausedStepStream(1016 * minute);
     await pumpEventQueue();
     await rig.settle();
     expect(rig.engine.state.standardHrFallback, isFalse);

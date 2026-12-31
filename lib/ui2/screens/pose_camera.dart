@@ -15,6 +15,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../gps/screen_wake.dart';
 import '../../l10n/app_localizations.dart';
 import '../../pose/pose_check.dart';
+import '../../pose/steady_body.dart';
 import '../../state/prefs.dart';
 import '../skeleton/guide_plot.dart' show GuideDecoration;
 import '../ui2.dart';
@@ -63,6 +64,7 @@ class PoseCameraFrame extends StatefulWidget {
 class _PoseCameraFrameState extends State<PoseCameraFrame> {
   final _clock = Stopwatch()..start();
   final _seen = ValueNotifier<SeenBody?>(null);
+  final _steady = SteadyBody();
   MethodChannel? _channel;
   bool _front = true;
   bool _aloud = Prefs.getBool(Prefs.poseVoice, true);
@@ -106,12 +108,13 @@ class _PoseCameraFrameState extends State<PoseCameraFrame> {
     switch (call.method) {
       case 'body':
         final raw = call.arguments;
-        final body = bodyFrom(raw);
+        final at = _clock.elapsedMilliseconds;
+        final body = _steady.add(bodyFrom(raw), at);
         final shape = raw is Map ? raw['shape'] : null;
         _seen.value = SeenBody(
             body, shape is num && shape > 0 ? shape.toDouble() : null,
             mirrored: _front);
-        widget.onBody(body, _clock.elapsedMilliseconds);
+        widget.onBody(body, at);
       case 'problem':
         _seen.value = null;
         setState(() => _problem = '${call.arguments}');
@@ -215,6 +218,7 @@ class _PoseCameraFrameState extends State<PoseCameraFrame> {
                       l?.poseFlip ?? 'Switch camera', () {
                     _front = !_front;
                     _seen.value = null;
+                    _steady.reset();
                     _call('flip', _front);
                   }),
                 ],

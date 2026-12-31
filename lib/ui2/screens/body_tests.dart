@@ -358,7 +358,7 @@ class _BodyTestCameraScreenState extends State<BodyTestCameraScreen> {
       return;
     }
     // Before the start only what keeps the test from starting is said.
-    if (r.phase == TestPhase.find && cue != PoseCue.notAllSeen) return;
+    if (r.phase == TestPhase.find && !cue.unseen) return;
     if (cue == _said && (cue == PoseCue.good || atMs - _saidAt < _sayAgainMs)) {
       return;
     }
@@ -439,7 +439,7 @@ class _BodyTestCameraScreenState extends State<BodyTestCameraScreen> {
     final counting = r.phase == TestPhase.count;
     final going = r.phase == TestPhase.go;
     final left = r.secondsLeft;
-    final lost = r.cue == PoseCue.noBody || r.cue == PoseCue.notAllSeen;
+    final lost = r.cue.unseen;
     return Column(mainAxisSize: MainAxisSize.min, children: [
       Row(children: [
         BuddyStance(size: 72, stance: t.shown, tone: buddyTone()),
