@@ -749,7 +749,7 @@ Future<void> disconnectHeadless(
 /// Stale-sync notification body. Shared with the l10n test so a wording
 /// change here is caught if the translation matcher stops recognising it.
 String staleSyncBody(int hours) =>
-    'No new data for about $hours hours. Open Pulseband to '
+    'No new data for about $hours hours. Open Pip to '
     'reconnect — background sync may have stalled.';
 
 /// [allowPermissionPrompt] defaults to `false` because this function's

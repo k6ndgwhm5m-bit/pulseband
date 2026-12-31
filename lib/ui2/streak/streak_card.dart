@@ -349,7 +349,7 @@ class _Content extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            _txt('Pulseband', 34, FontWeight.w700),
+            _txt('Pip', 34, FontWeight.w700),
             _sub('openstrap.org', 32),
           ],
         ),

@@ -88,11 +88,11 @@ jobs:
           cd build/ios/iphoneos
           mkdir -p Payload
           cp -R Runner.app Payload/Runner.app
-          zip -qr -y "$GITHUB_WORKSPACE/Pulseband.ipa" Payload
+          zip -qr -y "$GITHUB_WORKSPACE/Pip.ipa" Payload
 
       - uses: actions/upload-artifact@v4
         with:
           name: pulseband-iphone
-          path: Pulseband.ipa
+          path: Pip.ipa
           if-no-files-found: error
           retention-days: 14

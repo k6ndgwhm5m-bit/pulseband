@@ -160,10 +160,10 @@ List<AiReminderSlot> aiReminderPlan(
       id: NotificationService.idJournalLog,
       title: 'About your bedtime — log your day',
       body: scores
-          ? 'A minute of notes tonight teaches Pulseband what actually moves '
+          ? 'A minute of notes tonight teaches Pip what actually moves '
               'your recovery.'
           // Patterns, not causes: the journal findings are associations.
-          : 'A minute of notes tonight helps Pulseband spot patterns in your '
+          : 'A minute of notes tonight helps Pip spot patterns in your '
               'vitals.',
       route: kRouteJournalCompose,
       hour: m ~/ 60,

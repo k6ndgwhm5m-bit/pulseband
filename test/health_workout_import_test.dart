@@ -98,7 +98,7 @@ void main() {
       // The export rewrites them under a new uuid each pass; importing them
       // would duplicate every band session in History.
       final rows = workoutsFrom([
-        _w(uuid: 'ios', source: 'Pulseband', sourceId: 'wtf.openstrap.x'),
+        _w(uuid: 'ios', source: 'Pip', sourceId: 'wtf.openstrap.x'),
         _w(uuid: 'android', source: 'wtf.openstrap.x', sourceId: ''),
         _w(uuid: 'strava'),
       ], ownApp: 'wtf.openstrap.x');

@@ -244,7 +244,7 @@ class _MoreSettingsState extends State<MoreSettings>
     if (lock.enabled) {
       if (!await lock.disable()) msg = l?.settingsAppLockSaveFailed;
     } else {
-      switch (await lock.enable(l?.appLockReason ?? 'Unlock Pulseband')) {
+      switch (await lock.enable(l?.appLockReason ?? 'Unlock Pip')) {
         case AppLockChange.unsupported:
           msg = l?.settingsAppLockUnavailable ??
               'Set a screen lock on this phone first.';
@@ -924,7 +924,7 @@ Future<void> _confirmReset(BuildContext c, AppState app) async {
     messenger.showSnackBar(SnackBar(
       content: Text(l?.settingsResetChatGptWarning ??
           'App data deleted, but the ChatGPT sign-in may not be fully removed. '
-              'Disconnect Pulseband in ChatGPT settings to make sure its access is revoked. '
+              'Disconnect Pip in ChatGPT settings to make sure its access is revoked. '
               'Deleting everything again only retries removing what is left on this device.'),
     ));
   }
@@ -2825,7 +2825,7 @@ class _AutomationSettingsState extends State<AutomationSettings> {
                                         'Without both, nothing happens.')
                                 : (l?.settingsBuzzFromShortcutIosSteps ??
                                     'In the Shortcuts app, add the “Buzz Band” action. '
-                                        'It buzzes only while Pulseband is connected to the '
+                                        'It buzzes only while Pip is connected to the '
                                         'band.'),
                             style: F.body.copyWith(color: p.ink2, height: 1.4),
                           ),

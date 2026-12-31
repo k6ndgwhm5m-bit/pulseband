@@ -54,7 +54,7 @@ void main() {
     final t = await _text(_data());
     expect(t, contains('Health summary Last 90 days'));
     expect(t, contains('Generated 21 Nov 2026, 18:30'));
-    expect(t, contains('by Pulseband 0.14.0 (86)'));
+    expect(t, contains('by Pip 0.14.0 (86)'));
     expect(t, contains('From: 24 Aug 2026'));
     expect(t, contains('To: 21 Nov 2026'));
     expect(t, contains('Band: WHOOP 5'));

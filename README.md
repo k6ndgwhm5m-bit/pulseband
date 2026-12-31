@@ -1,4 +1,4 @@
-# Pulseband
+# Pip
 
 A personal iPhone app for a WHOOP 4.0 band that works without a membership. Data stays on the phone.
 

@@ -528,7 +528,6 @@ abstract final class BuddyInk {
   static const Color friendlyLo = Color(0xFF7C4DEB);
   static const Color calmHi = Color(0xFF7FE3D6);
   static const Color calmLo = Color(0xFF1F9E98);
-  static const Color calmLid = Color(0xFF5CC9BE);
   static const Color toughHi = Color(0xFFFFB067);
   static const Color toughLo = Color(0xFFE8562F);
   static const Color ink = Color(0xFF1B1630);

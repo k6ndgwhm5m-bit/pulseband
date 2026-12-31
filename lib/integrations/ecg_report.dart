@@ -419,7 +419,7 @@ Future<Uint8List> renderEcgReport(EcgReportData d, {bool compress = true}) {
         title: 'ECG reading',
         subtitle: 'Single-channel wrist ECG, ${r.durationS} s',
         generated: 'Generated ${reportDate(d.generated)}, ${clock(d.generated)}'
-            '${x.appVersion == null ? '' : '  |  by Pulseband ${x.appVersion}'}',
+            '${x.appVersion == null ? '' : '  |  by Pip ${x.appVersion}'}',
       ),
       pw.SizedBox(height: 10),
       // Person, recording, device.

@@ -185,140 +185,140 @@
         }
       }
     },
-    "Ask Pulseband for today's recovery.": {
+    "Ask Pip for today's recovery.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Frag Pulseband nach deiner heutigen Erholung."
+            "value": "Frag Pip nach deiner heutigen Erholung."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pregunta a Pulseband por tu recuperación de hoy."
+            "value": "Pregunta a Pip por tu recuperación de hoy."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demandez à Pulseband votre récupération du jour."
+            "value": "Demandez à Pip votre récupération du jour."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulseband से आज की रिकवरी पूछें।"
+            "value": "Pip से आज की रिकवरी पूछें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Узнайте у Pulseband сегодняшнее восстановление."
+            "value": "Узнайте у Pip сегодняшнее восстановление."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ถาม Pulseband เรื่อง Recovery ของวันนี้"
+            "value": "ถาม Pip เรื่อง Recovery ของวันนี้"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "向 Pulseband 查询今天的恢复。"
+            "value": "向 Pip 查询今天的恢复。"
           }
         }
       }
     },
-    "Ask Pulseband for today's strain.": {
+    "Ask Pip for today's strain.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Frag Pulseband nach deinem heutigen Strain."
+            "value": "Frag Pip nach deinem heutigen Strain."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pregunta a Pulseband por tu esfuerzo de hoy."
+            "value": "Pregunta a Pip por tu esfuerzo de hoy."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demandez à Pulseband votre effort du jour."
+            "value": "Demandez à Pip votre effort du jour."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulseband से आज का स्ट्रेन पूछें।"
+            "value": "Pip से आज का स्ट्रेन पूछें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Узнайте у Pulseband сегодняшнюю нагрузку."
+            "value": "Узнайте у Pip сегодняшнюю нагрузку."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ถาม Pulseband เรื่อง Strain ของวันนี้"
+            "value": "ถาม Pip เรื่อง Strain ของวันนี้"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "向 Pulseband 查询今天的消耗。"
+            "value": "向 Pip 查询今天的消耗。"
           }
         }
       }
     },
-    "Ask Pulseband how you slept.": {
+    "Ask Pip how you slept.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Frag Pulseband, wie du geschlafen hast."
+            "value": "Frag Pip, wie du geschlafen hast."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pregunta a Pulseband cómo dormiste."
+            "value": "Pregunta a Pip cómo dormiste."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demandez à Pulseband comment vous avez dormi."
+            "value": "Demandez à Pip comment vous avez dormi."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulseband से पूछें कि आप कैसे सोए।"
+            "value": "Pip से पूछें कि आप कैसे सोए।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Узнайте у Pulseband, как вы спали."
+            "value": "Узнайте у Pip, как вы спали."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ถาม Pulseband ว่าคุณนอนเป็นอย่างไร"
+            "value": "ถาม Pip ว่าคุณนอนเป็นอย่างไร"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "问问 Pulseband 你睡得怎么样。"
+            "value": "问问 Pip 你睡得怎么样。"
           }
         }
       }
@@ -415,48 +415,48 @@
         }
       }
     },
-    "Buzz your band once over Pulseband's existing connection. Nothing happens if Pulseband isn't connected to the band at that moment.": {
+    "Buzz your band once over Pip's existing connection. Nothing happens if Pip isn't connected to the band at that moment.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lass dein Band einmal über die bestehende Verbindung von Pulseband vibrieren. Wenn Pulseband gerade nicht mit dem Band verbunden ist, passiert nichts."
+            "value": "Lass dein Band einmal über die bestehende Verbindung von Pip vibrieren. Wenn Pip gerade nicht mit dem Band verbunden ist, passiert nichts."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Haz vibrar tu banda una vez a través de la conexión actual de Pulseband. No pasa nada si Pulseband no está conectado a la banda en ese momento."
+            "value": "Haz vibrar tu banda una vez a través de la conexión actual de Pip. No pasa nada si Pip no está conectado a la banda en ese momento."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Faites vibrer votre bracelet une fois via la connexion existante d'Pulseband. Rien ne se passe si Pulseband n'est pas connecté au bracelet à ce moment-là."
+            "value": "Faites vibrer votre bracelet une fois via la connexion existante d'Pip. Rien ne se passe si Pip n'est pas connecté au bracelet à ce moment-là."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulseband के मौजूदा कनेक्शन से अपना बैंड एक बार वाइब्रेट करें। अगर उस समय Pulseband बैंड से जुड़ा नहीं है तो कुछ नहीं होगा।"
+            "value": "Pip के मौजूदा कनेक्शन से अपना बैंड एक बार वाइब्रेट करें। अगर उस समय Pip बैंड से जुड़ा नहीं है तो कुछ नहीं होगा।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Браслет один раз завибрирует через текущее подключение Pulseband. Если Pulseband в этот момент не подключён к браслету, ничего не произойдёт."
+            "value": "Браслет один раз завибрирует через текущее подключение Pip. Если Pip в этот момент не подключён к браслету, ничего не произойдёт."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "สั่นสายรัดหนึ่งครั้งผ่านการเชื่อมต่อที่ Pulseband มีอยู่ ถ้าตอนนั้น Pulseband ไม่ได้เชื่อมต่อกับสายรัด จะไม่มีอะไรเกิดขึ้น"
+            "value": "สั่นสายรัดหนึ่งครั้งผ่านการเชื่อมต่อที่ Pip มีอยู่ ถ้าตอนนั้น Pip ไม่ได้เชื่อมต่อกับสายรัด จะไม่มีอะไรเกิดขึ้น"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "通过 Pulseband 现有的连接让手环振动一次。如果此时 Pulseband 未连接手环，则不会有任何反应。"
+            "value": "通过 Pip 现有的连接让手环振动一次。如果此时 Pip 未连接手环，则不会有任何反应。"
           }
         }
       }
@@ -691,48 +691,48 @@
         }
       }
     },
-    "I don't have today's numbers yet. Open Pulseband and sync your band.": {
+    "I don't have today's numbers yet. Open Pip and sync your band.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ich habe die heutigen Werte noch nicht. Öffne Pulseband und synchronisiere dein Band."
+            "value": "Ich habe die heutigen Werte noch nicht. Öffne Pip und synchronisiere dein Band."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Todavía no tengo los datos de hoy. Abre Pulseband y sincroniza tu banda."
+            "value": "Todavía no tengo los datos de hoy. Abre Pip y sincroniza tu banda."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Je n'ai pas encore les chiffres d'aujourd'hui. Ouvrez Pulseband et synchronisez votre bracelet."
+            "value": "Je n'ai pas encore les chiffres d'aujourd'hui. Ouvrez Pip et synchronisez votre bracelet."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "मेरे पास आज के आँकड़े अभी नहीं हैं। Pulseband खोलें और अपना बैंड सिंक करें।"
+            "value": "मेरे पास आज के आँकड़े अभी नहीं हैं। Pip खोलें और अपना बैंड सिंक करें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "У меня пока нет сегодняшних данных. Откройте Pulseband и синхронизируйте браслет."
+            "value": "У меня пока нет сегодняшних данных. Откройте Pip и синхронизируйте браслет."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ยังไม่มีตัวเลขของวันนี้ เปิด Pulseband แล้วซิงค์สายรัดของคุณ"
+            "value": "ยังไม่มีตัวเลขของวันนี้ เปิด Pip แล้วซิงค์สายรัดของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "我还没有今天的数据。打开 Pulseband 并同步你的手环。"
+            "value": "我还没有今天的数据。打开 Pip 并同步你的手环。"
           }
         }
       }
@@ -783,94 +783,94 @@
         }
       }
     },
-    "Open Pulseband and Sync": {
+    "Open Pip and Sync": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulseband öffnen und synchronisieren"
+            "value": "Pip öffnen und synchronisieren"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir Pulseband y sincronizar"
+            "value": "Abrir Pip y sincronizar"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrir Pulseband et synchroniser"
+            "value": "Ouvrir Pip et synchroniser"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulseband खोलें और सिंक करें"
+            "value": "Pip खोलें और सिंक करें"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Открыть Pulseband и синхронизировать"
+            "value": "Открыть Pip и синхронизировать"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปิด Pulseband แล้วซิงค์"
+            "value": "เปิด Pip แล้วซิงค์"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开 Pulseband 并同步"
+            "value": "打开 Pip 并同步"
           }
         }
       }
     },
-    "Open Pulseband and sync your paired band. Use this interactive action for catch-up that needs the app in front.": {
+    "Open Pip and sync your paired band. Use this interactive action for catch-up that needs the app in front.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Öffne Pulseband und synchronisiere dein gekoppeltes Band. Nutze diese interaktive Aktion zum Aufholen, wenn die App im Vordergrund sein muss."
+            "value": "Öffne Pip und synchronisiere dein gekoppeltes Band. Nutze diese interaktive Aktion zum Aufholen, wenn die App im Vordergrund sein muss."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre Pulseband y sincroniza tu banda emparejada. Usa esta acción interactiva para ponerte al día cuando la app tiene que estar en primer plano."
+            "value": "Abre Pip y sincroniza tu banda emparejada. Usa esta acción interactiva para ponerte al día cuando la app tiene que estar en primer plano."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrez Pulseband et synchronisez votre bracelet jumelé. Utilisez cette action interactive pour rattraper un retard qui demande l'application au premier plan."
+            "value": "Ouvrez Pip et synchronisez votre bracelet jumelé. Utilisez cette action interactive pour rattraper un retard qui demande l'application au premier plan."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulseband खोलें और अपना जुड़ा हुआ बैंड सिंक करें। जब ऐप सामने होना ज़रूरी हो, तब बकाया डेटा के लिए यह इंटरैक्टिव ऐक्शन इस्तेमाल करें।"
+            "value": "Pip खोलें और अपना जुड़ा हुआ बैंड सिंक करें। जब ऐप सामने होना ज़रूरी हो, तब बकाया डेटा के लिए यह इंटरैक्टिव ऐक्शन इस्तेमाल करें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Откройте Pulseband и синхронизируйте сопряжённый браслет. Используйте это действие, когда для догрузки данных приложение должно быть на экране."
+            "value": "Откройте Pip и синхронизируйте сопряжённый браслет. Используйте это действие, когда для догрузки данных приложение должно быть на экране."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปิด Pulseband แล้วซิงค์สายรัดที่จับคู่ไว้ ใช้การทำงานแบบโต้ตอบนี้เมื่อต้องการตามข้อมูลที่ค้างโดยให้แอปอยู่ด้านหน้า"
+            "value": "เปิด Pip แล้วซิงค์สายรัดที่จับคู่ไว้ ใช้การทำงานแบบโต้ตอบนี้เมื่อต้องการตามข้อมูลที่ค้างโดยให้แอปอยู่ด้านหน้า"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开 Pulseband 并同步已配对的手环。需要应用在前台补同步时，使用这个交互操作。"
+            "value": "打开 Pip 并同步已配对的手环。需要应用在前台补同步时，使用这个交互操作。"
           }
         }
       }
@@ -921,48 +921,48 @@
         }
       }
     },
-    "Recovery, HRV, resting heart rate, sleep and strain from Pulseband's latest sync, as JSON for your own Shortcuts. A number that isn't there is null.": {
+    "Recovery, HRV, resting heart rate, sleep and strain from Pip's latest sync, as JSON for your own Shortcuts. A number that isn't there is null.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erholung, HRV, Ruhepuls, Schlaf und Strain aus der letzten Synchronisierung von Pulseband, als JSON für deine eigenen Kurzbefehle. Ein fehlender Wert ist null."
+            "value": "Erholung, HRV, Ruhepuls, Schlaf und Strain aus der letzten Synchronisierung von Pip, als JSON für deine eigenen Kurzbefehle. Ein fehlender Wert ist null."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recuperación, VFC, frecuencia cardiaca en reposo, sueño y esfuerzo de la última sincronización de Pulseband, en JSON para tus propios Atajos. Un dato que no existe es null."
+            "value": "Recuperación, VFC, frecuencia cardiaca en reposo, sueño y esfuerzo de la última sincronización de Pip, en JSON para tus propios Atajos. Un dato que no existe es null."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Récupération, VFC, fréquence cardiaque au repos, sommeil et effort issus de la dernière synchronisation d'Pulseband, en JSON pour vos propres Raccourcis. Une valeur absente vaut null."
+            "value": "Récupération, VFC, fréquence cardiaque au repos, sommeil et effort issus de la dernière synchronisation d'Pip, en JSON pour vos propres Raccourcis. Une valeur absente vaut null."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulseband के आख़िरी सिंक से रिकवरी, HRV, विश्राम हृदय गति, नींद और स्ट्रेन, आपके अपने शॉर्टकट के लिए JSON में। जो संख्या मौजूद नहीं है वह null है।"
+            "value": "Pip के आख़िरी सिंक से रिकवरी, HRV, विश्राम हृदय गति, नींद और स्ट्रेन, आपके अपने शॉर्टकट के लिए JSON में। जो संख्या मौजूद नहीं है वह null है।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Восстановление, ВСР, пульс в покое, сон и нагрузка из последней синхронизации Pulseband в формате JSON для ваших быстрых команд. Отсутствующее значение равно null."
+            "value": "Восстановление, ВСР, пульс в покое, сон и нагрузка из последней синхронизации Pip в формате JSON для ваших быстрых команд. Отсутствующее значение равно null."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recovery, HRV, อัตราการเต้นหัวใจขณะพัก, การนอน และ Strain จากการซิงค์ล่าสุดของ Pulseband เป็น JSON สำหรับคำสั่งลัดของคุณเอง ค่าที่ไม่มีจะเป็น null"
+            "value": "Recovery, HRV, อัตราการเต้นหัวใจขณะพัก, การนอน และ Strain จากการซิงค์ล่าสุดของ Pip เป็น JSON สำหรับคำสั่งลัดของคุณเอง ค่าที่ไม่มีจะเป็น null"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "来自 Pulseband 最近一次同步的恢复、HRV、静息心率、睡眠和消耗，以 JSON 形式供你自己的快捷指令使用。缺失的数值为 null。"
+            "value": "来自 Pip 最近一次同步的恢复、HRV、静息心率、睡眠和消耗，以 JSON 形式供你自己的快捷指令使用。缺失的数值为 null。"
           }
         }
       }
@@ -1151,48 +1151,48 @@
         }
       }
     },
-    "Start a guided resonance-breathing session in Pulseband.": {
+    "Start a guided resonance-breathing session in Pip.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Starte in Pulseband eine geführte Resonanzatmung."
+            "value": "Starte in Pip eine geführte Resonanzatmung."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inicia en Pulseband una sesión guiada de respiración de resonancia."
+            "value": "Inicia en Pip una sesión guiada de respiración de resonancia."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Démarrez une séance guidée de respiration en résonance dans Pulseband."
+            "value": "Démarrez une séance guidée de respiration en résonance dans Pip."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulseband में गाइडेड रेज़ोनेंस-ब्रीदिंग सत्र शुरू करें।"
+            "value": "Pip में गाइडेड रेज़ोनेंस-ब्रीदिंग सत्र शुरू करें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Начните в Pulseband сессию резонансного дыхания с подсказками."
+            "value": "Начните в Pip сессию резонансного дыхания с подсказками."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เริ่มเซสชันหายใจแบบ Resonance พร้อมคำแนะนำใน Pulseband"
+            "value": "เริ่มเซสชันหายใจแบบ Resonance พร้อมคำแนะนำใน Pip"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 Pulseband 中开始一次引导式共振呼吸练习。"
+            "value": "在 Pip 中开始一次引导式共振呼吸练习。"
           }
         }
       }
@@ -1381,48 +1381,48 @@
         }
       }
     },
-    "Sync your paired band into Pulseband without opening the app. Large backlogs may need more than one run.": {
+    "Sync your paired band into Pip without opening the app. Large backlogs may need more than one run.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Synchronisiere dein gekoppeltes Band mit Pulseband, ohne die App zu öffnen. Bei großen Rückständen kann mehr als ein Durchlauf nötig sein."
+            "value": "Synchronisiere dein gekoppeltes Band mit Pip, ohne die App zu öffnen. Bei großen Rückständen kann mehr als ein Durchlauf nötig sein."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sincroniza tu banda emparejada con Pulseband sin abrir la app. Si hay muchos datos pendientes, puede hacer falta más de una ejecución."
+            "value": "Sincroniza tu banda emparejada con Pip sin abrir la app. Si hay muchos datos pendientes, puede hacer falta más de una ejecución."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Synchronisez votre bracelet jumelé avec Pulseband sans ouvrir l'application. Un gros retard peut demander plusieurs exécutions."
+            "value": "Synchronisez votre bracelet jumelé avec Pip sans ouvrir l'application. Un gros retard peut demander plusieurs exécutions."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "ऐप खोले बिना अपना जुड़ा हुआ बैंड Pulseband में सिंक करें। बड़े बैकलॉग के लिए एक से ज़्यादा बार चलाना पड़ सकता है।"
+            "value": "ऐप खोले बिना अपना जुड़ा हुआ बैंड Pip में सिंक करें। बड़े बैकलॉग के लिए एक से ज़्यादा बार चलाना पड़ सकता है।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Синхронизируйте сопряжённый браслет с Pulseband, не открывая приложение. Для большого объёма может понадобиться несколько запусков."
+            "value": "Синхронизируйте сопряжённый браслет с Pip, не открывая приложение. Для большого объёма может понадобиться несколько запусков."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ซิงค์สายรัดที่จับคู่ไว้เข้ากับ Pulseband โดยไม่ต้องเปิดแอป ถ้าข้อมูลค้างเยอะอาจต้องเรียกใช้มากกว่าหนึ่งครั้ง"
+            "value": "ซิงค์สายรัดที่จับคู่ไว้เข้ากับ Pip โดยไม่ต้องเปิดแอป ถ้าข้อมูลค้างเยอะอาจต้องเรียกใช้มากกว่าหนึ่งครั้ง"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "无需打开应用，即可将已配对的手环同步到 Pulseband。积压较多时可能需要运行多次。"
+            "value": "无需打开应用，即可将已配对的手环同步到 Pip。积压较多时可能需要运行多次。"
           }
         }
       }
@@ -1519,48 +1519,48 @@
         }
       }
     },
-    "Turn on tomorrow's alarm at whatever time you already set for that weekday in Pulseband.": {
+    "Turn on tomorrow's alarm at whatever time you already set for that weekday in Pip.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schalte den Wecker für morgen zu der Uhrzeit ein, die du in Pulseband für diesen Wochentag schon eingestellt hast."
+            "value": "Schalte den Wecker für morgen zu der Uhrzeit ein, die du in Pip für diesen Wochentag schon eingestellt hast."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Activa la alarma de mañana a la hora que ya configuraste para ese día de la semana en Pulseband."
+            "value": "Activa la alarma de mañana a la hora que ya configuraste para ese día de la semana en Pip."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Activez l'alarme de demain à l'heure déjà réglée pour ce jour de la semaine dans Pulseband."
+            "value": "Activez l'alarme de demain à l'heure déjà réglée pour ce jour de la semaine dans Pip."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "कल का अलार्म उसी समय पर चालू करें जो आपने Pulseband में उस दिन के लिए पहले से रखा है।"
+            "value": "कल का अलार्म उसी समय पर चालू करें जो आपने Pip में उस दिन के लिए पहले से रखा है।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Включите будильник на завтра на время, уже заданное для этого дня недели в Pulseband."
+            "value": "Включите будильник на завтра на время, уже заданное для этого дня недели в Pip."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปิดนาฬิกาปลุกของพรุ่งนี้ตามเวลาที่คุณตั้งไว้แล้วสำหรับวันนั้นใน Pulseband"
+            "value": "เปิดนาฬิกาปลุกของพรุ่งนี้ตามเวลาที่คุณตั้งไว้แล้วสำหรับวันนั้นใน Pip"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "按照你在 Pulseband 中为该星期几设置的时间开启明天的闹钟。"
+            "value": "按照你在 Pip 中为该星期几设置的时间开启明天的闹钟。"
           }
         }
       }
@@ -1611,48 +1611,48 @@
         }
       }
     },
-    "Vitals only is on, so Pulseband isn't showing scores.": {
+    "Vitals only is on, so Pip isn't showing scores.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "„Nur Vitalwerte“ ist aktiv, daher zeigt Pulseband keine Scores an."
+            "value": "„Nur Vitalwerte“ ist aktiv, daher zeigt Pip keine Scores an."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Solo vitales está activado, así que Pulseband no muestra puntuaciones."
+            "value": "Solo vitales está activado, así que Pip no muestra puntuaciones."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vitaux uniquement est activé : Pulseband n'affiche pas de scores."
+            "value": "Vitaux uniquement est activé : Pip n'affiche pas de scores."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "केवल जीवन संकेत चालू है, इसलिए Pulseband स्कोर नहीं दिखा रहा।"
+            "value": "केवल जीवन संकेत चालू है, इसलिए Pip स्कोर नहीं दिखा रहा।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Включён режим «Только показатели», поэтому Pulseband не показывает оценки."
+            "value": "Включён режим «Только показатели», поэтому Pip не показывает оценки."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปิดโหมดเฉพาะสัญญาณชีพอยู่ Pulseband จึงไม่แสดงคะแนน"
+            "value": "เปิดโหมดเฉพาะสัญญาณชีพอยู่ Pip จึงไม่แสดงคะแนน"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已开启“仅生命体征”，所以 Pulseband 不显示评分。"
+            "value": "已开启“仅生命体征”，所以 Pip 不显示评分。"
           }
         }
       }

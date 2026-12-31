@@ -1,10 +1,8 @@
-// THE BUDDY, DRAWN: a small round character with a band round his middle and a
-// heart on his antenna.
+// THE BUDDY, DRAWN: Pip, one round dot with two eyes and a small smile. The app
+// icon is the same face (assets/images/icon.png).
 //
 // He breathes, blinks, looks where a finger is, plays when tapped and gives
-// hearts when stroked. He is
-// decoration: the heart keeps its own time and is never the wearer's pulse, and
-// nothing he does states a reading.
+// hearts when stroked. He is decoration: nothing he does states a reading.
 //
 // Left alone he dozes off, so a screen left open is not repainting for nobody.
 
@@ -318,15 +316,6 @@ class BuddyPainter extends CustomPainter implements GuideDecoration {
 
   void _fill(Path p, Color color) => _c.drawPath(p, Paint()..color = color);
 
-  void _shade(Path p, Color top, Color bottom) => _c.drawPath(
-      p,
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [top, bottom],
-        ).createShader(const Rect.fromLTWH(18, 24, 64, 66)));
-
   void _stroke(Path p, double w, Color color) => _c.drawPath(
       p,
       Paint()
@@ -421,53 +410,27 @@ class BuddyPainter extends CustomPainter implements GuideDecoration {
     }
 
     // feet
-    _oval(38, 90, 17, 9, low);
-    _oval(62, 90, 17, 9, low);
+    _oval(40, 90.5, 14, 7, low);
+    _oval(60, 90.5, 14, 7, low);
 
-    // antenna, its heart beating to a clock of its own
-    final tip = 50 + math.sin(t / 480) * 1.6 * e;
-    _stroke(_curve(50, 30, 49, 22, tip, 16), 2.6, low);
-    final beat = still || asleep ? 0.0 : math.pow(math.max(0.0, math.sin(t / 170)), 6) * e;
-    _fill(_heart(tip, 11.5, 5.2 + beat * 1.3), BuddyInk.heart);
-
-    // arms
-    final up = jump ? ease : 0.0;
-    final drop = breath * 1.2;
-    _stroke(_curve(22, 62, 13 - up * 2, 66 - up * 12, 12 - up * 2, 74 + drop - up * 34), 7.5, low);
-    if (wave) {
-      final swing = still ? 0.0 : math.sin(q * math.pi * 7) * 6;
-      _stroke(_curve(78, 62, 90, 60 - ease * 6, 88 + ease * (3 + swing), 74 - ease * 34), 7.5, low);
-    } else if (thinking) {
-      _stroke(_curve(78, 66, 86, 74, 68, 72), 7.5, low);
-    } else {
-      _stroke(_curve(78, 62, 87 + up * 2, 66 - up * 12, 88 + up * 2, 74 + drop - up * 34), 7.5, low);
+    // Hands only when he uses them.
+    if (jump) {
+      _stroke(_curve(19, 58, 13, 52, 11, 58 - ease * 18), 8, top);
+      _stroke(_curve(81, 58, 87, 52, 89, 58 - ease * 18), 8, top);
+    } else if (wave) {
+      final swing = still ? 0.0 : math.sin(q * math.pi * 7) * 5;
+      _stroke(_curve(80, 60, 88, 56, 89 + ease * swing, 60 - ease * 20), 8, top);
     }
 
     // body
     final body = Path();
-    body.moveTo(50, 25);
-    body.cubicTo(72, 25, 83, 40, 83, 60);
-    body.cubicTo(83, 81, 71, 91, 50, 91);
-    body.cubicTo(29, 91, 17, 81, 17, 60);
-    body.cubicTo(17, 40, 28, 25, 50, 25);
+    body.moveTo(50, 22);
+    body.cubicTo(72, 22, 86, 37, 86, 58);
+    body.cubicTo(86, 79, 73, 90, 50, 90);
+    body.cubicTo(27, 90, 14, 79, 14, 58);
+    body.cubicTo(14, 37, 28, 22, 50, 22);
     body.close();
-    _shade(body, top, low);
-
-    // the band, inside his outline
-    _c.save();
-    _c.clipPath(body);
-    _stroke(_curve(10, 74, 50, 86, 90, 74), 10, BuddyInk.ink);
-    final trace = Path();
-    trace.moveTo(34, 79);
-    trace.lineTo(43, 80);
-    trace.lineTo(46, 76.5);
-    trace.lineTo(50, 83.5);
-    trace.lineTo(53.5, 78);
-    trace.lineTo(56, 80);
-    trace.lineTo(66, 79);
-    _stroke(trace, 1.6, BuddyInk.trace);
-    _oval(36, 34, 22, 10, _fade(BuddyInk.white, 0.22));
-    _c.restore();
+    _fill(body, top);
 
     _face(calm, tough, happy, love, wave, asleep, ease);
     _c.restore();
@@ -478,7 +441,7 @@ class BuddyPainter extends CustomPainter implements GuideDecoration {
         if (rise <= 0 || rise >= 1) continue;
         final side = i == 0 ? -1 : i == 1 ? 1 : -0.5;
         _fill(
-          _heart(50 + side * (30 + rise * 8), 46 - rise * 36, 3 + math.sin(rise * math.pi) * 2.6),
+          _heart(50 + side * (32 + rise * 8), 42 - rise * 32, 3 + math.sin(rise * math.pi) * 2.6),
           _fade(BuddyInk.heart, math.min(1.0, (1 - rise) * 2.5)),
         );
       }
@@ -487,7 +450,7 @@ class BuddyPainter extends CustomPainter implements GuideDecoration {
       for (final i in [0, 1, 2]) {
         final pop = still ? 0.6 : 0.5 + 0.5 * math.sin(t / 190 - i * 1.1);
         final r = 4.4 + pop * 2.6;
-        _oval(70 + i * 9.5, 20 - pop * 3, r, r, _fade(top, 0.55 + pop * 0.45));
+        _oval(70 + i * 9.5, 17 - pop * 3, r, r, _fade(top, 0.55 + pop * 0.45));
       }
     }
     if (asleep) {
@@ -513,49 +476,39 @@ class BuddyPainter extends CustomPainter implements GuideDecoration {
     final shut = !still && ((beat > 2900 && beat < 3030) || (beat > 6200 && beat < 6310) || (beat > 6420 && beat < 6530));
     final gx = thinking ? 0.55 : life.gaze.dx + (still ? 0.0 : math.sin(t / 1900) * 0.25 * life.energy);
     final gy = thinking ? -0.8 : life.gaze.dy;
+    const y = 56.0;
     for (final side in [-1, 1]) {
-      final x = 50 + side * 13.5;
+      final x = 50 + side * 13.0;
       if (love && ease > 0.3) {
-        _fill(_heart(x, 50, 6.2), BuddyInk.heart);
+        _fill(_heart(x, y, 5.4), BuddyInk.heart);
       } else if (happy && ease > 0.3) {
-        _stroke(_curve(x - 5.5, 52, x, 44, x + 5.5, 52), 3, BuddyInk.ink);
+        _stroke(_curve(x - 4.5, y + 2, x, y - 5, x + 4.5, y + 2), 3, BuddyInk.ink);
       } else if (asleep || shut) {
-        _stroke(_curve(x - 5.5, 50, x, 54, x + 5.5, 50), 2.6, BuddyInk.ink);
+        _stroke(_curve(x - 4.5, y, x, y + 3.5, x + 4.5, y), 2.8, BuddyInk.ink);
       } else {
-        _oval(x, 50, 15, 17, BuddyInk.white);
-        _oval(x + gx * 3, 50.5 + gy * 3.4, 9, 10.5, BuddyInk.ink);
-        _oval(x + gx * 3 + 1.8, 48 + gy * 3.4, 3.2, 3.6, BuddyInk.white);
-        if (calm && !thinking) {
-          // Half-lowered lids.
-          _c.save();
-          _c.clipRect(Rect.fromLTWH(x - 9, 40, 18, 6.5));
-          _oval(x, 50, 16.5, 18.5, BuddyInk.calmLid);
-          _c.restore();
-        }
+        final (ex, ey) = (x + gx * 3.2, y + gy * 3.2);
+        // Calm: half-lowered lids.
+        final tall = calm && !thinking ? 7.0 : 11.0;
+        _oval(ex, ey, 8, tall, BuddyInk.ink);
+        _oval(ex + 1.4, ey - tall * .2, 2.6, 2.6, BuddyInk.white);
       }
       if (tough) {
-        _stroke(_curve(x - side * 6, 42.5, x, 39.5, x + side * 7, 38), 3, BuddyInk.ink);
+        _stroke(_curve(x - side * 5, y - 8, x, y - 10, x + side * 5, y - 11), 2.6, BuddyInk.ink);
       }
-      _oval(50 + side * 23.5, 59.5, 8, 5, _fade(BuddyInk.cheek, 0.55));
+      _oval(50 + side * 23.0, 65, 8, 4.6, _fade(BuddyInk.cheek, 0.7));
     }
     if (asleep || thinking) {
-      _oval(50, 63, 4.6, thinking ? 4.6 : 3.4, BuddyInk.ink);
+      _oval(50, 65.5, 4, thinking ? 4 : 3, BuddyInk.ink);
     } else if ((happy || wave) && ease > 0.3) {
       final mouth = Path();
-      mouth.moveTo(42.5, 59);
-      mouth.quadraticBezierTo(50, 61, 57.5, 59);
-      mouth.quadraticBezierTo(57, 69.5, 50, 69.5);
-      mouth.quadraticBezierTo(43, 69.5, 42.5, 59);
+      mouth.moveTo(44.5, 63);
+      mouth.quadraticBezierTo(50, 64, 55.5, 63);
+      mouth.quadraticBezierTo(55, 71, 50, 71);
+      mouth.quadraticBezierTo(45, 71, 44.5, 63);
       mouth.close();
       _fill(mouth, BuddyInk.ink);
-      _c.save();
-      _c.clipPath(mouth);
-      _oval(50, 69.5, 9, 6, BuddyInk.heart);
-      _c.restore();
-    } else if (tough) {
-      _stroke(_curve(44, 63.5, 51, 66, 57, 61), 2.8, BuddyInk.ink);
     } else {
-      _stroke(_curve(43.5, 61, 50, 67.5, 56.5, 61), 2.8, BuddyInk.ink);
+      _stroke(_curve(45.5, 64, 50, tough ? 66 : 68.5, 54.5, 64), 2.6, BuddyInk.ink);
     }
   }
 }

@@ -6,14 +6,15 @@
 // `loading`. Shown once per launch; it latches itself off afterwards so a later
 // rebuild never re-covers a running app.
 //
-// The cover is a glyph and a word on the page background — nothing to decode,
-// nothing to buffer, no frame the launch waits on. It used to be a bundled
+// The cover is the buddy, drawn once and still, and a word on the page
+// background: nothing to decode, nothing to buffer, no frame the launch waits on. It used to be a bundled
 // video, which put an asset load and a codec on the critical path of the one
 // moment the app is already slowest.
 
 import 'package:flutter/material.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../coach/coach_prompt.dart' show BuddyTone;
+import '../screens/buddy_mascot.dart' show BuddyLife, BuddyPainter;
 import '../ui2.dart';
 
 class BootSplash extends StatefulWidget {
@@ -74,6 +75,9 @@ class _BootSplashState extends State<BootSplash> {
 class _Cover extends StatelessWidget {
   const _Cover();
 
+  /// Pip standing still: no clock runs behind the cover.
+  static final BuddyLife _still = BuddyLife()..still = true;
+
   @override
   Widget build(BuildContext c) {
     final p = P.of(c);
@@ -84,9 +88,17 @@ class _Cover extends StatelessWidget {
       color: p.bg,
       child: Center(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Icon(LucideIcons.activity, size: 44, color: p.on(C.green)),
+          CustomPaint(
+            size: const Size.square(96),
+            painter: BuddyPainter(
+              life: _still,
+              tone: BuddyTone.friendly,
+              thinking: false,
+              dark: p.dark,
+            ),
+          ),
           const SizedBox(height: S.x4),
-          Text('Pulseband', style: F.t2.copyWith(color: p.ink)),
+          Text('Pip', style: F.t2.copyWith(color: p.ink)),
         ]),
       ),
     );

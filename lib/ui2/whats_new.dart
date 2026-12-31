@@ -23,6 +23,7 @@ import 'ui2.dart';
 /// MAINTAINERS: add the current release here when it ships. No entry = no sheet.
 const Map<String, List<String>> kWhatsNew = {
   '0.17.4': [
+    'New name, new logo and a new look for your buddy: the app is now called Pip.',
     'All-day steps from the band are more accurate, also on a slow or patchy connection, and start again sooner after a weak one.',
     'The pose camera is steadier, counts quick reps, says the number aloud and tells you when to step back or turn.',
     'New game with the buddy: jump, squat and reach in front of the camera to move him.',

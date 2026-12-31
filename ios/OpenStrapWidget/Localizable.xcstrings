@@ -967,140 +967,140 @@
         }
       }
     },
-    "Open Pulseband and sync your band.": {
+    "Open Pip and sync your band.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Öffne Pulseband und synchronisiere dein Band."
+            "value": "Öffne Pip und synchronisiere dein Band."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre Pulseband y sincroniza tu banda."
+            "value": "Abre Pip y sincroniza tu banda."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrez Pulseband et synchronisez votre bracelet."
+            "value": "Ouvrez Pip et synchronisez votre bracelet."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulseband खोलें और अपना बैंड सिंक करें।"
+            "value": "Pip खोलें और अपना बैंड सिंक करें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Откройте Pulseband и синхронизируйте браслет."
+            "value": "Откройте Pip и синхронизируйте браслет."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปิด Pulseband แล้วซิงค์สายรัดของคุณ"
+            "value": "เปิด Pip แล้วซิงค์สายรัดของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开 Pulseband 并同步你的手环。"
+            "value": "打开 Pip 并同步你的手环。"
           }
         }
       }
     },
-    "Pulseband · HRV not measured": {
+    "Pip · HRV not measured": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulseband · HRV nicht gemessen"
+            "value": "Pip · HRV nicht gemessen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulseband · VFC no medida"
+            "value": "Pip · VFC no medida"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulseband · VFC non mesurée"
+            "value": "Pip · VFC non mesurée"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulseband · HRV नहीं मापा गया"
+            "value": "Pip · HRV नहीं मापा गया"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulseband · ВСР не измерена"
+            "value": "Pip · ВСР не измерена"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulseband · ยังไม่ได้วัด HRV"
+            "value": "Pip · ยังไม่ได้วัด HRV"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulseband · 未测量 HRV"
+            "value": "Pip · 未测量 HRV"
           }
         }
       }
     },
-    "Pulseband · no recent data": {
+    "Pip · no recent data": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulseband · keine aktuellen Daten"
+            "value": "Pip · keine aktuellen Daten"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulseband · sin datos recientes"
+            "value": "Pip · sin datos recientes"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulseband · aucune donnée récente"
+            "value": "Pip · aucune donnée récente"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulseband · हाल का कोई डेटा नहीं"
+            "value": "Pip · हाल का कोई डेटा नहीं"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulseband · нет свежих данных"
+            "value": "Pip · нет свежих данных"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulseband · ไม่มีข้อมูลล่าสุด"
+            "value": "Pip · ไม่มีข้อมูลล่าสุด"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulseband · 暂无最新数据"
+            "value": "Pip · 暂无最新数据"
           }
         }
       }

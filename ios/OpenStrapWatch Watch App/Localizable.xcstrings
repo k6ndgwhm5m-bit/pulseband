@@ -139,48 +139,48 @@
         }
       }
     },
-    "Open Pulseband on your iPhone and sync your band.": {
+    "Open Pip on your iPhone and sync your band.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Öffne Pulseband auf deinem iPhone und synchronisiere dein Band."
+            "value": "Öffne Pip auf deinem iPhone und synchronisiere dein Band."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre Pulseband en tu iPhone y sincroniza tu banda."
+            "value": "Abre Pip en tu iPhone y sincroniza tu banda."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrez Pulseband sur votre iPhone et synchronisez votre bracelet."
+            "value": "Ouvrez Pip sur votre iPhone et synchronisez votre bracelet."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अपने iPhone पर Pulseband खोलें और अपना बैंड सिंक करें।"
+            "value": "अपने iPhone पर Pip खोलें और अपना बैंड सिंक करें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Откройте Pulseband на iPhone и синхронизируйте браслет."
+            "value": "Откройте Pip на iPhone и синхронизируйте браслет."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปิด Pulseband บน iPhone แล้วซิงค์สายรัดของคุณ"
+            "value": "เปิด Pip บน iPhone แล้วซิงค์สายรัดของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 iPhone 上打开 Pulseband 并同步你的手环。"
+            "value": "在 iPhone 上打开 Pip 并同步你的手环。"
           }
         }
       }

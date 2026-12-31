@@ -1725,7 +1725,7 @@ class _CoachSetupState extends State<CoachSetup> with WidgetsBindingObserver {
       _msg = revoked
           ? uiText(context, 'Signed out of ChatGPT.')
           : uiText(context,
-              'Signed out here, but ChatGPT did not confirm it. You can also disconnect Pulseband in ChatGPT settings.');
+              'Signed out here, but ChatGPT did not confirm it. You can also disconnect Pip in ChatGPT settings.');
     });
   }
 
@@ -1889,7 +1889,7 @@ class _CoachSetupState extends State<CoachSetup> with WidgetsBindingObserver {
       const SizedBox(height: S.x2),
       Text(
         uiText(c,
-            'Complete eligible AI requests in this app with usage included in your ChatGPT plan or credits balance. Pulseband never charges for this.'),
+            'Complete eligible AI requests in this app with usage included in your ChatGPT plan or credits balance. Pip never charges for this.'),
         style: F.cap.copyWith(color: p.ink3, height: 1.5),
       ),
       const SizedBox(height: S.x4),
