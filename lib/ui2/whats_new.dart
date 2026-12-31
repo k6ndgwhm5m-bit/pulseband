@@ -22,6 +22,12 @@ import 'ui2.dart';
 ///
 /// MAINTAINERS: add the current release here when it ships. No entry = no sheet.
 const Map<String, List<String>> kWhatsNew = {
+  '0.17.5': [
+    'Pairing has a new look: a picture of your band, rings while it searches, and a card when it is paired.',
+    'Name your buddy and that name replaces Coach across the app.',
+    'Step calibration is now on the Steps page. Walk 100 steps once and the count adjusts to your own walk.',
+    'Your calibration now also applies to walks that start or stop in the middle of a minute.',
+  ],
   '0.17.4': [
     'New name, new logo and a new look for your buddy: the app is now called Pip.',
     'All-day steps from the band are more accurate, also on a slow or patchy connection, and start again sooner after a weak one.',

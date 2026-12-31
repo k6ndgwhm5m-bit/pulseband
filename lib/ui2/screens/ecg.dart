@@ -18,6 +18,7 @@ import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../coach/coach_config.dart';
+import '../../coach/coach_name.dart' show coachEcgText;
 import '../../data/db.dart';
 import '../../ecg/ecg_controller.dart';
 import '../../ecg/ecg_models.dart';
@@ -1174,7 +1175,7 @@ class _EcgDetailScreenState extends State<EcgDetailScreen> {
           const SizedBox(height: S.x4),
           ActionCard(
             l?.ecgAnalyzeNow ?? 'Analyze now',
-            l?.ecgAnalyzeSub ?? 'Your coach reads the waveform.',
+            coachEcgText(l),
             l?.ecgAnalyzeNow ?? 'Analyze now',
             LucideIcons.sparkles,
             kCoachAccent,

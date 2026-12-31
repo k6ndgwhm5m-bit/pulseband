@@ -31,6 +31,7 @@ import 'detail_load.dart';
 import 'home_screen.dart';
 import 'investigate.dart';
 import 'journal_compose.dart' show OsTextField;
+import '../profile/step_calibration.dart' show StepCalibrationScreen;
 import '../profile/devices.dart'
     show
         DeviceFilter,
@@ -1165,6 +1166,19 @@ class _MetricDetailState extends DetailState<MetricDetail, _MetricReading> {
                   'Each stretch of today, and what counted it',
               () => go(c, const DayStepsDetail())),
           const SizedBox(height: S.x3),
+          // A short counted walk teaches the counter this wearer's own stride,
+          // the biggest accuracy gain there is, and it was buried in Settings.
+          if (widget.data == null && _bandCountsFromMotion(c)) ...[
+            detailLinkRow(
+                c,
+                LucideIcons.target,
+                l?.settingsStepCalibration ?? 'Step calibration',
+                l?.settingsStepCalibrationSub ??
+                    'Learns how your strap over- or under-counts your own '
+                        'walking, and corrects for it',
+                () => go(c, const StepCalibrationScreen())),
+            const SizedBox(height: S.x3),
+          ],
         ],
         investigateRow(c, () => go(c, Investigate(widget.metricKey))),
       ],
@@ -2476,6 +2490,16 @@ class MonoTable extends StatelessWidget {
 
 /// A band is paired, or there is no AppState above (gallery, tests: as
 /// before).
+/// Whether the paired band's steps are counted here, from its motion.
+bool _bandCountsFromMotion(BuildContext c) {
+  try {
+    final a = c.read<AppState>();
+    return a.isPaired && a.countsStepsFromMotion;
+  } catch (_) {
+    return false;
+  }
+}
+
 bool _bandPaired(BuildContext c) {
   try {
     return c.read<AppState>().isPaired;

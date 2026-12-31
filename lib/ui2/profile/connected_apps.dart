@@ -5,6 +5,8 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../coach/coach_name.dart'
+    show coachCalendarText, coachContextText, coachWeatherText;
 import '../../gps/gps_source.dart';
 import '../../integrations/calendar.dart';
 import '../../integrations/hue.dart';
@@ -471,14 +473,14 @@ class _ConnectedAppsState extends State<ConnectedApps> {
                       value: _intervals.signedIn ? on : '',
                       onTap: _tapIntervals),
                 ]),
-                settingsGroup(c, l?.connectedAppsCoachContext ?? 'Coach context', [
+                settingsGroup(c, coachContextText(l), [
                   SetRow(LucideIcons.cloudSun, C.teal, l?.connectedAppsWeather ?? 'Weather and air',
-                      sub: '${l?.connectedAppsWeatherSub ?? 'Lets the coach check weather, air quality and pollen, adds a heat or air note to outdoor workouts, and compares your nights after bad-air days in Health.'} $kWeatherAttribution',
+                      sub: '${coachWeatherText(l)} $kWeatherAttribution',
                       value: _weather ? on : off,
                       chevron: false,
                       onTap: _tapWeather),
                   SetRow(LucideIcons.calendar, C.indigo, l?.connectedAppsCalendar ?? 'Calendar',
-                      sub: l?.connectedAppsCalendarSub ?? 'Lets the coach read your calendar and add events you approve',
+                      sub: coachCalendarText(l),
                       value: _calendar ? on : off,
                       chevron: false,
                       onTap: _tapCalendar),

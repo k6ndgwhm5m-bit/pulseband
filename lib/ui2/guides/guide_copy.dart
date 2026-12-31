@@ -7,6 +7,7 @@
 // AppLocalizations getters the screens print, so it follows the user's language
 // and quotes the app verbatim [guide_conformance_test 'CLAIM(guide-quotes)'].
 
+import '../../coach/coach_name.dart' show coachDisplayName;
 import '../../compute/nap_edits.dart' show kMinManualNapSec, kMaxManualNapSec;
 import '../../l10n/app_localizations.dart';
 import '../../l10n/display_text.dart' show localizedText;
@@ -175,7 +176,7 @@ enum GuideCopy implements GuideText {
         GuideCopy.coachTitle => l.guideCoachTitle,
         GuideCopy.coachIntro => l.guideCoachIntro,
         GuideCopy.coachCaptionOpenProfile => l.guideCoachStep1(l.homeProfileSettings),
-        GuideCopy.coachCaptionOpenAiCoach => l.guideCoachAppSettings(l.profileSettingsRow, l.coachNavTitle),
+        GuideCopy.coachCaptionOpenAiCoach => l.guideCoachAppSettings(l.profileSettingsRow, coachDisplayName(l)),
         GuideCopy.coachCaptionPickProvider => l.guideCoachStep4(l.coachWhereModelRuns, 'Ollama'),
         GuideCopy.coachCaptionLocalAddress => l.guideCoachLocalAddress(l.coachBaseUrlLabel, l.coachApiKeyLocalLabel),
         GuideCopy.coachCaptionPasteKey => l.guideCoachPasteKey(l.coachApiKeyLabel),
@@ -186,7 +187,7 @@ enum GuideCopy implements GuideText {
         GuideCopy.coachCaptionPickModel => l.guideCoachPickModel(l.coachModelLabel),
         GuideCopy.coachCaptionSave => l.guideCoachSave(l.actionSave),
         GuideCopy.coachFooter0Title => l.guideAnotherWayInTitle,
-        GuideCopy.coachFooter0Body => l.guideCoachAltBody(l.coachNavTitle, l.tabToday),
+        GuideCopy.coachFooter0Body => l.guideCoachAltBody(coachDisplayName(l), l.tabToday),
         GuideCopy.coachFooter1Title => l.guideCoachMissingTitle(l.coachWhereModelRuns),
         GuideCopy.coachFooter1Body => l.guideCoachMissingBody(localizedText(l, 'Apple Intelligence on this iPhone')),
         GuideCopy.coachFooter2Title => l.guideCoachDataTitle,

@@ -485,6 +485,22 @@ class Motion {
     }
   }
 
+  /// One ring leaving the band's picture while the phone looks for it. The
+  /// rings stand still when motion is off and stop when the search does.
+  static const searchRing = Duration(milliseconds: 2600);
+  static void configureSearchRings(AnimationController clock, {required bool enabled}) {
+    clock.duration = searchRing;
+    if (enabled) {
+      if (!clock.isAnimating) clock.repeat();
+    } else {
+      clock.stop();
+    }
+  }
+
+  /// The "Connected" card sliding up, and how long it stays by itself.
+  static const connectedCard = Duration(milliseconds: 420);
+  static const connectedStay = Duration(seconds: 6);
+
   static const guidePlanInterval = Duration(milliseconds: 50);
 
   /// The guide's auto-scroll to a target that is off screen (owner, round 4: ~600 ms,

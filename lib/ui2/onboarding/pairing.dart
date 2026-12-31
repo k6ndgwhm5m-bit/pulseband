@@ -22,6 +22,8 @@ import '../../l10n/app_localizations.dart';
 import '../../l10n/display_text.dart' show localizedText;
 import '../../state/app_state.dart';
 import '../../state/prefs.dart';
+import '../pairing/band_hero.dart';
+import '../pairing/connected_card.dart';
 import '../pairing/pair_help.dart';
 import '../pairing/pair_text.dart';
 import '../pairing/pair_widgets.dart';
@@ -162,6 +164,9 @@ class _PairingScreenState extends State<PairingScreen> {
 
   Future<void> _pair() async {
     final app = context.read<AppState>();
+    // Taken now: a finished pairing closes this screen, or swaps it out, before
+    // the card can ask for it.
+    final overlay = Overlay.maybeOf(context, rootOverlay: true);
     setState(() {
       _phase = PairPhase.scanning;
       _detail = '';
@@ -193,6 +198,7 @@ class _PairingScreenState extends State<PairingScreen> {
           await app.pairWith(found);
         }
       }
+      if (overlay != null && overlay.mounted) showConnectedCard(overlay, app);
       if (!mounted) return;
       setState(() => _phase = PairPhase.paired);
       // Pushed from the device picker, nothing under this route reacts to
@@ -351,6 +357,17 @@ class PairingView extends StatelessWidget {
     ];
   }
 
+  static BandHeroState _hero(PairPhase phase) => switch (phase) {
+        PairPhase.scanning => BandHeroState.searching,
+        PairPhase.paired => BandHeroState.connected,
+        PairPhase.bluetoothBlocked => BandHeroState.bluetoothOff,
+        PairPhase.notFound ||
+        PairPhase.bondRefused ||
+        PairPhase.failed =>
+          BandHeroState.problem,
+        PairPhase.idle || PairPhase.cancelled => BandHeroState.ready,
+      };
+
   @override
   Widget build(BuildContext c) {
     final reset = resetEntry;
@@ -365,57 +382,86 @@ class PairingView extends StatelessWidget {
         ? localizedBandStatus(
             c, bandStatusFor(connection: 'disconnected', blocker: blocker))
         : null;
+    final canSkip = onSkip != null && phase != PairPhase.paired;
+    final actions = [
+      BigButton(_cta(c, phase),
+          icon: LucideIcons.radio, color: C.blue, onTap: busy ? null : onPair),
+      if (canSkip)
+        // Never disabled, not even mid-scan: waiting out a scan you already
+        // know will fail is exactly the trap this exists for.
+        TextLinkButton(
+            AppLocalizations.of(c)?.pairingSkipForNow ?? 'Skip for now',
+            onTap: onSkip),
+    ];
+    // The button stays under the thumb. A very short window has no room for
+    // that and scrolls it with the rest.
+    final pinned = MediaQuery.sizeOf(c).height >= 560;
     return Scaffold(
       backgroundColor: p.bg,
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(S.x4, S.x8, S.x4, S.x8),
-          children: [
-            if (onPickDifferent != null) NavBar('', onBack: onPickDifferent),
-            const WhoopFirmwareWarning(),
-            const SizedBox(height: S.x5),
-            Icon(
-                blocked == null
-                    ? LucideIcons.bluetooth
-                    : LucideIcons.bluetoothOff,
-                size: 36,
-                color: p.on(C.blue)),
-            const SizedBox(height: S.x5),
-            Semantics(
-                liveRegion: true,
-                child: Text(_title(c, phase, blocker),
-                    style: F.t1.copyWith(color: p.ink))),
-            const SizedBox(height: S.x3),
-            Text(_body(c, phase, blocker), style: F.body.copyWith(color: p.ink2)),
-            if (blocked?.fix != null) ...[
-              const SizedBox(height: S.x3),
-              Text(blocked!.fix!,
-                  style: F.body.copyWith(
-                      color: p.on(C.blue), fontWeight: FontWeight.w600)),
-            ],
-            if (busy) ...[
-              const SizedBox(height: S.x8),
-              Center(child: CircularProgressIndicator(
-                  color: p.on(C.blue),
-                  semanticsLabel: _title(c, phase, blocker))),
-            ],
-            ..._advice(c, phase, detail),
-            const SizedBox(height: S.x8),
-            BigButton(_cta(c, phase),
-                icon: LucideIcons.radio,
-                color: C.blue,
-                onTap: busy ? null : onPair),
-            // A failure with no reset steps (the iOS accessory picker, an
-            // unknown model) still needs Discord and the report form. No
-            // entry reaches this screen, so there is no maker's page.
-            if (_resetPhases.contains(phase)) ...[
-              const SizedBox(height: S.x4),
-              TroubleConnectingCard(
-                  entries: const [], openLink: openLink, showSteps: false),
-            ],
-            ..._skip(c),
-          ],
-        ),
+        child: Column(children: [
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(S.x4, S.x6, S.x4, S.x6),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (onPickDifferent != null)
+                    NavBar('', onBack: onPickDifferent),
+                  Center(child: BandHero(_hero(phase))),
+                  const SizedBox(height: S.x4),
+                  Semantics(
+                      liveRegion: true,
+                      child: Text(_title(c, phase, blocker),
+                          textAlign: TextAlign.center,
+                          style: F.t1.copyWith(color: p.ink))),
+                  const SizedBox(height: S.x3),
+                  Text(_body(c, phase, blocker),
+                      textAlign: TextAlign.center,
+                      style: F.body.copyWith(color: p.ink2)),
+                  if (blocked?.fix != null) ...[
+                    const SizedBox(height: S.x3),
+                    Text(blocked!.fix!,
+                        textAlign: TextAlign.center,
+                        style: F.body.copyWith(
+                            color: p.on(C.blue), fontWeight: FontWeight.w600)),
+                  ],
+                  ..._advice(c, phase, detail),
+                  if (!pinned) ...[const SizedBox(height: S.x6), ...actions],
+                  // A failure with no reset steps (the iOS accessory picker, an
+                  // unknown model) still needs Discord and the report form. No
+                  // entry reaches this screen, so there is no maker's page.
+                  if (_resetPhases.contains(phase)) ...[
+                    const SizedBox(height: S.x4),
+                    TroubleConnectingCard(
+                        entries: const [], openLink: openLink, showSteps: false),
+                  ],
+                  // Not while a search runs or once it is over: the list before
+                  // this screen carries it too.
+                  if (!busy && phase != PairPhase.paired) ...[
+                    const SizedBox(height: S.x6),
+                    const WhoopFirmwareWarning(),
+                  ],
+                  if (canSkip) ...[
+                    const SizedBox(height: S.x4),
+                    Text(
+                      AppLocalizations.of(c)?.pairingSkipNote ??
+                          'The app opens without a band. Nothing is measured '
+                              'until one is paired.',
+                      textAlign: TextAlign.center,
+                      style: F.cap.copyWith(color: p.ink3),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+          if (pinned)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(S.x4, S.x2, S.x4, S.x2),
+              child: Column(mainAxisSize: MainAxisSize.min, children: actions),
+            ),
+        ]),
       ),
     );
   }

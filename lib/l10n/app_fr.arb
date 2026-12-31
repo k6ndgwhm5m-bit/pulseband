@@ -5216,5 +5216,17 @@
   "muscleHamstrings": "Ischio-jambiers",
   "muscleHamstringsDoes": "Plie le genou",
   "muscleCalves": "Mollets",
-  "muscleCalvesDoes": "Te pousse sur la pointe des pieds"
+  "muscleCalvesDoes": "Te pousse sur la pointe des pieds",
+  "coachNamedAsk": "Demander à {name}",
+  "coachNamedSetUp": "Configurer {name}",
+  "coachNamedNotSetUp": "{name} n'est pas configuré",
+  "coachNamedNoData": "{name} répond à partir de vos propres jours dérivés, et il n'y en a encore aucun sur cet appareil.",
+  "coachNamedNotes": "Notes pour {name}",
+  "coachNamedNotesHelp": "Envoyé avec chaque question dans le chat avec {name}, au même modèle que vos données. Les règles intégrées restent prioritaires. Enregistré pendant la saisie.",
+  "coachNamedEcg": "{name} lit la forme d'onde.",
+  "coachNamedContext": "Ce que {name} peut utiliser",
+  "coachNamedWeather": "Permet à {name} de consulter la météo, la qualité de l'air et le pollen, ajoute une note de chaleur ou d'air aux séances en extérieur et compare dans Santé vos nuits après les jours d'air pollué.",
+  "coachNamedCalendar": "Permet à {name} de lire votre calendrier et d'ajouter les événements que vous approuvez",
+  "coachNamedLocalNote": "Vos questions et les données lues par {name} restent sur votre propre machine, sauf si le modèle est un modèle cloud servi par son intermédiaire.",
+  "coachNamedCloudNote": "Vos questions, vos notes et les données lues par {name} sont envoyées à ce point de terminaison."
 }

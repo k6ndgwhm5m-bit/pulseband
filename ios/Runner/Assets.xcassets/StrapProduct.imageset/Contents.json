@@ -3,17 +3,17 @@
     {
       "idiom" : "universal",
       "scale" : "1x",
-      "filename" : "strap@1x.jpg"
+      "filename" : "strap@1x.png"
     },
     {
       "idiom" : "universal",
       "scale" : "2x",
-      "filename" : "strap@2x.jpg"
+      "filename" : "strap@2x.png"
     },
     {
       "idiom" : "universal",
       "scale" : "3x",
-      "filename" : "strap@3x.jpg"
+      "filename" : "strap@3x.png"
     }
   ],
   "info" : {

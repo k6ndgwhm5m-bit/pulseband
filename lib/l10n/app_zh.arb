@@ -5216,5 +5216,17 @@
   "muscleHamstrings": "大腿后侧",
   "muscleHamstringsDoes": "弯曲膝盖",
   "muscleCalves": "小腿",
-  "muscleCalvesDoes": "让你踮起脚尖"
+  "muscleCalvesDoes": "让你踮起脚尖",
+  "coachNamedAsk": "向 {name} 提问",
+  "coachNamedSetUp": "设置 {name}",
+  "coachNamedNotSetUp": "{name} 尚未设置",
+  "coachNamedNoData": "{name} 根据你自己的推导数据作答，而本设备上目前还没有这些数据。",
+  "coachNamedNotes": "给 {name} 的备注",
+  "coachNamedNotesHelp": "在与 {name} 的聊天中随每个问题一起发送，发往与你的数据相同的模型。内置规则仍然优先。输入时自动保存。",
+  "coachNamedEcg": "{name} 会解读这段波形。",
+  "coachNamedContext": "{name} 可以使用的内容",
+  "coachNamedWeather": "让 {name} 查看天气、空气质量和花粉，为户外训练添加高温或空气提示，并在健康页比较空气差的日子之后的夜晚。",
+  "coachNamedCalendar": "让 {name} 读取你的日历，并添加经你同意的日程",
+  "coachNamedLocalNote": "你的问题以及 {name} 读取的数据都保留在你自己的电脑上，除非 Ollama 或 LM Studio 在上面运行的是云端模型。",
+  "coachNamedCloudNote": "你的问题、你的备注以及 {name} 读取的数据会被发送到这个端点。"
 }

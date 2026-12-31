@@ -186,6 +186,47 @@ void main() {
     });
   });
 
+  group('credit for a run of several minutes', () {
+    final brisk = [_gait(StepCategory.brisk, 100, 110, 110)];
+    int credit(List<StepCalibrationRun> runs, List<(int, int)> minutes,
+            {bool withChunks = true}) =>
+        creditedStepsForRun(
+          rawSteps: minutes.fold(0, (a, m) => a + m.$1),
+          seconds: minutes.fold(0, (a, m) => a + m.$2),
+          runs: runs,
+          fallbackGain: 1.0,
+          chunks: [
+            if (withChunks)
+              for (final m in minutes) (rawSteps: m.$1, seconds: m.$2),
+          ],
+        );
+
+    // 110 a minute, started and stopped mid-minute: 66 a minute on average.
+    const walk = [(27, 60), (110, 60), (110, 60), (17, 60)];
+
+    test('the half-still ends do not cost the walk its own gain', () {
+      expect(credit(brisk, walk, withChunks: false), 264,
+          reason: 'the average pace falls outside every calibrated band');
+      expect(credit(brisk, walk), 240);
+    });
+
+    test('nor get it damped as household movement', () {
+      const slowEnds = [(20, 60), (110, 60), (20, 60)];
+      expect(credit([...brisk, _everyday(55, 400)], slowEnds, withChunks: false),
+          lessThan(50));
+      expect(credit([...brisk, _everyday(55, 400)], slowEnds), 136);
+    });
+
+    test('household minutes with no walk beside them are still damped', () {
+      expect(credit([...brisk, _everyday(55, 400)], [(30, 60), (25, 60)]),
+          lessThan(15));
+    });
+
+    test('with nothing calibrated the count is untouched', () {
+      expect(credit(const [], walk), 264);
+    });
+  });
+
   group('credit', () {
     final calibrated = [_gait(StepCategory.brisk, 100, 110, 110), _everyday(55, 400)];
 

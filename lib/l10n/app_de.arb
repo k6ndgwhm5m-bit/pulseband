@@ -5216,5 +5216,17 @@
   "muscleHamstrings": "Hintere Oberschenkel",
   "muscleHamstringsDoes": "Beugt das Knie",
   "muscleCalves": "Waden",
-  "muscleCalvesDoes": "Drückt dich auf die Zehen"
+  "muscleCalvesDoes": "Drückt dich auf die Zehen",
+  "coachNamedAsk": "{name} fragen",
+  "coachNamedSetUp": "{name} einrichten",
+  "coachNamedNotSetUp": "{name} ist nicht eingerichtet",
+  "coachNamedNoData": "{name} antwortet anhand deiner ausgewerteten Tage, und davon gibt es auf diesem Gerät noch keine.",
+  "coachNamedNotes": "Notizen für {name}",
+  "coachNamedNotesHelp": "Wird mit jeder Frage im Chat mit {name} an dasselbe Modell gesendet wie deine Daten. Die eingebauten Regeln haben weiterhin Vorrang. Wird beim Tippen gespeichert.",
+  "coachNamedEcg": "{name} liest die Wellenform.",
+  "coachNamedContext": "Was {name} nutzen kann",
+  "coachNamedWeather": "{name} kann Wetter, Luftqualität und Pollen prüfen. Trainings im Freien bekommen einen Hitze- oder Lufthinweis, und unter Gesundheit siehst du deine Nächte nach Tagen mit schlechter Luft im Vergleich.",
+  "coachNamedCalendar": "{name} kann deinen Kalender lesen und Termine eintragen, die du bestätigst",
+  "coachNamedLocalNote": "Deine Fragen und die Daten, die {name} liest, bleiben auf deinem eigenen Rechner, außer das Modell ist ein Cloud-Modell, das darüber läuft.",
+  "coachNamedCloudNote": "Deine Fragen, deine Notizen und die Daten, die {name} liest, werden an diesen Endpunkt gesendet."
 }

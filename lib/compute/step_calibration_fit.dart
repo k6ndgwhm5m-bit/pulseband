@@ -728,15 +728,46 @@ StepCredit creditLiveRun({
 /// rather than multiplying into it. That distinction is not cosmetic:
 /// `app_state.dart` records that applying the gain at both ends of this path
 /// once "shipped a silent x1.23". There is exactly one factor per run.
+///
+/// [chunks] are the minutes the run was counted in. With them each minute is
+/// matched to a family by its own pace, not by the run's average: a three-minute
+/// walk that starts and stops mid-minute averages well under its real pace, and
+/// used to miss the wearer's own walking gain or be damped as household
+/// movement. The half-still minute at either end belongs to the walk it touches.
 int creditedStepsForRun({
   required int rawSteps,
   required int seconds,
   required List<StepCalibrationRun> runs,
   required double fallbackGain,
+  List<({int rawSteps, int seconds})> chunks = const [],
 }) {
-  final credit = creditLiveRun(rawSteps: rawSteps, seconds: seconds, runs: runs);
-  if (!credit.calibrated) return (rawSteps * fallbackGain).round();
-  return credit.creditedSteps;
+  double factor(StepCredit c) => c.calibrated ? c.gainApplied : fallbackGain;
+  if (chunks.length < 2 || runs.isEmpty) {
+    final credit =
+        creditLiveRun(rawSteps: rawSteps, seconds: seconds, runs: runs);
+    if (!credit.calibrated) return (rawSteps * fallbackGain).round();
+    return credit.creditedSteps;
+  }
+  final pace = [
+    for (final c in chunks) c.seconds > 0 ? c.rawSteps * 60.0 / c.seconds : 0.0,
+  ];
+  bool walking(double spm) =>
+      spm >= kGaitCadenceMinSpm && spm <= kGaitCadenceMaxSpm;
+  var credited = 0.0;
+  for (var i = 0; i < chunks.length; i++) {
+    var spm = pace[i];
+    if (!walking(spm)) {
+      final beside = [
+        if (i > 0 && walking(pace[i - 1])) pace[i - 1],
+        if (i + 1 < pace.length && walking(pace[i + 1])) pace[i + 1],
+      ];
+      if (beside.isNotEmpty) spm = beside.reduce((a, b) => a > b ? a : b);
+    }
+    credited += chunks[i].rawSteps *
+        factor(creditLiveSteps(
+            rawSteps: chunks[i].rawSteps, cadenceSpm: spm, runs: runs));
+  }
+  return credited.round();
 }
 
 /// How many steps a gait calibration asks the WEARER to count.

@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:openstrap_edge/coach/coach_config.dart';
 import 'package:openstrap_edge/coach/coach_engine.dart';
+import 'package:openstrap_edge/coach/coach_name.dart';
 import 'package:openstrap_edge/coach/coach_prompt.dart';
 import 'package:openstrap_edge/data/local_repository.dart';
 import 'package:openstrap_edge/l10n/app_localizations.dart';
@@ -80,6 +81,42 @@ void main() {
     expect(e.debugSystemPrompt, contains('named you "Max"'));
     expect(e.debugSystemPrompt, contains(BuddyTone.calm.prompt));
     expect(coachDisplayName(null), 'Max');
+  });
+
+  test('the name replaces Coach in every text, and only once there is one',
+      () async {
+    for (final locale in AppLocalizations.supportedLocales) {
+      final l = lookupAppLocalizations(locale);
+      final texts = <String Function(AppLocalizations?)>[
+        coachDisplayName, coachAskText, coachAskFieldText, coachSetUpText,
+        coachNotSetUpText, coachNoDataText, coachNotesText, coachNotesHelpText,
+        coachEcgText, coachContextText, coachWeatherText, coachCalendarText,
+        coachLocalNoteText, coachCloudNoteText,
+      ];
+      await Prefs.setStringAcked(Prefs.coachBuddyName, '');
+      expect(coachDisplayName(l), l.coachNavTitle);
+      expect(coachAskText(l), l.homeAskCoach);
+      await Prefs.setStringAcked(Prefs.coachBuddyName, 'Jarvis');
+      for (final text in texts) {
+        expect(text(l), contains('Jarvis'), reason: '$locale');
+      }
+      if (locale.languageCode == 'en') {
+        for (final text in texts) {
+          expect(text(l).toLowerCase(), isNot(contains('coach')));
+        }
+      }
+    }
+  });
+
+  testWidgets('a rename reaches the coach button already on screen',
+      (t) async {
+    await _pump(t, const Scaffold(body: Center(child: CoachButton())));
+    expect(find.bySemanticsLabel(RegExp('Jarvis')), findsNothing);
+    await t.runAsync(
+        () => Prefs.setStringAcked(Prefs.coachBuddyName, 'Jarvis'));
+    coachNameChanged.value++;
+    await t.pump();
+    expect(find.bySemanticsLabel(RegExp('Jarvis')), findsWidgets);
   });
 
   testWidgets('typing a name and picking a tone saves both', (t) async {

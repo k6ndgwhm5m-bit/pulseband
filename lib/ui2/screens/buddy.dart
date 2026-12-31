@@ -8,8 +8,9 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
+import '../../coach/coach_name.dart';
 import '../../coach/coach_prompt.dart'
-    show BuddyTone, buddyNameClean, kBuddyNameMaxChars;
+    show BuddyTone, kBuddyNameMaxChars;
 import '../../l10n/app_localizations.dart';
 import '../../state/prefs.dart';
 import '../../theme/theme_switcher.dart' show themedRoute;
@@ -28,7 +29,7 @@ import 'journal_compose.dart' show OsTextField;
 BuddyTone? buddyTone() =>
     BuddyTone.of(Prefs.getString(Prefs.coachBuddyTone, ''));
 
-String _name() => buddyNameClean(Prefs.getString(Prefs.coachBuddyName, ''));
+String _name() => savedBuddyName();
 
 Future<void> _push(BuildContext c, Widget w, String route) =>
     Navigator.of(c).push(themedRoute((_) => w, name: route));
@@ -244,6 +245,7 @@ class _BuddyScreenState extends State<BuddyScreen> {
   Future<void> _save(String key, String value) async {
     final seq = _seq[key] = (_seq[key] ?? 0) + 1;
     final ok = await Prefs.setStringAcked(key, value);
+    if (key == Prefs.coachBuddyName) coachNameChanged.value++;
     if (!mounted || seq != _seq[key] || _refused.contains(key) == !ok) return;
     setState(() => ok ? _refused.remove(key) : _refused.add(key));
   }

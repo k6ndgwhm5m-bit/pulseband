@@ -5216,5 +5216,17 @@
   "muscleHamstrings": "Isquiotibiales",
   "muscleHamstringsDoes": "Dobla la rodilla",
   "muscleCalves": "Gemelos",
-  "muscleCalvesDoes": "Te eleva sobre las puntas"
+  "muscleCalvesDoes": "Te eleva sobre las puntas",
+  "coachNamedAsk": "Preguntar a {name}",
+  "coachNamedSetUp": "Configurar a {name}",
+  "coachNamedNotSetUp": "{name} no está configurado",
+  "coachNamedNoData": "{name} responde a partir de tus días con puntuación, y aún no hay ninguno en este teléfono. Lleva la banda por la noche y sincroniza por la mañana.",
+  "coachNamedNotes": "Notas para {name}",
+  "coachNamedNotesHelp": "Se envía con cada pregunta del chat con {name}, al mismo modelo que tus datos. Las reglas integradas siguen teniendo prioridad. Se guarda mientras escribes.",
+  "coachNamedEcg": "{name} lee la forma de onda.",
+  "coachNamedContext": "Lo que puede usar {name}",
+  "coachNamedWeather": "Permite a {name} consultar el tiempo, la calidad del aire y el polen, añade una nota de calor o de aire a los entrenos al aire libre y compara en Salud tus noches tras días de aire malo.",
+  "coachNamedCalendar": "Permite a {name} leer tu calendario y añadir los eventos que apruebes",
+  "coachNamedLocalNote": "Tus preguntas y los datos que lee {name} se quedan en tu propia máquina, salvo que el modelo sea un modelo en la nube servido a través de ella.",
+  "coachNamedCloudNote": "Tus preguntas, tus notas y los datos que lee {name} se envían a este endpoint."
 }

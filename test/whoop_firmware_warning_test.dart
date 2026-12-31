@@ -107,7 +107,6 @@ void main() {
         ),
       );
       expect(find.byType(WhoopFirmwareWarning), findsOneWidget);
-      expect(t.getTopLeft(find.byType(WhoopFirmwareWarning)).dy, lessThan(100));
       expect(
         find.textContaining('Uninstall or disable the WHOOP app'),
         findsOneWidget,

@@ -22,6 +22,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../coach/coach_name.dart' show coachDisplayName, coachNameChanged;
 import '../../l10n/app_localizations.dart';
 import '../../l10n/decimal_text.dart';
 import '../../state/app_state.dart';
@@ -1208,10 +1209,14 @@ class ProfileHomeView extends StatelessWidget {
                 settingsGroup(c, l?.profileSettingsRow ?? 'Settings', [
                   // Always shown: Heart rate alert (any HR sensor) lives in
                   // this section even without a paired band.
-                  SetRow(LucideIcons.sparkles, C.purple,
-                      l?.coachNavTitle ?? 'Coach',
-                      sub: coachSubtitle(c) ?? l?.coachNotSetUp ?? 'Not set up',
-                      onTap: () => goto(c, const CoachSetup())),
+                  ListenableBuilder(
+                      listenable: coachNameChanged,
+                      builder: (c, _) => SetRow(LucideIcons.sparkles, C.purple,
+                          coachDisplayName(l),
+                          sub: coachSubtitle(c) ??
+                              l?.coachNotSetUp ??
+                              'Not set up',
+                          onTap: () => goto(c, const CoachSetup()))),
                   SetRow(LucideIcons.watch, C.blue,
                         settingsSectionTitle(c, SettingsSection.band),
                         sub: hasBand

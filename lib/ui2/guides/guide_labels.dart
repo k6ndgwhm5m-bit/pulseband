@@ -6,6 +6,7 @@
 // language and a renamed label stops resolving instead of drifting
 // [guide_conformance_test 'CLAIM(guide-resolves)'].
 
+import '../../coach/coach_name.dart' show coachDisplayName;
 import '../../l10n/app_localizations.dart';
 import 'guide_text.dart';
 
@@ -117,7 +118,7 @@ enum ScreenLabel implements GuideText {
         ScreenLabel.profileSettingsApp => l.profileSettingsApp,
         ScreenLabel.profileConnectedApps => l.profileConnectedApps,
         // Connections prints it through uiText, which maps it to this getter.
-        ScreenLabel.coachNavTitle => l.coachNavTitle,
+        ScreenLabel.coachNavTitle => coachDisplayName(l),
         ScreenLabel.coachSetupNavTitle => l.coachSetupNavTitle,
         // Provider names are brands the setup screen prints as literals.
         ScreenLabel.coachOllama => 'Ollama',

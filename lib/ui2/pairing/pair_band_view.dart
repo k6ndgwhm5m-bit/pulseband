@@ -8,6 +8,7 @@ import '../../ble/adapters/_registry.dart';
 import '../../ble/slot_comparison.dart';
 import '../../l10n/display_text.dart';
 import '../ui2.dart';
+import 'band_hero.dart' show BandPicture;
 import 'category_filter_pills.dart';
 import 'pair_help.dart';
 import 'pair_sheets.dart';
@@ -165,11 +166,15 @@ class _BandRow extends StatelessWidget {
       onTap: onTap,
       child: Row(children: [
         Container(
-          width: 48,
-          height: 48,
+          width: 56,
+          height: 56,
           alignment: Alignment.center,
-          decoration: BoxDecoration(color: p.card2, borderRadius: R.rMd),
-          child: Icon(deviceKindIcon(entry.kind), size: 22, color: p.ink2),
+          decoration: BoxDecoration(
+              color: _isWhoop(entry) ? p.stage : p.card2,
+              borderRadius: R.rMd),
+          child: _isWhoop(entry)
+              ? const BandPicture(size: 44)
+              : Icon(deviceKindIcon(entry.kind), size: 22, color: p.ink2),
         ),
         const SizedBox(width: S.x3),
         Expanded(

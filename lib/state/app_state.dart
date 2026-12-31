@@ -1086,6 +1086,10 @@ class AppState extends ChangeNotifier {
   /// motion we can count.
   bool get _countsBandStepsAllDay => bandStepsAllDay && _stepsFromMotion;
 
+  /// The app counts this band's steps itself, so a personal calibration of that
+  /// counter means something.
+  bool get countsStepsFromMotion => _stepsFromMotion;
+
   bool get _stepsFromMotion =>
       (paired?.generation ?? engine.state.generation) == 'gen4';
 
@@ -5718,6 +5722,7 @@ class AppState extends ChangeNotifier {
         seconds: run.seconds,
         rawSteps: run.rawSteps,
         floorTs: run.startTs,
+        chunks: run.chunks.isEmpty ? null : run.chunks,
       );
     }
 
@@ -5759,6 +5764,7 @@ class AppState extends ChangeNotifier {
             steps: creditedStepsForRun(
               rawSteps: run.rawSteps,
               seconds: run.seconds,
+              chunks: run.chunks,
               runs: _liveStepCalibration ?? const [],
               fallbackGain: ana.StepParams.gain,
             ),
@@ -6267,6 +6273,7 @@ class AppState extends ChangeNotifier {
       final steps = creditedStepsForRun(
         rawSteps: run.rawSteps,
         seconds: run.seconds,
+        chunks: run.chunks,
         runs: calibration,
         fallbackGain: ana.StepParams.gain,
       );
@@ -6340,6 +6347,7 @@ class AppState extends ChangeNotifier {
                 creditedStepsForRun(
                   rawSteps: r.rawSteps,
                   seconds: r.seconds,
+                  chunks: r.chunks,
                   runs: calibration,
                   fallbackGain: ana.StepParams.gain,
                 ),

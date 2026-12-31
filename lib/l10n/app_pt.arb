@@ -5202,5 +5202,17 @@
   "muscleHamstrings": "Posteriores da coxa",
   "muscleHamstringsDoes": "Dobra o joelho",
   "muscleCalves": "Panturrilhas",
-  "muscleCalvesDoes": "Ergue você na ponta dos pés"
+  "muscleCalvesDoes": "Ergue você na ponta dos pés",
+  "coachNamedAsk": "Perguntar a {name}",
+  "coachNamedSetUp": "Configurar {name}",
+  "coachNamedNotSetUp": "{name} não está configurado",
+  "coachNamedNoData": "{name} responde a partir dos seus dias pontuados, e ainda não há nenhum neste celular. Use a pulseira durante a noite e sincronize pela manhã.",
+  "coachNamedNotes": "Notas para {name}",
+  "coachNamedNotesHelp": "Enviado com cada pergunta no chat com {name}, para o mesmo modelo que seus dados. As regras do app continuam valendo primeiro. Salvo enquanto você digita.",
+  "coachNamedEcg": "{name} lê a forma de onda.",
+  "coachNamedContext": "O que {name} pode usar",
+  "coachNamedWeather": "Permite que {name} consulte o clima, a qualidade do ar e o pólen, adiciona um aviso de calor ou de ar aos treinos ao ar livre e compara em Saúde suas noites após dias de ar ruim.",
+  "coachNamedCalendar": "Permite que {name} leia seu calendário e adicione os eventos que você aprovar",
+  "coachNamedLocalNote": "Suas perguntas e as linhas que {name} lê ficam na sua própria máquina, a menos que o Ollama ou o LM Studio esteja rodando um modelo na nuvem por lá.",
+  "coachNamedCloudNote": "Suas perguntas, suas notas e as linhas que {name} lê são enviadas a este endpoint."
 }

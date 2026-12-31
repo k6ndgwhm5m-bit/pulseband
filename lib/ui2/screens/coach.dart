@@ -36,7 +36,9 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../coach/coach_chatgpt.dart';
 import '../../coach/coach_config.dart';
 import '../../coach/coach_engine.dart';
-import '../../coach/coach_prompt.dart' show buddyNameClean, kCoachNotesMaxChars;
+import '../../coach/coach_name.dart';
+import '../../coach/coach_prompt.dart' show kCoachNotesMaxChars;
+export '../../coach/coach_name.dart' show coachDisplayName;
 import '../../state/prefs.dart';
 import '../../state/app_state.dart';
 import '../ui2.dart';
@@ -100,25 +102,21 @@ Future<void> openCoach(BuildContext c, {String? ask, bool talk = false}) {
       .push(themedRoute((_) => w, name: w.runtimeType.toString()));
 }
 
-/// What the coach is called: the buddy's name once the person gave it one.
-String coachDisplayName(AppLocalizations? l) {
-  final name = buddyNameClean(Prefs.getString(Prefs.coachBuddyName, ''));
-  return name.isEmpty ? (l?.coachNavTitle ?? 'Coach') : name;
-}
-
 /// The coach's place in every tab's header, beside the avatar.
 class CoachButton extends StatelessWidget {
   const CoachButton({super.key});
 
+  // A tab stays built behind the page the name is changed on.
   @override
-  Widget build(BuildContext c) {
+  Widget build(BuildContext c) => ListenableBuilder(
+      listenable: coachNameChanged, builder: (c, _) => _button(c));
+
+  Widget _button(BuildContext c) {
     final p = P.of(c);
     final l = AppLocalizations.of(c);
     final ink = p.on(kCoachAccent);
     return Pressable(
-      semanticLabel: coachReady(c)
-          ? (l?.homeAskCoach ?? 'Ask the coach')
-          : (l?.homeCoachSetUpChip ?? 'Set up the coach'),
+      semanticLabel: coachReady(c) ? coachAskText(l) : coachSetUpText(l),
       onTap: () => openCoach(c),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: S.x3, vertical: S.x2),
@@ -150,12 +148,15 @@ class AskCoachRow extends StatelessWidget {
   @override
   Widget build(BuildContext c) => Padding(
         padding: const EdgeInsets.only(top: S.x3),
-        child: detailLinkRow(
-            c,
-            LucideIcons.sparkles,
-            AppLocalizations.of(c)?.homeAskCoach ?? 'Ask the coach',
-            question,
-            () => openCoach(c, ask: question)),
+        child: ListenableBuilder(
+          listenable: coachNameChanged,
+          builder: (c, _) => detailLinkRow(
+              c,
+              LucideIcons.sparkles,
+              coachAskText(AppLocalizations.of(c)),
+              question,
+              () => openCoach(c, ask: question)),
+        ),
       );
 }
 
@@ -607,7 +608,9 @@ class _CoachScreenState extends State<CoachScreen> {
               _MenuRow(
                 LucideIcons.smile,
                 l?.buddyMenuTitle ?? 'Name and personality',
-                sub: l?.buddyMenuSub ?? 'Make the coach your own buddy',
+                sub: savedBuddyName().isEmpty
+                    ? l?.buddyMenuSub ?? 'Make the coach your own buddy'
+                    : savedBuddyName(),
                 onTap: () async {
                   Navigator.of(sheet).pop();
                   await Navigator.of(context).push(
@@ -847,7 +850,7 @@ class _CoachScreenState extends State<CoachScreen> {
         children: [
           const SizedBox(height: S.x4),
           StatusCard(
-            l?.coachNotSetUpTitle ?? 'The coach is not set up',
+            coachNotSetUpText(l),
             l?.coachNotSetUpBody ??
                 'Pick a model on your own computer, or any OpenAI-compatible provider with your own key.',
             fix: l?.coachChooseModelFix ?? 'Choose a model',
@@ -864,8 +867,7 @@ class _CoachScreenState extends State<CoachScreen> {
           const SizedBox(height: S.x4),
           StatusCard(
             l?.coachNoDataTitle ?? 'No data to read yet',
-            l?.coachNoDataBody ??
-                'The coach answers from your scored days, and there are none on this phone yet. Wear the band overnight and sync in the morning.',
+            coachNoDataText(l),
             icon: LucideIcons.database,
           ),
         ],
@@ -1061,7 +1063,7 @@ class _CoachScreenState extends State<CoachScreen> {
               border: Border.all(color: p.line),
             ),
             child: Semantics(
-              label: l?.coachAskLabel ?? 'Ask the coach',
+              label: coachAskFieldText(l),
               textField: true,
               child: TextField(
                 controller: _input,
@@ -2178,13 +2180,8 @@ class _CoachSetupState extends State<CoachSetup> with WidgetsBindingObserver {
                       // shared-network address may be used without a key even if another device owns it.
                       Text(
                         isPrivateCoachHost(_base.text.trim())
-                            ? (l?.coachLocalDataNote ??
-                                'Your questions and the rows the coach reads stay on '
-                                    'your own machine, unless Ollama or LM Studio is '
-                                    'running a cloud model there.')
-                            : (l?.coachCloudSentNote ??
-                                'Your questions, your notes and the rows the coach '
-                                    'reads are sent to this endpoint.'),
+                            ? coachLocalNoteText(l)
+                            : coachCloudNoteText(l),
                         style: F.cap.copyWith(color: p.ink3, height: 1.5),
                       ),
                       // The guide's local-address step points here: the computer
@@ -2321,7 +2318,7 @@ class _CoachSetupState extends State<CoachSetup> with WidgetsBindingObserver {
                             OsTextField(
                               fieldKey: CoachSetup.notesKey,
                               controller: _notes,
-                              label: l?.coachNotesLabel ?? 'Notes for the coach',
+                              label: coachNotesText(l),
                               hint: l?.coachNotesHint ??
                                   'e.g. Training for a half marathon in April. Keep answers short.',
                               lines: 5,
@@ -2329,8 +2326,7 @@ class _CoachSetupState extends State<CoachSetup> with WidgetsBindingObserver {
                             ),
                             const SizedBox(height: S.x2),
                             Text(
-                              l?.coachNotesHelp ??
-                                  'Sent with every question in the coach chat, to the same model as your data. The coach’s own rules still come first. Saved as you type.',
+                              coachNotesHelpText(l),
                               style: F.cap.copyWith(color: p.ink3, height: 1.5),
                             ),
                             if (_notesUnsaved) ...[

@@ -408,6 +408,8 @@ const _notComponents = {
   'SlotTable', 'SlotMark', 'PairNote', 'CategoryFilterPills',
   'ResetStepsView', 'PairingModeSection',
   'PairBandView',
+  // The band's picture and the card after a pairing: connected_card_test.dart.
+  'BandPicture', 'BandHero', 'ConnectedCard',
   'PairChoiceSheet', 'PairStepRow', 'TextLinkButton', 'ChoiceRow',
   'DeviceSlotCard',
   // tabs and drill-downs

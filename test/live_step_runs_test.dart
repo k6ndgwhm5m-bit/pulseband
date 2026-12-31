@@ -70,6 +70,26 @@ void main() {
 
   // ── the pure fold ──────────────────────────────────────────────────────────
   group('GaitRuns', () {
+    test('a run keeps its minutes, and a copy of it does too', () {
+      final g = GaitRuns()
+        ..addChunk(endTs: 1060, seconds: 60, rawSteps: 20, floorTs: 1000)
+        ..addChunk(endTs: 1120, seconds: 60, rawSteps: 110, floorTs: 1000);
+      const minutes = [
+        (rawSteps: 20, seconds: 60),
+        (rawSteps: 110, seconds: 60),
+      ];
+      final run = g.runs.single;
+      expect(run.chunks, minutes);
+      final copy = GaitRuns()
+        ..addChunk(
+            endTs: run.endTs,
+            seconds: run.seconds,
+            rawSteps: run.rawSteps,
+            floorTs: run.startTs,
+            chunks: run.chunks);
+      expect(copy.runs.single.chunks, minutes);
+    });
+
     test('back-to-back counting minutes are ONE run', () {
       final g = GaitRuns();
       for (var i = 1; i <= 4; i++) {

@@ -164,9 +164,13 @@ double? liveSignalRateHz(int samples, int? startMs, int? endMs,
   return hz;
 }
 
+/// One counted piece of signal: its pre-gain steps and its sampled seconds.
+typedef StepChunk = ({int rawSteps, int seconds});
+
 /// One contiguous stretch of streamed signal in which the pedometer counted.
 class LiveStepRun {
-  const LiveStepRun(this.startTs, this.endTs, this.rawSteps);
+  const LiveStepRun(this.startTs, this.endTs, this.rawSteps,
+      {this.chunks = const []});
 
   /// Epoch seconds in the BAND's record-time base — the same base
   /// `live_coverage` rows are compared in.
@@ -175,6 +179,12 @@ class LiveStepRun {
 
   /// PRE-gain count. See the file header.
   final int rawSteps;
+
+  /// The counted pieces this run was built from, oldest first (a minute each,
+  /// the last one often shorter). A personal calibration needs the pace of each:
+  /// the average over the run is dragged down by its half-still first and last
+  /// minutes.
+  final List<StepChunk> chunks;
 
   int get seconds => endTs - startTs;
 
@@ -206,14 +216,17 @@ class GaitRuns {
   /// [floorTs] is the session's first sampled second; a chunk is never allowed
   /// to claim signal from before it (the first chunk of a session ends slightly
   /// under 60 s after the first frame, because the frames carrying its samples
-  /// took wall time to arrive).
+  /// took wall time to arrive). [chunks] is for a run copied from another list,
+  /// so its pieces are not flattened into one.
   void addChunk({
     required int endTs,
     required int seconds,
     required int rawSteps,
     required int floorTs,
+    List<StepChunk>? chunks,
   }) {
     if (rawSteps <= 0 || seconds <= 0) return;
+    final pieces = chunks ?? [(rawSteps: rawSteps, seconds: seconds)];
     var startTs = endTs - seconds;
     if (startTs < floorTs) startTs = floorTs;
     if (endTs <= startTs) return;
@@ -231,10 +244,11 @@ class GaitRuns {
           last.startTs,
           endTs > last.endTs ? endTs : last.endTs,
           last.rawSteps + rawSteps,
+          chunks: [...last.chunks, ...pieces],
         );
         return;
       }
     }
-    _runs.add(LiveStepRun(startTs, endTs, rawSteps));
+    _runs.add(LiveStepRun(startTs, endTs, rawSteps, chunks: pieces));
   }
 }

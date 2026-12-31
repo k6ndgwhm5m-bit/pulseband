@@ -5216,5 +5216,17 @@
   "muscleHamstrings": "Femorali",
   "muscleHamstringsDoes": "Piega il ginocchio",
   "muscleCalves": "Polpacci",
-  "muscleCalvesDoes": "Ti solleva sulle punte"
+  "muscleCalvesDoes": "Ti solleva sulle punte",
+  "coachNamedAsk": "Chiedi a {name}",
+  "coachNamedSetUp": "Configura {name}",
+  "coachNamedNotSetUp": "{name} non è configurato",
+  "coachNamedNoData": "{name} risponde in base ai tuoi giorni calcolati, e su questo telefono non ce ne sono ancora. Indossa la fascia durante la notte e sincronizza al mattino.",
+  "coachNamedNotes": "Note per {name}",
+  "coachNamedNotesHelp": "Viene inviato con ogni domanda nella chat con {name}, allo stesso modello dei tuoi dati. Le regole integrate restano prioritarie. Si salva mentre scrivi.",
+  "coachNamedEcg": "{name} legge la forma d'onda.",
+  "coachNamedContext": "Cosa può usare {name}",
+  "coachNamedWeather": "Consente a {name} di controllare meteo, qualità dell'aria e pollini, aggiunge una nota su caldo o aria agli allenamenti all'aperto e confronta in Salute le notti dopo i giorni di aria cattiva.",
+  "coachNamedCalendar": "Consente a {name} di leggere il calendario e aggiungere gli eventi che approvi",
+  "coachNamedLocalNote": "Le tue domande e le righe lette da {name} restano sulla tua macchina, a meno che Ollama o LM Studio non stiano eseguendo lì un modello cloud.",
+  "coachNamedCloudNote": "Le tue domande, le tue note e le righe lette da {name} vengono inviate a questo endpoint."
 }
