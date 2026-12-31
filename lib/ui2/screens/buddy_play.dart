@@ -23,6 +23,7 @@ import '../skeleton/guide_plot.dart' show GuideDecoration;
 import '../ui2.dart';
 import 'buddy.dart' show buddyTone;
 import 'buddy_mascot.dart';
+import 'coach.dart' show kCoachAccent;
 import 'home_screen.dart' show pad;
 import 'pose_camera.dart';
 

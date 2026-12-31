@@ -95,7 +95,7 @@ void main() {
   for (final woman in [true, false]) {
     testWidgets('a tap names the muscle and its exercises (woman: $woman)',
         (t) async {
-      await Prefs.setString(Prefs.muscleBody, woman ? 'female' : 'male');
+      Prefs.setString(Prefs.muscleBody, woman ? 'female' : 'male');
       await _pump(t);
       for (final back in [false, true]) {
         await t.tap(find.text(back ? 'Back' : 'Front'));
@@ -126,7 +126,7 @@ void main() {
   testWidgets('an exercise opens its picture; large text fits; the muscles '
       'are buttons to a screen reader', (t) async {
     final handle = t.ensureSemantics();
-    await Prefs.setString(Prefs.muscleBody, 'male');
+    Prefs.setString(Prefs.muscleBody, 'male');
     await _pump(t, text: 2);
     expect(find.semantics.byLabel('Chest'), findsOne);
     final chart = BodyChart(woman: false, back: false);

@@ -16,6 +16,7 @@ import '../activity/exercise_figure.dart';
 import '../activity/muscles.dart';
 import '../skeleton/guide_plot.dart' show GuideDecoration;
 import '../ui2.dart';
+import 'coach.dart' show kCoachAccent;
 
 class MusclesScreen extends StatefulWidget {
   const MusclesScreen({super.key});
@@ -312,8 +313,10 @@ class BodyFigurePainter extends CustomPainter implements GuideDecoration {
       old.lit != lit;
 
   @override
-  bool shouldRebuildSemantics(BodyFigurePainter old) =>
-      old.chart != chart || old.l != l || old.onMuscle != onMuscle;
+  bool shouldRebuildSemantics(BodyFigurePainter oldDelegate) =>
+      oldDelegate.chart != chart ||
+      oldDelegate.l != l ||
+      oldDelegate.onMuscle != onMuscle;
 }
 
 class _MuscleSheet extends StatefulWidget {

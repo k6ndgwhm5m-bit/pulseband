@@ -107,7 +107,9 @@ class MoveReader {
         _tries.map(of).reduce((a, b) => a + b) / _tries.length;
     final (h, s, b) = (mean((t) => t.$2), mean((t) => t.$3), mean((t) => t.$4));
     if (_tries.any((t) => (t.$2 - h).abs() > .08 * b)) return;
-    (_hip, _shoulder, _back) = (h, s, b);
+    _hip = h;
+    _shoulder = s;
+    _back = b;
     _tries.clear();
   }
 }

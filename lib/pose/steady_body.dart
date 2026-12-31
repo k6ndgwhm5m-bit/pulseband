@@ -65,7 +65,10 @@ class _Track {
         leap = to;
         return;
       }
-      (now, at, leap, _speed) = (to, atMs, null, 0);
+      now = to;
+      at = atMs;
+      leap = null;
+      _speed = 0;
       return;
     }
     leap = null;
