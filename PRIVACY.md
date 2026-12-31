@@ -139,6 +139,18 @@ Timed balance, strength and flexibility tests use the same camera view.
   The numbers are part of a backup you make yourself, and are erased with the
   rest of the App's data.
 
+**Pip Trainer (the separate trainer app)**
+Pip Trainer is the buddy on its own. It has no band, no account and no health
+records, and it sends no usage figures or crash reports of its own.
+
+- **Your chat goes only to the model you choose**, when you send a question: the
+  last lines of the chat, the buddy's name and personality, and your note. The
+  key, or the ChatGPT or OpenRouter sign-in, works as described above.
+- **The chat is kept on the phone**, the last 60 lines of it, until you start a
+  new chat or remove the app.
+- **Talking, the position check and body tests** work as described above,
+  including what is said there about ML Kit on Android.
+
 **Voice cues (optional)**
 Spoken cues during workouts (rest, rest over and workout done) use a voice
 pack that you download yourself. Nothing is bundled with the App and nothing is

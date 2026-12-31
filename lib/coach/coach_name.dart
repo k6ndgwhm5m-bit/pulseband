@@ -9,6 +9,7 @@ import 'package:flutter/foundation.dart' show ValueNotifier;
 
 import '../l10n/app_localizations.dart';
 import '../state/prefs.dart';
+import '../trainer/trainer_mode.dart';
 import 'coach_prompt.dart' show buddyNameClean;
 
 /// Goes up when the name is saved, so a page still open behind redraws.
@@ -40,8 +41,9 @@ String coachNoDataText(AppLocalizations? l) =>
 String coachNotesText(AppLocalizations? l) =>
     _pick(l, (l) => l.coachNotesLabel, (l, n) => l.coachNamedNotes(n));
 
-String coachNotesHelpText(AppLocalizations? l) =>
-    _pick(l, (l) => l.coachNotesHelp, (l, n) => l.coachNamedNotesHelp(n));
+String coachNotesHelpText(AppLocalizations? l) => trainerApp
+    ? _text(l).trainerNotesHelp
+    : _pick(l, (l) => l.coachNotesHelp, (l, n) => l.coachNamedNotesHelp(n));
 
 String coachEcgText(AppLocalizations? l) =>
     _pick(l, (l) => l.ecgAnalyzeSub, (l, n) => l.coachNamedEcg(n));
@@ -55,15 +57,20 @@ String coachWeatherText(AppLocalizations? l) =>
 String coachCalendarText(AppLocalizations? l) => _pick(
     l, (l) => l.connectedAppsCalendarSub, (l, n) => l.coachNamedCalendar(n));
 
-String coachLocalNoteText(AppLocalizations? l) =>
-    _pick(l, (l) => l.coachLocalDataNote, (l, n) => l.coachNamedLocalNote(n));
+String coachLocalNoteText(AppLocalizations? l) => trainerApp
+    ? _text(l).trainerLocalNote
+    : _pick(l, (l) => l.coachLocalDataNote, (l, n) => l.coachNamedLocalNote(n));
 
-String coachCloudNoteText(AppLocalizations? l) =>
-    _pick(l, (l) => l.coachCloudSentNote, (l, n) => l.coachNamedCloudNote(n));
+String coachCloudNoteText(AppLocalizations? l) => trainerApp
+    ? _text(l).trainerCloudNote
+    : _pick(l, (l) => l.coachCloudSentNote, (l, n) => l.coachNamedCloudNote(n));
+
+AppLocalizations _text(AppLocalizations? l) =>
+    l ?? lookupAppLocalizations(const Locale('en'));
 
 String _pick(AppLocalizations? l, String Function(AppLocalizations) plain,
     String Function(AppLocalizations, String) named) {
-  final t = l ?? lookupAppLocalizations(const Locale('en'));
+  final t = _text(l);
   final name = savedBuddyName();
   return name.isEmpty ? plain(t) : named(t, name);
 }

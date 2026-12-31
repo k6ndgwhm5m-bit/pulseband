@@ -14,6 +14,7 @@ import '../../coach/coach_prompt.dart'
 import '../../l10n/app_localizations.dart';
 import '../../state/prefs.dart';
 import '../../theme/theme_switcher.dart' show themedRoute;
+import '../../trainer/trainer_mode.dart';
 import '../../voice/buddy_voice.dart';
 import '../guides/guide_runner.dart' show GuideRunner;
 import '../ui2.dart';
@@ -338,8 +339,11 @@ class _BuddyScreenState extends State<BuddyScreen> {
               ),
               const SizedBox(height: S.x3),
               Text(
-                l?.buddyHelp ??
-                    'Your buddy answers from your own numbers. The name and personality change how it talks, never the numbers. They are sent with each question to the model you chose.',
+                trainerApp
+                    ? (l?.trainerBuddyHelp ??
+                        'The name and personality change how your trainer talks. They are sent with each question to the model you chose.')
+                    : (l?.buddyHelp ??
+                        'Your buddy answers from your own numbers. The name and personality change how it talks, never the numbers. They are sent with each question to the model you chose.'),
                 style: F.cap.copyWith(color: p.ink3, height: 1.5),
               ),
               if (_refused.isNotEmpty) ...[

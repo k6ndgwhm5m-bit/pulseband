@@ -125,6 +125,8 @@ Future<void> _setup(WidgetTester t, CoachConfig config) async {
 
 Future<void> _send(WidgetTester t, String text) async {
   await t.enterText(find.byType(TextField), text);
+  // An empty field shows the microphone in its place.
+  await t.pump();
   await t.tap(_press('Send'));
   await settleLiveGuide(t, frames: 14);
   for (

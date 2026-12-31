@@ -5228,5 +5228,18 @@
   "coachNamedWeather": "让 {name} 查看天气、空气质量和花粉，为户外训练添加高温或空气提示，并在健康页比较空气差的日子之后的夜晚。",
   "coachNamedCalendar": "让 {name} 读取你的日历，并添加经你同意的日程",
   "coachNamedLocalNote": "你的问题以及 {name} 读取的数据都保留在你自己的电脑上，除非 Ollama 或 LM Studio 在上面运行的是云端模型。",
-  "coachNamedCloudNote": "你的问题、你的备注以及 {name} 读取的数据会被发送到这个端点。"
+  "coachNamedCloudNote": "你的问题、你的备注以及 {name} 读取的数据会被发送到这个端点。",
+  "trainerHello": "认识你的教练",
+  "trainerCardAsk": "可以问动作、训练或饮食",
+  "trainerSkip": "跳过",
+  "trainerWellDone": "做得好！",
+  "trainerNoAnswer": "没有收到回答，请重试。",
+  "trainerStarterPlan": "给我一个简单的三天训练计划",
+  "trainerStarterHome": "在家没有器械可以练什么？",
+  "trainerStarterWarmUp": "我该怎么热身？",
+  "trainerSafety": "一般健身建议，并非医疗建议。如有疼痛请停止。",
+  "trainerBuddyHelp": "名字和性格会改变教练的说话方式，并随每个问题发送给你选择的模型。",
+  "trainerCloudNote": "你的聊天和备注会发送到此地址。",
+  "trainerLocalNote": "你的聊天留在你自己的电脑上，除非 Ollama 或 LM Studio 在那里运行云端模型。",
+  "trainerNotesHelp": "随每个问题一起发送。告诉教练你的目标、器械或旧伤。输入时自动保存。"
 }

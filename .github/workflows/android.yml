@@ -62,3 +62,62 @@ jobs:
           path: Pip.apk
           if-no-files-found: error
           retention-days: 14
+
+  # The buddy-only app in trainer/. It shares Pip's code and nothing else.
+  trainer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # Same Flutter as test.yml and build.yml.
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.6'
+          cache: true
+
+      - name: Write .env
+        run: |
+          echo "COMPANION_URL=" > .env
+          echo "ENABLE_HEALTH_DATA_CONTRIBUTION=false" >> .env
+
+      - run: flutter pub get
+
+      - run: python3 trainer/prepare.py
+
+      - name: Build
+        working-directory: trainer
+        run: >-
+          flutter build apk --release --target-platform android-arm64
+          --dart-define-from-file=../.env
+
+      - name: Verify
+        run: |
+          set -euo pipefail
+          aapt2=$(find "$ANDROID_HOME/build-tools" -name aapt2 -type f | sort -V | tail -1)
+          test -n "$aapt2"
+          apk=trainer/build/app/outputs/flutter-apk/app-release.apk
+          "$aapt2" dump permissions "$apk" | tee permissions.txt
+          # Nothing beyond what the app says it uses may slip in with a plugin.
+          extra=$(sed -n "s/^uses-permission: name='\(android\.permission\.[A-Z_]*\)'.*/\1/p" permissions.txt |
+            grep -vxE 'android\.permission\.(INTERNET|CAMERA|RECORD_AUDIO|ACCESS_NETWORK_STATE|ACCESS_WIFI_STATE|WAKE_LOCK)' || true)
+          test -z "$extra" || { echo "unexpected: $extra"; exit 1; }
+          python3 .github/scripts/verify_apk.py "$apk" --pubspec trainer/pubspec.yaml \
+            --variant arm64-v8a --aapt2 "$aapt2" \
+            --application-id io.github.k6ndgwhm5m_bit.piptrainer
+          "$(dirname "$aapt2")/apksigner" verify "$apk"
+          cp "$apk" PipTrainer.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trainer-android
+          path: PipTrainer.apk
+          if-no-files-found: error
+          retention-days: 14

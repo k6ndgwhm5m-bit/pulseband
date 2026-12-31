@@ -5214,5 +5214,18 @@
   "coachNamedWeather": "Permite que {name} consulte o clima, a qualidade do ar e o pólen, adiciona um aviso de calor ou de ar aos treinos ao ar livre e compara em Saúde suas noites após dias de ar ruim.",
   "coachNamedCalendar": "Permite que {name} leia seu calendário e adicione os eventos que você aprovar",
   "coachNamedLocalNote": "Suas perguntas e as linhas que {name} lê ficam na sua própria máquina, a menos que o Ollama ou o LM Studio esteja rodando um modelo na nuvem por lá.",
-  "coachNamedCloudNote": "Suas perguntas, suas notas e as linhas que {name} lê são enviadas a este endpoint."
+  "coachNamedCloudNote": "Suas perguntas, suas notas e as linhas que {name} lê são enviadas a este endpoint.",
+  "trainerHello": "Conheça seu treinador",
+  "trainerCardAsk": "Pergunte sobre exercícios, treinos ou alimentação",
+  "trainerSkip": "Pular",
+  "trainerWellDone": "Muito bem!",
+  "trainerNoAnswer": "Nenhuma resposta chegou. Tente de novo.",
+  "trainerStarterPlan": "Monte um plano simples de 3 dias",
+  "trainerStarterHome": "O que posso fazer em casa sem equipamento?",
+  "trainerStarterWarmUp": "Como devo me aquecer?",
+  "trainerSafety": "Dicas gerais de exercício, não é orientação médica. Pare se sentir dor.",
+  "trainerBuddyHelp": "O nome e a personalidade mudam o jeito de falar do seu treinador. São enviados com cada pergunta ao modelo que você escolheu.",
+  "trainerCloudNote": "Sua conversa e sua nota são enviadas para este endereço.",
+  "trainerLocalNote": "Sua conversa fica no seu próprio computador, a menos que o Ollama ou o LM Studio use um modelo na nuvem.",
+  "trainerNotesHelp": "Enviado com cada pergunta. Conte ao treinador seu objetivo, seus equipamentos ou uma lesão antiga. Salvo enquanto você digita."
 }

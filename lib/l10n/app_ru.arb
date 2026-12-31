@@ -10958,5 +10958,18 @@
   "coachNamedLocalNote": "Ваши вопросы и строки данных, которые читает {name}, остаются на вашем компьютере, если только Ollama или LM Studio не запускает на нём облачную модель.",
   "@coachNamedLocalNote": {"placeholders": {"name": {"type": "String"}}},
   "coachNamedCloudNote": "Ваши вопросы, ваши заметки и строки данных, которые читает {name}, отправляются на этот адрес.",
-  "@coachNamedCloudNote": {"placeholders": {"name": {"type": "String"}}}
+  "@coachNamedCloudNote": {"placeholders": {"name": {"type": "String"}}},
+  "trainerHello": "Познакомьтесь с тренером",
+  "trainerCardAsk": "Спросите об упражнениях, тренировках или питании",
+  "trainerSkip": "Пропустить",
+  "trainerWellDone": "Отлично!",
+  "trainerNoAnswer": "Ответ не пришёл. Попробуйте ещё раз.",
+  "trainerStarterPlan": "Составь простой план тренировок на 3 дня",
+  "trainerStarterHome": "Что можно делать дома без оборудования?",
+  "trainerStarterWarmUp": "Как правильно разминаться?",
+  "trainerSafety": "Общие советы по фитнесу, а не медицинская помощь. Остановитесь, если что-то болит.",
+  "trainerBuddyHelp": "Имя и характер меняют манеру речи тренера. Они отправляются с каждым вопросом выбранной модели.",
+  "trainerCloudNote": "Ваш чат и ваша заметка отправляются на этот адрес.",
+  "trainerLocalNote": "Ваш чат остаётся на вашем компьютере, если Ollama или LM Studio не используют на нём облачную модель.",
+  "trainerNotesHelp": "Отправляется с каждым вопросом. Расскажите тренеру о цели, оборудовании или старой травме. Сохраняется при вводе."
 }

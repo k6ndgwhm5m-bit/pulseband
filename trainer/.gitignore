@@ -1,0 +1,9 @@
+# Made by prepare.py from native/ and `flutter create`.
+/android/
+/ios/
+/build/
+/.dart_tool/
+/.flutter-plugins-dependencies
+/.metadata
+/*.iml
+/pubspec.lock

@@ -96,3 +96,60 @@ jobs:
           path: Pip.ipa
           if-no-files-found: error
           retention-days: 14
+
+  # The buddy-only app in trainer/: no Watch app, widgets or special permissions.
+  trainer:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Select the newest Xcode
+        run: |
+          pick=$(for x in /Applications/Xcode*.app; do
+            v=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' \
+              "$x/Contents/Info.plist" 2>/dev/null) && echo "$v $x"
+          done | sort -V | tail -1)
+          sudo xcode-select -s "${pick#* }/Contents/Developer"
+          xcodebuild -version
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.6'
+          cache: true
+
+      - name: Write .env
+        run: |
+          echo "COMPANION_URL=" > .env
+          echo "ENABLE_HEALTH_DATA_CONTRIBUTION=false" >> .env
+
+      - run: flutter pub get
+
+      - run: python3 trainer/prepare.py
+
+      - name: Build
+        working-directory: trainer
+        run: flutter build ios --release --no-codesign --dart-define-from-file=../.env
+
+      - name: Sign ad hoc and package
+        working-directory: trainer/build/ios/iphoneos
+        run: |
+          set -euo pipefail
+          find Runner.app \( -name '*.framework' -o -name '*.dylib' \) -print0 |
+            while IFS= read -r -d '' f; do codesign -f -s - "$f"; done
+          codesign -f -s - Runner.app
+          codesign --verify --deep --strict Runner.app
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' Runner.app/Info.plist)" = \
+            io.github.k6ndgwhm5m-bit.piptrainer
+          mkdir -p Payload
+          cp -R Runner.app Payload/Runner.app
+          zip -qr -y "$GITHUB_WORKSPACE/PipTrainer.ipa" Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trainer-iphone
+          path: PipTrainer.ipa
+          if-no-files-found: error
+          retention-days: 14

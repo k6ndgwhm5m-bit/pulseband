@@ -21191,5 +21191,18 @@
   "coachNamedLocalNote": "Your questions and the rows {name} reads stay on your own machine, unless Ollama or LM Studio is running a cloud model there.",
   "@coachNamedLocalNote": {"description": "Shown in place of the coach wording once the person has named their buddy. {name} is that name.", "placeholders": {"name": {"type": "String"}}},
   "coachNamedCloudNote": "Your questions, your notes and the rows {name} reads are sent to this endpoint.",
-  "@coachNamedCloudNote": {"description": "Shown in place of the coach wording once the person has named their buddy. {name} is that name.", "placeholders": {"name": {"type": "String"}}}
+  "@coachNamedCloudNote": {"description": "Shown in place of the coach wording once the person has named their buddy. {name} is that name.", "placeholders": {"name": {"type": "String"}}},
+  "trainerHello": "Meet your trainer",
+  "trainerCardAsk": "Ask about exercises, workouts or food",
+  "trainerSkip": "Skip",
+  "trainerWellDone": "Well done!",
+  "trainerNoAnswer": "No answer came back. Try again.",
+  "trainerStarterPlan": "Make me a simple 3-day workout plan",
+  "trainerStarterHome": "What can I do at home without equipment?",
+  "trainerStarterWarmUp": "How should I warm up?",
+  "trainerSafety": "General fitness advice, not medical advice. Stop if anything hurts.",
+  "trainerBuddyHelp": "The name and personality change how your trainer talks. They are sent with each question to the model you chose.",
+  "trainerCloudNote": "Your chat and your note are sent to this endpoint.",
+  "trainerLocalNote": "Your chat stays on your own machine, unless Ollama or LM Studio is running a cloud model there.",
+  "trainerNotesHelp": "Sent with every question. Tell your trainer your goal, your equipment or an old injury. Saved as you type."
 }

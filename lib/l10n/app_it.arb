@@ -5228,5 +5228,18 @@
   "coachNamedWeather": "Consente a {name} di controllare meteo, qualità dell'aria e pollini, aggiunge una nota su caldo o aria agli allenamenti all'aperto e confronta in Salute le notti dopo i giorni di aria cattiva.",
   "coachNamedCalendar": "Consente a {name} di leggere il calendario e aggiungere gli eventi che approvi",
   "coachNamedLocalNote": "Le tue domande e le righe lette da {name} restano sulla tua macchina, a meno che Ollama o LM Studio non stiano eseguendo lì un modello cloud.",
-  "coachNamedCloudNote": "Le tue domande, le tue note e le righe lette da {name} vengono inviate a questo endpoint."
+  "coachNamedCloudNote": "Le tue domande, le tue note e le righe lette da {name} vengono inviate a questo endpoint.",
+  "trainerHello": "Ecco il tuo trainer",
+  "trainerCardAsk": "Chiedi di esercizi, allenamenti o alimentazione",
+  "trainerSkip": "Salta",
+  "trainerWellDone": "Ben fatto!",
+  "trainerNoAnswer": "Nessuna risposta ricevuta. Riprova.",
+  "trainerStarterPlan": "Fammi un programma semplice di 3 giorni",
+  "trainerStarterHome": "Cosa posso fare a casa senza attrezzi?",
+  "trainerStarterWarmUp": "Come devo riscaldarmi?",
+  "trainerSafety": "Consigli generali di fitness, non un parere medico. Fermati se senti dolore.",
+  "trainerBuddyHelp": "Il nome e il carattere cambiano il modo di parlare del tuo trainer. Vengono inviati con ogni domanda al modello scelto.",
+  "trainerCloudNote": "La chat e la tua nota vengono inviate a questo indirizzo.",
+  "trainerLocalNote": "La chat resta sul tuo computer, a meno che Ollama o LM Studio non usi lì un modello cloud.",
+  "trainerNotesHelp": "Inviato con ogni domanda. Di’ al tuo trainer il tuo obiettivo, i tuoi attrezzi o un vecchio infortunio. Salvato mentre scrivi."
 }

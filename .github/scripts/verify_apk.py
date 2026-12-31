@@ -82,9 +82,11 @@ def main():
     parser.add_argument("--pubspec", type=Path, default=Path("pubspec.yaml"))
     parser.add_argument("--variant", choices=VARIANT_ABIS, required=True)
     parser.add_argument("--aapt2", default="aapt2")
+    parser.add_argument("--application-id", default=APPLICATION_ID)
     args = parser.parse_args()
     try:
-        result = verify_apk(args.apk, args.pubspec, args.variant, args.aapt2)
+        result = verify_apk(args.apk, args.pubspec, args.variant, args.aapt2,
+                            args.application_id)
     except (ValueError, OSError, zipfile.BadZipFile, subprocess.CalledProcessError) as error:
         print(f"APK verification failed: {error}", file=sys.stderr)
         return 1

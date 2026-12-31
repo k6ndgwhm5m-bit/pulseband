@@ -35,10 +35,10 @@ class VerifyApkTest(unittest.TestCase):
                     if f"lib/{abi}/{library}" not in omit:
                         archive.writestr(f"lib/{abi}/{library}", b"x")
 
-    def verify(self, variant="arm64-v8a", error=None):
+    def verify(self, variant="arm64-v8a", error=None, extra=()):
         result = subprocess.run(
             [sys.executable, str(SCRIPT), str(self.apk), "--pubspec", str(self.pubspec),
-             "--aapt2", str(self.aapt2), "--variant", variant],
+             "--aapt2", str(self.aapt2), "--variant", variant, *extra],
             capture_output=True, text=True)
         if error:
             self.assertNotEqual(result.returncode, 0, result.stdout)
@@ -59,6 +59,13 @@ class VerifyApkTest(unittest.TestCase):
         self.verify(error="versionCode")
         self.badging(package="other.app")
         self.verify(error="name")
+
+    def test_checks_the_application_id_it_is_given(self):
+        self.package()
+        self.badging(package="other.app")
+        self.verify(extra=("--application-id", "other.app"))
+        self.badging()
+        self.verify(extra=("--application-id", "other.app"), error="name")
 
     def test_rejects_wrong_abi_set_or_missing_flutter_library(self):
         self.package(("arm64-v8a", "x86_64"))

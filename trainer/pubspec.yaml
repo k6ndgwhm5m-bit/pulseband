@@ -1,0 +1,48 @@
+name: pip_trainer
+description: The buddy as a simple trainer. No band, no account.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.4
+
+# The screens are Pip's own (lib/trainer). prepare.py copies Pip's lock file, so
+# both apps are built from the same versions.
+dependencies:
+  flutter:
+    sdk: flutter
+  openstrap_edge:
+    path: ..
+
+dev_dependencies:
+  flutter_launcher_icons: ^0.13.1
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "icon.png"
+  remove_alpha_ios: true
+  adaptive_icon_background: "#0F3B3A"
+  adaptive_icon_foreground: "icon_adaptive.png"
+
+# assets is a link to Pip's folder: only what the trainer shows is listed.
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/images/2.0x/
+    - assets/images/3.0x/
+    - assets/exercise_drawings/
+  fonts:
+    - family: Manrope
+      fonts:
+        - asset: assets/fonts/Manrope/Manrope-400.ttf
+          weight: 400
+        - asset: assets/fonts/Manrope/Manrope-500.ttf
+          weight: 500
+        - asset: assets/fonts/Manrope/Manrope-600.ttf
+          weight: 600
+        - asset: assets/fonts/Manrope/Manrope-700.ttf
+          weight: 700
+        - asset: assets/fonts/Manrope/Manrope-800.ttf
+          weight: 800
