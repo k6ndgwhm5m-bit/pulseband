@@ -59,7 +59,7 @@ typedef TrainerLine = ({bool mine, String text});
 
 /// The chat, kept in this phone's settings and nowhere else.
 abstract final class TrainerChatStore {
-  static const String key = 'trainer_chat';
+  static const String prefsChat = 'trainer_chat';
 
   /// Lines kept, and lines sent along so the trainer remembers.
   static const int keep = 60;
@@ -68,7 +68,7 @@ abstract final class TrainerChatStore {
   static List<TrainerLine> load() {
     try {
       return [
-        for (final e in jsonDecode(Prefs.getString(key, '[]')) as List)
+        for (final e in jsonDecode(Prefs.getString(prefsChat, '[]')) as List)
           if (e is Map && e['text'] is String)
             (mine: e['mine'] == true, text: e['text'] as String),
       ];
@@ -80,7 +80,7 @@ abstract final class TrainerChatStore {
   static void save(List<TrainerLine> lines) {
     final from = lines.length > keep ? lines.length - keep : 0;
     Prefs.setString(
-        key,
+        prefsChat,
         jsonEncode([
           for (final x in lines.skip(from)) {'mine': x.mine, 'text': x.text},
         ]));

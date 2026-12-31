@@ -30,6 +30,8 @@ const _mustTravel = {
   'coach_notes',
   // The AI buddy's name and tone.
   'coach_buddy_name', 'coach_buddy_tone',
+  // The chat in the separate trainer app.
+  'trainer_chat',
   'ai_morning_enabled', 'ai_morning_min', 'ai_evening_enabled', 'ai_evening_min',
   'ai_journal_enabled', 'ai_journal_min',
   // A user setting: the day boundary they chose travels with their habits.

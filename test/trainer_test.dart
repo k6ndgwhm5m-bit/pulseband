@@ -90,7 +90,7 @@ void main() {
       final kept = TrainerChatStore.load();
       expect(kept, hasLength(TrainerChatStore.keep));
       expect(kept.last.text, '99');
-      Prefs.setString(TrainerChatStore.key, 'not json');
+      Prefs.setString(TrainerChatStore.prefsChat, 'not json');
       expect(TrainerChatStore.load(), isEmpty);
     });
 
