@@ -15,7 +15,6 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../pose/buddy_run.dart';
-import '../../pose/pose_check.dart';
 import '../../state/prefs.dart';
 import '../../theme/theme_switcher.dart' show themedRoute;
 import '../../voice/buddy_voice.dart';

@@ -57,6 +57,8 @@ const _mustTravel = {
   'ui.vitals_only',
   // Home opened with everything on it, and Poses read aloud: the user's choice.
   'ui.home_show_all', 'ui.pose_voice',
+  // Buddy Run without jumping and its best scores; the body on Muscles.
+  'ui.buddy_run_jumps', 'ui.buddy_run_best_60', 'ui.muscle_body',
   // Body test results: the user's own record, restored with the rest.
   'body_tests',
   'ui.whats_new_seen_version',
@@ -140,6 +142,7 @@ const _dynamicExamples = {
   r'$_kSlot$cat:${e.dedupeKey}': 'notif_osid:health:2026-09-21:low_read',
   r'$_kOwner$cat:$slot': 'notif_osslot:health:0',
   r'$_kNext$cat': 'notif_osnext:health',
+  r'${Prefs.buddyRunBest}_${widget.seconds}': 'ui.buddy_run_best_60',
   r'nudge.${a.name}.dismissed': 'nudge.discord.dismissed',
   r'nudge.${a.name}.last_shown_ms': 'nudge.discord.last_shown_ms',
 };

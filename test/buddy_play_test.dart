@@ -6,9 +6,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:openstrap_edge/state/prefs.dart';
+import 'package:openstrap_edge/theme/theme_controller.dart';
 import 'package:openstrap_edge/ui2/screens/buddy_play.dart';
 import 'package:openstrap_edge/ui2/screens/pose_camera.dart';
 import 'package:openstrap_edge/ui2/ui2.dart';
@@ -18,12 +20,15 @@ Future<void> _pump(WidgetTester t, Widget home, {double text = 1}) async {
   t.view.physicalSize = const Size(390 * 3, 844 * 3);
   t.view.devicePixelRatio = 3;
   addTearDown(t.view.reset);
-  await t.pumpWidget(MaterialApp(
+  await t.pumpWidget(ChangeNotifierProvider(
+      create: (_) =>
+          ThemeController.seed(AppThemeChoice.light, Brightness.light),
+      child: MaterialApp(
       theme: buildTheme(Brightness.light),
       builder: (c, child) => MediaQuery(
           data: MediaQuery.of(c).copyWith(textScaler: TextScaler.linear(text)),
           child: child!),
-      home: home));
+      home: home)));
   await t.pump();
 }
 

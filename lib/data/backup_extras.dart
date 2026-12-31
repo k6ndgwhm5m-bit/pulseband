@@ -248,7 +248,9 @@ const Map<String, String> kPrefTypes = {
   'sleep.bedtime_guard_enabled': 'bool',
   'sleep_hmm_stages': 'bool',
   'theme_choice': 'string',
+  'ui.buddy_run_jumps': 'bool',
   'ui.home_show_all': 'bool',
+  'ui.muscle_body': 'string',
   'ui.pose_voice': 'bool',
   'ui.shell_tab': 'int',
   'ui.shell_tab.v2': 'int',
@@ -292,6 +294,8 @@ const List<(String, String, String)> kPrefTypeFamilies = [
   ('notif_osid:', '', 'int'),
   ('notif_osslot:', '', 'string'),
   ('notif_osnext:', '', 'int'),
+  // Best score of Buddy Run, one per length of a round.
+  ('ui.buddy_run_best_', '', 'int'),
   ('nudge.', '.dismissed', 'bool'),
   ('nudge.', '.last_shown_ms', 'int'),
   // Per-scale weighing export state. Backed up, but a restore skips it (see

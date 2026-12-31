@@ -15,6 +15,9 @@ import 'package:openstrap_edge/data/backup_extras.dart';
 /// "file|expression|type" -> keys the call can read. The table must give each
 /// one that exact type. `*` as the file skips the file check.
 const _dynamicReads = <String, List<String>>{
+  "buddy_play.dart|'\${Prefs.buddyRunBest}_\$seconds'|int": [
+    'ui.buddy_run_best_60',
+  ],
   'briefing.dart|_slotKey(period|string': ['ai.briefing.morning'],
   'ecg_guard_store.dart|guardKey(serial|bool': ['ecg.guard.S1'],
   'ecg_guard_store.dart|wristKey(serial|string': ['ecg.wrist.S1'],

@@ -94,8 +94,9 @@ final _rules = <_Rule>[
       // The buddy's eyes following a finger is decoration; the tap that makes
       // him play is a Pressable.
       'lib/ui2/screens/buddy_mascot.dart',
-      // Dragging the ball; a screen reader's tap throws it as well.
-      'lib/ui2/screens/buddy_play.dart'},
+      // Which muscle depends on where the finger is; each one is a button of
+      // its own to a screen reader (BodyFigurePainter).
+      'lib/ui2/screens/muscles.dart'},
   ),
 ];
 
