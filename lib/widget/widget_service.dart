@@ -64,6 +64,13 @@ class WidgetService {
   /// Android provider class for the Band Battery widget.
   static const String _batteryAndroidName = 'OpenStrapBatteryWidgetProvider';
 
+  /// The whole class name. home_widget would otherwise look for it under the
+  /// app's id, which is not the package the classes are in
+  /// (android/app/build.gradle.kts).
+  @visibleForTesting
+  static String? androidWidgetClass(String? name) =>
+      name == null ? null : 'wtf.openstrap.openstrap_edge.$name';
+
   /// The other two faces on the same snapshot: last night's sleep, and the
   /// overnight autonomic pair (HRV + resting HR). They read the keys [push]
   /// writes, so they reload with it — a widget left holding yesterday because
@@ -117,7 +124,7 @@ class WidgetService {
     await _shareWithWidgets();
     for (final (ios, android) in _snapshotWidgets) {
       if (android == null && !Platform.isIOS) continue;
-      await HomeWidget.updateWidget(iOSName: ios, androidName: android);
+      await HomeWidget.updateWidget(iOSName: ios, qualifiedAndroidName: androidWidgetClass(android));
     }
   }
 
@@ -779,7 +786,7 @@ class WidgetService {
       await _reloadSnapshotWidgets();
       await HomeWidget.updateWidget(
         iOSName: _batteryIOSName,
-        androidName: _batteryAndroidName,
+        qualifiedAndroidName: androidWidgetClass(_batteryAndroidName),
       );
       await _syncWatch();
     } catch (_) {
@@ -831,7 +838,7 @@ class WidgetService {
           'batt_at', DateTime.now().millisecondsSinceEpoch ~/ 1000);
       await _shareWithWidgets();
       await HomeWidget.updateWidget(
-          iOSName: _batteryIOSName, androidName: _batteryAndroidName);
+          iOSName: _batteryIOSName, qualifiedAndroidName: androidWidgetClass(_batteryAndroidName));
       await _syncWatch();
     } catch (_) {/* widgets unavailable / not configured yet — ignore */}
   }
@@ -848,7 +855,7 @@ class WidgetService {
       // The battery widget shares the Ember/Char surface — retheme it too.
       await HomeWidget.updateWidget(
         iOSName: _batteryIOSName,
-        androidName: _batteryAndroidName,
+        qualifiedAndroidName: androidWidgetClass(_batteryAndroidName),
       );
       await _syncWatch();
     } catch (_) {

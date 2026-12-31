@@ -1,8 +1,9 @@
-// TALKING WITH THE BUDDY: the iPhone's own speech recognition and voice, over
-// one channel (ios/Runner/VoiceBridge.swift).
+// TALKING WITH THE BUDDY: the phone's own speech recognition and voice, over
+// one channel (ios/Runner/VoiceBridge.swift, and on Android
+// android/app/src/buddy/…/VoiceBridge.kt).
 //
 // What is said is turned into text on the phone. Where the phone can only do
-// that by sending the sound to Apple, it is refused ([VoiceProblem.language]).
+// that by sending the sound to a server, it is refused ([VoiceProblem.language]).
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -38,7 +39,9 @@ class BuddyVoice extends ChangeNotifier {
   static bool? debugSupported;
 
   static bool get supported =>
-      debugSupported ?? defaultTargetPlatform == TargetPlatform.iOS;
+      debugSupported ??
+      (defaultTargetPlatform == TargetPlatform.iOS ||
+          defaultTargetPlatform == TargetPlatform.android);
 
   VoiceState _state = VoiceState.idle;
   VoiceState get state => _state;

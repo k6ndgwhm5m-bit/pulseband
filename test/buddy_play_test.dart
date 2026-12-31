@@ -90,7 +90,7 @@ void main() {
     await t.pumpWidget(const SizedBox());
   });
 
-  testWidgets('no camera on Android; the choice of jumping is kept',
+  testWidgets('without the camera there are taps; the choice of jumping is kept',
       (t) async {
     await _pump(t, const BuddyPlayScreen());
     expect(find.text('Start'), findsNothing);
@@ -107,7 +107,7 @@ void main() {
     expect((game.camera, game.seconds, game.jumps), (false, 120, false));
     expect(t.takeException(), isNull);
     await t.pumpWidget(const SizedBox());
-  });
+  }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
 
   testWidgets('with the camera it waits for somebody to stand there',
       (t) async {

@@ -4634,7 +4634,7 @@
   "alarmStaleBody": "Non è più nel tuo elenco. Può ancora suonare se la fascia non riceve la modifica prima di allora.",
   "hueSearching": "Ricerca del tuo Bridge Hue.",
   "settingsQuietHoursRowSubHeld": "Salta le notifiche in questa fascia. La sveglia e i promemoria dei farmaci attivati suonano comunque",
-  "settingsBuzzFromShortcutAndroidSteps": "Invia il broadcast wtf.openstrap.openstrap_edge.BUZZ_STRAP con Package impostato su wtf.openstrap.openstrap_edge e questo token come extra stringa «token». Senza entrambi non succede nulla.",
+  "settingsBuzzFromShortcutAndroidSteps": "Invia il broadcast wtf.openstrap.openstrap_edge.BUZZ_STRAP con Package impostato su io.github.k6ndgwhm5m_bit.pip e questo token come extra stringa «token». Senza entrambi non succede nulla.",
   "settingsBuzzFromShortcutIosSteps": "Nell’app Comandi rapidi aggiungi l’azione «Buzz Band». Vibra solo mentre Pip è connesso alla fascia.",
   "coachBriefingNumbersSub": "I numeri da cui è stato scritto ogni riepilogo",
   "coachCloudSentNote": "Le tue domande, le tue note e le righe lette dal coach vengono inviate a questo endpoint.",

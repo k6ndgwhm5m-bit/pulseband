@@ -5,6 +5,7 @@ import android.content.Context
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.FlutterEngineCache
 import io.flutter.embedding.engine.dart.DartExecutor
+import pulseband.buddy.BuddyPlugin
 
 /**
  * Owns the single long-lived [FlutterEngine], created LAZILY via [ensureEngine].
@@ -55,6 +56,8 @@ class EdgeApplication : Application() {
             // exist even when no Activity is attached (headless calls like
             // EdgeTracking.start must work).
             NativeChannels.register(engine, app)
+            // The buddy's camera and voice (src/buddy); borrows the Activity.
+            engine.plugins.add(BuddyPlugin())
             engine.dartExecutor.executeDartEntrypoint(
                 DartExecutor.DartEntrypoint.createDefault()
             )

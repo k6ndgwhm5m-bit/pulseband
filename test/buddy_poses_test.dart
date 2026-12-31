@@ -50,7 +50,7 @@ void main() {
     }
     expect(find.text('Check my position'), findsNothing);
     expect(t.takeException(), isNull);
-  });
+  }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
 
   group('camera', () {
     late List<MethodCall> camera, voice;
@@ -69,6 +69,8 @@ void main() {
             camera.add(c);
             return null;
           });
+          // Android answers with the texture it draws into.
+          return 1;
         }
         return null;
       });
@@ -126,7 +128,8 @@ void main() {
       expect(find.text('That’s it'), findsOneWidget);
       expect(find.text('seconds'), findsNothing); // not one whole second yet
       expect(t.takeException(), isNull);
-    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+    }, variant: const TargetPlatformVariant(
+        {TargetPlatform.iOS, TargetPlatform.android}));
 
     testWidgets('switched off, it says nothing, and stays off', (t) async {
       await open(t, Stance.plank);

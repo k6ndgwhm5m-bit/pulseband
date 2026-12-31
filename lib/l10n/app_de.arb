@@ -4634,7 +4634,7 @@
   "alarmStaleBody": "Er steht nicht mehr in deiner Liste. Er kann trotzdem klingeln, wenn das Band deine Änderung nicht vorher erhält.",
   "hueSearching": "Deine Hue Bridge wird gesucht.",
   "settingsQuietHoursRowSubHeld": "Lässt Benachrichtigungen in diesem Zeitfenster aus. Wecker und eingeschaltete Medikamentenerinnerungen lösen trotzdem aus",
-  "settingsBuzzFromShortcutAndroidSteps": "Sende den Broadcast wtf.openstrap.openstrap_edge.BUZZ_STRAP mit Package auf wtf.openstrap.openstrap_edge und diesem Token als String-Extra „token“. Ohne beides passiert nichts.",
+  "settingsBuzzFromShortcutAndroidSteps": "Sende den Broadcast wtf.openstrap.openstrap_edge.BUZZ_STRAP mit Package auf io.github.k6ndgwhm5m_bit.pip und diesem Token als String-Extra „token“. Ohne beides passiert nichts.",
   "settingsBuzzFromShortcutIosSteps": "Füge in der Kurzbefehle-App die Aktion „Buzz Band“ hinzu. Das Band vibriert nur, solange Pip mit ihm verbunden ist.",
   "coachBriefingNumbersSub": "Die Zahlen, aus denen jedes Briefing geschrieben wurde",
   "coachCloudSentNote": "Deine Fragen, deine Notizen und die Daten, die der Coach liest, werden an diesen Endpunkt gesendet.",

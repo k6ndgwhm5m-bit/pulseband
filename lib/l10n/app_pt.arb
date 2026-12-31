@@ -4620,7 +4620,7 @@
   "alarmStaleBody": "Ele não está mais na sua lista. Ainda pode tocar se a pulseira não receber a mudança antes.",
   "hueSearching": "Procurando sua ponte Hue.",
   "settingsQuietHoursRowSubHeld": "Pula as notificações neste período. O alarme e os lembretes de remédio ativados continuam tocando",
-  "settingsBuzzFromShortcutAndroidSteps": "Envie o broadcast wtf.openstrap.openstrap_edge.BUZZ_STRAP com Package definido como wtf.openstrap.openstrap_edge e este token como o extra de texto “token”. Sem os dois, nada acontece.",
+  "settingsBuzzFromShortcutAndroidSteps": "Envie o broadcast wtf.openstrap.openstrap_edge.BUZZ_STRAP com Package definido como io.github.k6ndgwhm5m_bit.pip e este token como o extra de texto “token”. Sem os dois, nada acontece.",
   "settingsBuzzFromShortcutIosSteps": "No app Atalhos, adicione a ação “Buzz Band”. A pulseira só vibra enquanto o Pip está conectado a ela.",
   "coachBriefingNumbersSub": "Os números a partir dos quais cada resumo foi escrito",
   "coachCloudSentNote": "Suas perguntas, suas notas e as linhas que o treinador lê são enviadas a este endpoint.",

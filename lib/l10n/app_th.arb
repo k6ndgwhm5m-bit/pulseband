@@ -17477,7 +17477,7 @@
   "alarmStaleBody": "รายการนี้ไม่อยู่ในลิสต์ของคุณแล้ว แต่อาจยังสั่นได้หากสายรัดไม่ได้รับการเปลี่ยนแปลงก่อนถึงเวลา",
   "hueSearching": "กำลังค้นหา Hue bridge ของคุณ",
   "settingsQuietHoursRowSubHeld": "ข้ามการแจ้งเตือนในช่วงเวลานี้ แต่นาฬิกาปลุกและการเตือนกินยาที่เปิดไว้ยังแจ้งเตือนตามปกติ",
-  "settingsBuzzFromShortcutAndroidSteps": "ส่ง broadcast wtf.openstrap.openstrap_edge.BUZZ_STRAP โดยตั้ง Package เป็น wtf.openstrap.openstrap_edge และใส่โทเค็นนี้เป็น string extra ชื่อ “token” หากขาดอย่างใดอย่างหนึ่งจะไม่มีอะไรเกิดขึ้น",
+  "settingsBuzzFromShortcutAndroidSteps": "ส่ง broadcast wtf.openstrap.openstrap_edge.BUZZ_STRAP โดยตั้ง Package เป็น io.github.k6ndgwhm5m_bit.pip และใส่โทเค็นนี้เป็น string extra ชื่อ “token” หากขาดอย่างใดอย่างหนึ่งจะไม่มีอะไรเกิดขึ้น",
   "settingsBuzzFromShortcutIosSteps": "ในแอปคำสั่งลัด เพิ่มการทำงาน “Buzz Band” สายรัดจะสั่นเมื่อ Pip เชื่อมต่ออยู่เท่านั้น",
   "coachBriefingNumbersSub": "ตัวเลขที่ใช้เขียนสรุปแต่ละฉบับ",
   "coachCloudSentNote": "คำถาม บันทึกของคุณ และแถวข้อมูลที่โค้ชอ่านจะถูกส่งไปยังปลายทางนี้",

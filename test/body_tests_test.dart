@@ -51,8 +51,8 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
-  testWidgets('a test shows how it goes and earlier results; no camera on '
-      'Android', (t) async {
+  testWidgets('a test shows how it goes and earlier results; nothing '
+      'to start without the camera', (t) async {
     BodyTestLog.add(BodyTest.chairStand, 14, DateTime(2026, 12, 1));
     BodyTestLog.add(BodyTest.chairStand, 12, DateTime(2026, 12, 30));
     await _pump(t, const BodyTestPage(test: BodyTest.chairStand));
@@ -62,7 +62,7 @@ void main() {
     expect(find.text('14 reps'), findsWidgets);
     expect(find.text('Start test'), findsNothing);
     expect(t.takeException(), isNull);
-  });
+  }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
 
   testWidgets('without a result there is nothing to compare', (t) async {
     await _pump(t, const BodyTestPage(test: BodyTest.plank));

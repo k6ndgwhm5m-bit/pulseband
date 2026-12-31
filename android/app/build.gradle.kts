@@ -50,6 +50,10 @@ android {
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
+    // The buddy's camera and voice, shared with the trainer app
+    // (trainer/android/app/build.gradle.kts compiles the same folder).
+    sourceSets.getByName("main").java.srcDir("src/buddy/kotlin")
+
     compileOptions {
         // Required by flutter_local_notifications (desugars java.time on older API levels).
         isCoreLibraryDesugaringEnabled = true
@@ -62,8 +66,9 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "wtf.openstrap.openstrap_edge"
+        // Pip's own id, so it installs next to OpenStrap Edge, which it is a fork
+        // of. The namespace above (class names, broadcast actions) is unchanged.
+        applicationId = "io.github.k6ndgwhm5m_bit.pip"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = maxOf(26, flutter.minSdkVersion) // Health Connect requires API 26+
@@ -161,5 +166,11 @@ dependencies {
     // runtime transitively, but as an `implementation` dep it isn't visible to app
     // code at compile time — declare it explicitly for our native Worker.
     implementation("androidx.work:work-runtime-ktx:2.9.1")
+    // The buddy's camera (src/buddy). The model is inside the app: pictures are
+    // looked at on the phone. Same CameraX version as mobile_scanner uses.
+    implementation("androidx.camera:camera-camera2:1.6.1")
+    implementation("androidx.camera:camera-lifecycle:1.6.1")
+    implementation("androidx.camera:camera-view:1.6.1")
+    implementation("com.google.mlkit:pose-detection:18.0.0-beta5")
     testImplementation("junit:junit:4.13.2")
 }

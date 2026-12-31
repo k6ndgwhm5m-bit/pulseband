@@ -14,17 +14,20 @@
     <!-- FGS location type (API 34+): lets EdgeTrackingService keep sampling GPS while
          a run/ride/walk session is active and the app is backgrounded. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
-    <!-- Camera: reading the barcode on a food packet in the food log, and
-         nothing else. No frame is captured, stored or sent — mobile_scanner is
-         asked for the digits only. Declared not-required so a phone without a
+    <!-- Camera: reading the barcode on a food packet in the food log
+         (mobile_scanner is asked for the digits only), and the buddy's position
+         check (src/buddy/…/PoseCamera.kt, joints only). No frame is captured,
+         stored or sent. Declared not-required so a phone without a
          camera still installs; the scan row falls back to typing. -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
-    <!-- The F-Droid build's camera plugin declares camera.any as required and
-         RECORD_AUDIO; neither is wanted here. -->
+    <!-- The F-Droid build's camera plugin declares camera.any as required. -->
     <uses-feature android:name="android.hardware.camera.any" android:required="false"
         tools:replace="android:required" />
-    <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove" />
+    <!-- Talking to the buddy (src/buddy/…/VoiceBridge.kt): on-device recognition
+         only, no sound is stored or sent. Asked for when Talk is first used. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Connected apps > Calendar (coach reads events, adds ones the user approves). -->
@@ -358,6 +361,13 @@
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- The buddy listens and talks with the phone's own speech services. -->
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>
         <!-- Health Connect app discovery (for install/status checks). -->
         <package android:name="com.google.android.apps.healthdata" />

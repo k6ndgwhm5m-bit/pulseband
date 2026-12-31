@@ -4634,7 +4634,7 @@
   "alarmStaleBody": "यह अब आपकी सूची में नहीं है। अगर बैंड तक आपका बदलाव पहले नहीं पहुँचा तो यह फिर भी बज सकता है।",
   "hueSearching": "आपका Hue ब्रिज खोजा जा रहा है।",
   "settingsQuietHoursRowSubHeld": "इस समय में सूचनाएँ छोड़ दी जाती हैं। आपका अलार्म और चालू किए गए दवा के रिमाइंडर फिर भी बजते हैं",
-  "settingsBuzzFromShortcutAndroidSteps": "wtf.openstrap.openstrap_edge.BUZZ_STRAP ब्रॉडकास्ट भेजें, Package में wtf.openstrap.openstrap_edge रखें और इस टोकन को “token” स्ट्रिंग एक्स्ट्रा बनाएँ। दोनों के बिना कुछ नहीं होता।",
+  "settingsBuzzFromShortcutAndroidSteps": "wtf.openstrap.openstrap_edge.BUZZ_STRAP ब्रॉडकास्ट भेजें, Package में io.github.k6ndgwhm5m_bit.pip रखें और इस टोकन को “token” स्ट्रिंग एक्स्ट्रा बनाएँ। दोनों के बिना कुछ नहीं होता।",
   "settingsBuzzFromShortcutIosSteps": "Shortcuts ऐप में “Buzz Band” ऐक्शन जोड़ें। बैंड तभी बजता है जब Pip उससे जुड़ा हो।",
   "coachBriefingNumbersSub": "वे आंकड़े जिनसे हर ब्रीफ़िंग लिखी गई",
   "coachCloudSentNote": "आपके सवाल, आपके नोट्स और कोच जो डेटा पढ़ता है, वह इस एंडपॉइंट पर भेजा जाता है।",

@@ -4634,7 +4634,7 @@
   "alarmStaleBody": "它已不在您的列表中。如果手环在此之前没有收到更改，仍可能振动。",
   "hueSearching": "正在查找您的 Hue 桥接器。",
   "settingsQuietHoursRowSubHeld": "此时段内的通知会被跳过。闹钟和已开启的用药提醒仍会响起",
-  "settingsBuzzFromShortcutAndroidSteps": "发送广播 wtf.openstrap.openstrap_edge.BUZZ_STRAP，将 Package 设为 wtf.openstrap.openstrap_edge，并将此令牌作为字符串附加参数“token”传入。缺少任何一项都不会有反应。",
+  "settingsBuzzFromShortcutAndroidSteps": "发送广播 wtf.openstrap.openstrap_edge.BUZZ_STRAP，将 Package 设为 io.github.k6ndgwhm5m_bit.pip，并将此令牌作为字符串附加参数“token”传入。缺少任何一项都不会有反应。",
   "settingsBuzzFromShortcutIosSteps": "在“快捷指令”应用中添加“Buzz Band”操作。仅当 Pip 已连接手环时才会振动。",
   "coachBriefingNumbersSub": "每份简报所依据的数字",
   "coachCloudSentNote": "你的问题、你的备注以及教练读取的数据会被发送到这个端点。",

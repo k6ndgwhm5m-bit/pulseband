@@ -101,33 +101,41 @@ scanned figure is treated as something you typed rather than something the App
 measured: anything that fails a basic plausibility check is left blank instead
 of filled in, and every filled box is yours to edit before you save.
 
-**Talking to your buddy (iPhone, optional)**
+**Talking to your buddy (optional)**
 You can speak to the AI buddy instead of typing.
 
-- **Speech becomes text on the phone.** The App uses the iPhone's own speech
+- **Speech becomes text on the phone.** The App uses the phone's own speech
   recognition and requires it to work on the device. Where the phone cannot do
-  that for your language, the App says so instead of sending the sound to Apple.
+  that for your language, the App says so instead of sending the sound to Apple
+  or Google. On Android this needs Android 12 or later.
 - **When it listens.** Only after you tap Talk or the microphone, and in a spoken
   conversation again after each answer, until you stop it or say nothing. It
   stops when you leave the App.
 - **What is kept and sent.** No sound is recorded or sent. The text is treated
   exactly like a question you typed: it is saved in the chat and goes to the
   model you chose for the coach.
-- **The answer is read out** by the iPhone's own voice, on the phone.
+- **The answer is read out** by the phone's own voice, on the phone. On Android,
+  voices that need the internet are not used.
 
-**Position check (iPhone, optional)**
+**Position check (optional)**
 The buddy can use the camera to say how a squat or a plank looks.
 
-- **Everything happens on the phone.** The iPhone finds where your joints are in
-  the picture and the App compares their angles. Nothing is sent anywhere.
+- **Everything happens on the phone.** The phone finds where your joints are in
+  the picture and the App compares their angles. No picture and no joint is sent
+  anywhere.
+- **On Android, Google's ML Kit does the finding.** Its model is inside the App
+  and the pictures stay on the phone. ML Kit itself may contact Google now and
+  then with figures about how it is running, such as the device model, the
+  App's id and version, speed and errors. The App adds nothing to that and cannot
+  switch it off. It is not used on the iPhone.
 - **Nothing is kept.** No photo or video is taken, and neither the joints nor the
   repetitions are saved. The camera is on only while that screen is open.
 
-**Body tests (iPhone, optional)**
+**Body tests (optional)**
 Timed balance, strength and flexibility tests use the same camera view.
 
 - **Only the result is kept**, on the phone: which test, when, and one number
-  such as 42 seconds. No photo, video or joint is saved, and nothing is sent.
+  such as 42 seconds. No photo, video or joint is saved, and none is sent.
   The numbers are part of a backup you make yourself, and are erased with the
   rest of the App's data.
 

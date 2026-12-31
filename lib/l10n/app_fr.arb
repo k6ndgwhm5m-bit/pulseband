@@ -4634,7 +4634,7 @@
   "alarmStaleBody": "Elle n’est plus dans votre liste. Elle peut encore sonner si le bracelet ne reçoit pas votre modification avant.",
   "hueSearching": "Recherche de votre pont Hue.",
   "settingsQuietHoursRowSubHeld": "Ignore les notifications sur cette période. L’alarme et les rappels de médicaments activés sonnent quand même",
-  "settingsBuzzFromShortcutAndroidSteps": "Envoyez le broadcast wtf.openstrap.openstrap_edge.BUZZ_STRAP avec Package défini sur wtf.openstrap.openstrap_edge et ce jeton comme extra de chaîne « token ». Sans les deux, rien ne se passe.",
+  "settingsBuzzFromShortcutAndroidSteps": "Envoyez le broadcast wtf.openstrap.openstrap_edge.BUZZ_STRAP avec Package défini sur io.github.k6ndgwhm5m_bit.pip et ce jeton comme extra de chaîne « token ». Sans les deux, rien ne se passe.",
   "settingsBuzzFromShortcutIosSteps": "Dans l’app Raccourcis, ajoutez l’action « Buzz Band ». Le bracelet ne vibre que si Pip y est connecté.",
   "coachBriefingNumbersSub": "Les chiffres à partir desquels chaque briefing a été rédigé",
   "coachCloudSentNote": "Vos questions, vos notes et les données que le coach lit sont envoyées à ce point de terminaison.",

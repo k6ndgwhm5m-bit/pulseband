@@ -19993,7 +19993,7 @@
   "alarmStaleBody": "It is not in your list any more. It can still buzz unless the band gets your change before then.",
   "hueSearching": "Looking for your Hue bridge.",
   "settingsQuietHoursRowSubHeld": "Skips notifications in this window. Your alarm and any medication reminders you turned on still go off",
-  "settingsBuzzFromShortcutAndroidSteps": "Send the broadcast wtf.openstrap.openstrap_edge.BUZZ_STRAP with Package set to wtf.openstrap.openstrap_edge and this token as the “token” string extra. Without both, nothing happens.",
+  "settingsBuzzFromShortcutAndroidSteps": "Send the broadcast wtf.openstrap.openstrap_edge.BUZZ_STRAP with Package set to io.github.k6ndgwhm5m_bit.pip and this token as the “token” string extra. Without both, nothing happens.",
   "settingsBuzzFromShortcutIosSteps": "In the Shortcuts app, add the “Buzz Band” action. It buzzes only while Pip is connected to the band.",
   "coachBriefingNumbersSub": "The numbers each briefing was written from",
   "coachCloudSentNote": "Your questions, your notes and the rows the coach reads are sent to this endpoint.",

@@ -1,8 +1,9 @@
 // The phone's camera with the joints it finds drawn over the picture. Shared by
 // the position check (buddy_poses.dart) and the body tests (body_tests.dart).
 //
-// The camera itself is ios/Runner/PoseCamera.swift. It keeps the picture and
-// sends only where the joints are; nothing here stores them.
+// The camera itself is ios/Runner/PoseCamera.swift, and on Android
+// android/app/src/buddy/…/PoseCamera.kt. It keeps the picture and sends only
+// where the joints are; nothing here stores them.
 
 import 'dart:math' as math;
 
@@ -20,8 +21,10 @@ import '../../state/prefs.dart';
 import '../skeleton/guide_plot.dart' show GuideDecoration;
 import '../ui2.dart';
 
-/// The camera part exists on the iPhone only.
-bool get poseCameraSupported => defaultTargetPlatform == TargetPlatform.iOS;
+/// Where the camera part exists.
+bool get poseCameraSupported =>
+    defaultTargetPlatform == TargetPlatform.iOS ||
+    defaultTargetPlatform == TargetPlatform.android;
 
 const String kPoseCameraView = 'pulseband/pose_camera';
 
@@ -178,10 +181,16 @@ class _PoseCameraFrameState extends State<PoseCameraFrame> {
         if (_problem != null)
           _failed(c, l)
         else if (poseCameraSupported) ...[
-          UiKitView(
-            viewType: kPoseCameraView,
-            onPlatformViewCreated: _created,
-          ),
+          if (defaultTargetPlatform == TargetPlatform.android)
+            AndroidView(
+              viewType: kPoseCameraView,
+              onPlatformViewCreated: _created,
+            )
+          else
+            UiKitView(
+              viewType: kPoseCameraView,
+              onPlatformViewCreated: _created,
+            ),
           IgnorePointer(
             child: RepaintBoundary(
               child: CustomPaint(

@@ -2820,7 +2820,7 @@ class _AutomationSettingsState extends State<AutomationSettings> {
                                 ? (l?.settingsBuzzFromShortcutAndroidSteps ??
                                     'Send the broadcast '
                                         'wtf.openstrap.openstrap_edge.BUZZ_STRAP with '
-                                        'Package set to wtf.openstrap.openstrap_edge '
+                                        'Package set to io.github.k6ndgwhm5m_bit.pip '
                                         'and this token as the “token” string extra. '
                                         'Without both, nothing happens.')
                                 : (l?.settingsBuzzFromShortcutIosSteps ??

@@ -4634,7 +4634,7 @@
   "alarmStaleBody": "Ya no está en tu lista. Aún puede sonar si la banda no recibe tu cambio antes.",
   "hueSearching": "Buscando tu puente Hue.",
   "settingsQuietHoursRowSubHeld": "Omite las notificaciones en esta franja. La alarma y los recordatorios de medicación que hayas activado siguen sonando",
-  "settingsBuzzFromShortcutAndroidSteps": "Envía el broadcast wtf.openstrap.openstrap_edge.BUZZ_STRAP con Package igual a wtf.openstrap.openstrap_edge y este token como el extra de cadena “token”. Sin ambos no pasa nada.",
+  "settingsBuzzFromShortcutAndroidSteps": "Envía el broadcast wtf.openstrap.openstrap_edge.BUZZ_STRAP con Package igual a io.github.k6ndgwhm5m_bit.pip y este token como el extra de cadena “token”. Sin ambos no pasa nada.",
   "settingsBuzzFromShortcutIosSteps": "En la app Atajos, añade la acción “Buzz Band”. Solo vibra mientras Pip está conectado a la banda.",
   "coachBriefingNumbersSub": "Las cifras a partir de las que se escribió cada resumen",
   "coachCloudSentNote": "Tus preguntas, tus notas y los datos que lee el coach se envían a este endpoint.",

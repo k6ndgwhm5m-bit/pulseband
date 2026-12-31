@@ -10164,7 +10164,7 @@
   "alarmStaleBody": "Его больше нет в вашем списке. Он всё ещё может сработать, если браслет не получит изменение раньше.",
   "hueSearching": "Ищем ваш мост Hue.",
   "settingsQuietHoursRowSubHeld": "Уведомления в этом промежутке пропускаются. Будильник и включённые напоминания о лекарствах всё равно сработают",
-  "settingsBuzzFromShortcutAndroidSteps": "Отправьте broadcast wtf.openstrap.openstrap_edge.BUZZ_STRAP, укажите Package wtf.openstrap.openstrap_edge и передайте этот токен в строковом поле «token». Без обоих ничего не произойдёт.",
+  "settingsBuzzFromShortcutAndroidSteps": "Отправьте broadcast wtf.openstrap.openstrap_edge.BUZZ_STRAP, укажите Package io.github.k6ndgwhm5m_bit.pip и передайте этот токен в строковом поле «token». Без обоих ничего не произойдёт.",
   "settingsBuzzFromShortcutIosSteps": "В приложении «Команды» добавьте действие «Buzz Band». Браслет вибрирует, только пока Pip подключён к нему.",
   "coachBriefingNumbersSub": "Цифры, по которым составлена каждая сводка",
   "coachCloudSentNote": "Ваши вопросы, ваши заметки и строки данных, которые читает помощник, отправляются на этот адрес.",
