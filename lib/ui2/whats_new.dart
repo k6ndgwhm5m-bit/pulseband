@@ -23,7 +23,7 @@ import 'ui2.dart';
 /// MAINTAINERS: add the current release here when it ships. No entry = no sheet.
 const Map<String, List<String>> kWhatsNew = {
   '0.19.1': [
-    'Home no longer shows a card when a sync falls short. The line under the greeting still says how far your data goes.',
+    'The "Sync your device" card no longer appears over your day on Home. The line under the greeting still says how far your data goes.',
     'To sync again, pull Home down.',
   ],
   '0.19.0': [

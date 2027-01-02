@@ -3360,25 +3360,25 @@ class _HomeScreenState extends State<HomeScreen>
   bool _syncWaiting(BuildContext c) =>
       _bandComing || Shown.waiting(c, HomeSection.sync);
 
-  /// Offer retry even while the scheduler is still holding that work.
-  ///
-  /// [inRing]: the day is already on screen. The header's ring
-  /// ([ProfileButton]) shows work in flight and its "Synced through" line says
-  /// how far the data goes, so a sync that fell short gets no card. Only a band
-  /// that cannot be reached does, because that needs the reader.
-  Widget? _phaseStatusCard(BuildContext c, AppLocalizations? l,
-      {bool inRing = false}) {
+  /// What is at work right now. Queued work can be held for hours: once the
+  /// caller has stopped waiting for it, only active computation counts.
+  ({bool syncing, bool calculating}) _atWork(BuildContext c) {
     final syncing = syncingNowOf(c);
-    final deriving = derivingOf(c);
-    final failed = Shown.failed(c, HomeSection.sync);
-    // Queued work can be held for hours. Only active computation takes
-    // precedence over retry once the caller has stopped waiting.
-    final showCalculation = deriving &&
-        (!failed || c.select<AppState, bool>((app) => app.deriving));
-    // It came: when these cards go, connecting is not what comes next. The timer
+    final calculating = derivingOf(c) &&
+        (!Shown.failed(c, HomeSection.sync) ||
+            c.select<AppState, bool>((app) => app.deriving));
+    // It came: when this ends, connecting is not what comes next. The timer
     // stays, to say why if the band is lost after all.
-    if (syncing || showCalculation) _bandComing = false;
-    if (inRing && (syncing || showCalculation || _syncWaiting(c))) return null;
+    if (syncing || calculating) _bandComing = false;
+    return (syncing: syncing, calculating: calculating);
+  }
+
+  /// What an empty day says about the sync. A day with numbers on it gets no
+  /// card: the header's ring ([ProfileButton]) shows work in flight and its
+  /// "Synced through" line says how far the data goes. A sync that fell short
+  /// has no card of its own anywhere.
+  Widget? _phaseStatusCard(BuildContext c, AppLocalizations? l) {
+    final (:syncing, calculating: showCalculation) = _atWork(c);
     final spinner = SizedBox(
       width: 16,
       height: 16,
@@ -3438,29 +3438,6 @@ class _HomeScreenState extends State<HomeScreen>
         s.fix == null ? s.reason : '${s.reason}\n\n${s.fix}.',
         fix: l?.homeSyncBand ?? 'Sync your device',
         icon: LucideIcons.bluetoothOff,
-        onFix: _syncOf(c),
-      );
-    }
-    if (inRing) return null;
-    // After the band's own reason, which says more.
-    if (failed) {
-      // Still looking for the band when the sync gave up: say it was never
-      // reached, and the one thing that commonly holds it.
-      if (_bandPending(c)) {
-        return StatusCard(
-          l?.homeBandNotReachedTitle ?? 'Your band was not reached',
-          l?.homeBandNotReachedBody ??
-              'Keep the band close to this phone. If the WHOOP app is open, close it: the band keeps one connection at a time.',
-          fix: l?.homeTryAgain ?? 'Try again',
-          icon: LucideIcons.bluetoothOff,
-          onFix: _syncOf(c),
-        );
-      }
-      return StatusCard(
-        l?.homeSyncBand ?? 'Sync your device',
-        l?.devicesOuraCheckpointUnconfirmed ??
-            'The sync could not be completed. Please try syncing again.',
-        fix: l?.homeTryAgain ?? 'Try again',
         onFix: _syncOf(c),
       );
     }
@@ -3618,6 +3595,9 @@ class _HomeScreenState extends State<HomeScreen>
         d.steps.value == null &&
         d.calories.isEmpty;
 
+    // Ends "connecting", also on a day with no status card to do it.
+    _atWork(c);
+
     // Whether the switcher is showing today or a day stepped back onto —
     // gates the plan/live-workout copy below, which is about what to DO
     // today and reads as a stale instruction on a day already in the past.
@@ -3724,14 +3704,6 @@ class _HomeScreenState extends State<HomeScreen>
               'Nothing was deleted.',
           icon: LucideIcons.databaseZap,
         ),
-      // A band that cannot be reached, on an ordinary morning. A sync in
-      // flight is the ring around the avatar, and one that fell short says
-      // nothing; only a bare day, with nothing else to show, spells them out.
-      if (!bare && isToday)
-        if (_phaseStatusCard(c, l, inRing: true) case final phase?) ...[
-          phase,
-          const SizedBox(height: S.x3),
-        ],
       // The active wearable's day, cell by cell. Nothing on a WHOOP-only
       // install, nor when the screen is handed its data.
       // The kept shape stands in only beneath a placeholder: drawn unmasked,
@@ -3770,14 +3742,6 @@ class _HomeScreenState extends State<HomeScreen>
         isToday && (widget.workoutLive ?? workoutLiveOf(c))
             ? workoutHoldCard(l)
             : _bareStatusCard(c, d, l, pastDay: !isToday),
-        // The hold explains the day, not a Sync that ended without an answer.
-        if (isToday &&
-            (widget.workoutLive ?? workoutLiveOf(c)) &&
-            Shown.failed(c, HomeSection.sync))
-          if (_phaseStatusCard(c, l) case final phase?) ...[
-            const SizedBox(height: S.x3),
-            phase,
-          ],
         // The first morning is exactly when "when do I get numbers?" is
         // loudest.
         if (firstWeeks) ...[

@@ -189,7 +189,7 @@ void main() {
     await t.pumpWidget(const SizedBox());
   });
 
-  testWidgets('a workout on an empty day does not hide a failed Sync',
+  testWidgets('a failed Sync adds no card to an empty day either',
       (t) async {
     final app = _SyncingApp();
     await mountLoadingTab(t, LoadingTabsRepo()..empty = true,
@@ -204,16 +204,17 @@ void main() {
     await pull;
     await loadingFrames(t);
     expect(find.text('A workout is still running'), findsOneWidget);
-    expect(find.text('Try again'), findsOneWidget);
+    expect(find.text('Sync your device'), findsNothing);
+    expect(find.text('Try again'), findsNothing);
     await t.pumpWidget(const SizedBox());
   });
 
   testWidgets('active work takes precedence over a timed-out Sync', (t) async {
     final app = _SyncingApp();
-    // An empty day: the only one that still spells out a failed sync.
-    await mountLoadingTab(t, LoadingTabsRepo()..empty = true,
-        const HomeScreen(hour: 9),
+    await mountLoadingTab(t, LoadingTabsRepo(), const HomeScreen(hour: 9),
         providedApp: app);
+    final model =
+        t.widget<ShownScope>(find.byType(ShownScope).first).source as HomeLoad;
     final pull =
         t.widget<RefreshIndicator>(find.byType(RefreshIndicator)).onRefresh();
     await loadingFrames(t);
@@ -235,10 +236,11 @@ void main() {
     app.calculating = false;
     app.refreshStatus();
     await loadingFrames(t);
-    expect(find.text('Try again'), findsOneWidget);
+    expect(model.section(HomeSection.sync), isA<SectionFailed>());
+    expect(_ring, findsNothing);
     saved.complete(true);
     await loadingFrames(t);
-    expect(find.text('Try again'), findsNothing);
+    expect(model.section(HomeSection.sync), isNull);
     expect(_ring, findsNothing);
     await t.pumpWidget(const SizedBox());
   });

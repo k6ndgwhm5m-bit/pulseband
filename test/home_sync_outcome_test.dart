@@ -66,8 +66,7 @@ void main() {
     await t.pumpWidget(const SizedBox());
   });
 
-  // # catches: hiding an unreachable band along with a sync that fell short.
-  testWidgets('with a day on screen an unreachable band still says why',
+  testWidgets('with a day on screen a sync that cannot start adds no card',
       (t) async {
     final app = _OutOfRange()
       ..paired = PairedDevice('AA:BB:CC:DD:EE:FF', 'SER1');
@@ -79,8 +78,9 @@ void main() {
     await pull;
     await loadingFrames(t);
 
-    expect(find.text('Not connected'), findsOneWidget);
-    expect(find.text('Try again'), findsNothing);
+    expect(find.byKey(const ValueKey('sync-ring')), findsNothing);
+    expect(find.text('Not connected'), findsNothing);
+    expect(find.text('Sync your device'), findsNothing);
     await t.pumpWidget(const SizedBox());
   });
 
