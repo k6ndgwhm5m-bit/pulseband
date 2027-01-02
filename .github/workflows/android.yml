@@ -54,16 +54,16 @@ jobs:
           apk=build/app/outputs/flutter-apk/app-release.apk
           python3 .github/scripts/verify_apk.py "$apk" --variant arm64-v8a --aapt2 "$aapt2"
           "$(dirname "$aapt2")/apksigner" verify "$apk"
-          cp "$apk" Pip.apk
+          cp "$apk" Pab.apk
 
       - uses: actions/upload-artifact@v4
         with:
           name: pip-android
-          path: Pip.apk
+          path: Pab.apk
           if-no-files-found: error
           retention-days: 14
 
-  # The buddy-only app in trainer/. It shares Pip's code and nothing else.
+  # The buddy-only app in trainer/. It shares Pab's code and nothing else.
   trainer:
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -113,11 +113,11 @@ jobs:
             --variant arm64-v8a --aapt2 "$aapt2" \
             --application-id io.github.k6ndgwhm5m_bit.piptrainer
           "$(dirname "$aapt2")/apksigner" verify "$apk"
-          cp "$apk" PipTrainer.apk
+          cp "$apk" PabTrainer.apk
 
       - uses: actions/upload-artifact@v4
         with:
           name: trainer-android
-          path: PipTrainer.apk
+          path: PabTrainer.apk
           if-no-files-found: error
           retention-days: 14

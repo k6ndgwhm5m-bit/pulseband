@@ -22,6 +22,10 @@ import 'ui2.dart';
 ///
 /// MAINTAINERS: add the current release here when it ships. No entry = no sheet.
 const Map<String, List<String>> kWhatsNew = {
+  '0.19.0': [
+    'The app is now called Pab.',
+    'Syncing is now a small ring around your profile picture that fills up as it goes.',
+  ],
   '0.18.0': [
     'Home now tells you when a new version is ready. Tap Update to install it. Your data stays, and a copy is saved first.',
     'It needs a one-time setup of SideStore with a computer. The card shows you how.',

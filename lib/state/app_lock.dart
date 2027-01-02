@@ -359,7 +359,7 @@ class _LockScreen extends StatefulWidget {
 
 class _LockScreenState extends State<_LockScreen> {
   void _unlock() => AppLock.instance.unlock(
-      AppLocalizations.of(context)?.appLockReason ?? 'Unlock Pip');
+      AppLocalizations.of(context)?.appLockReason ?? 'Unlock Pab');
 
   @override
   void initState() {

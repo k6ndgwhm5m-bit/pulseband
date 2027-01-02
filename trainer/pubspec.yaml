@@ -6,7 +6,7 @@ version: 1.0.0+1
 environment:
   sdk: ^3.11.4
 
-# The screens are Pip's own (lib/trainer). prepare.py copies Pip's lock file, so
+# The screens are Pab's own (lib/trainer). prepare.py copies Pab's lock file, so
 # both apps are built from the same versions.
 dependencies:
   flutter:
@@ -25,7 +25,7 @@ flutter_launcher_icons:
   adaptive_icon_background: "#0F3B3A"
   adaptive_icon_foreground: "icon_adaptive.png"
 
-# assets is a link to Pip's folder: only what the trainer shows is listed.
+# assets is a link to Pab's folder: only what the trainer shows is listed.
 flutter:
   uses-material-design: true
   assets:

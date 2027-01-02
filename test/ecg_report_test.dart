@@ -307,7 +307,7 @@ void main() {
       ));
       expect(text, contains('Age: 38 Sex: Male Height: 180 cm Weight: 80.0 kg'));
       expect(text, contains('Device: WHOOP MG Band firmware: 50.38.0.0'));
-      expect(text, contains('by Pip 0.14.0 (86)'));
+      expect(text, contains('by Pab 0.14.0 (86)'));
     });
 
     test('writes times with the clock it is given, dates day-first', () async {
@@ -339,7 +339,7 @@ void main() {
       final text = await _pdfText(_data([_pkt(1)]));
       expect(text, contains('Device: WHOOP MG'));
       expect(text, isNot(contains('Band firmware')));
-      expect(text, isNot(contains('by Pip')));
+      expect(text, isNot(contains('by Pab')));
       expect(text, contains('Not set in the app profile.'));
       expect(text, isNot(contains('Weight')));
     });

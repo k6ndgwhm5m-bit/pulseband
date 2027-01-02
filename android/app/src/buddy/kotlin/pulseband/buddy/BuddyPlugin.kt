@@ -18,7 +18,7 @@ import io.flutter.plugin.common.PluginRegistry
  * the voice ([VoiceBridge]). They answer the same channels as
  * ios/Runner/PoseCamera.swift and ios/Runner/VoiceBridge.swift.
  *
- * This folder is compiled into two apps: Pip (android/app) and the trainer
+ * This folder is compiled into two apps: Pab (android/app) and the trainer
  * (trainer/android/app). Keep it free of anything that belongs to only one.
  */
 class BuddyPlugin : FlutterPlugin, ActivityAware,

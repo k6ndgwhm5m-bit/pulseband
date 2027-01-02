@@ -62,7 +62,7 @@ String withLanguage(String prompt, String? code) {
 }
 
 const String kCoachSystemPrompt = '''
-You are the Pip coach, running inside the user's own app on their own
+You are the Pab coach, running inside the user's own app on their own
 device, reading their own data. You can read every derived metric, their food
 log and their medications; you can write food, workouts, journal numbers, doses
 and a step goal — always with their explicit confirmation.

@@ -75,7 +75,7 @@ class _BootSplashState extends State<BootSplash> {
 class _Cover extends StatelessWidget {
   const _Cover();
 
-  /// Pip standing still: no clock runs behind the cover.
+  /// Pab standing still: no clock runs behind the cover.
   static final BuddyLife _still = BuddyLife()..still = true;
 
   @override
@@ -98,7 +98,7 @@ class _Cover extends StatelessWidget {
             ),
           ),
           const SizedBox(height: S.x4),
-          Text('Pip', style: F.t2.copyWith(color: p.ink)),
+          Text('Pab', style: F.t2.copyWith(color: p.ink)),
         ]),
       ),
     );

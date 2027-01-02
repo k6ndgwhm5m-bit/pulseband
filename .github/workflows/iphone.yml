@@ -89,12 +89,12 @@ jobs:
           cd build/ios/iphoneos
           mkdir -p Payload
           cp -R Runner.app Payload/Runner.app
-          zip -qr -y "$GITHUB_WORKSPACE/Pip.ipa" Payload
+          zip -qr -y "$GITHUB_WORKSPACE/Pab.ipa" Payload
 
       - uses: actions/upload-artifact@v4
         with:
           name: pulseband-iphone
-          path: Pip.ipa
+          path: Pab.ipa
           if-no-files-found: error
           retention-days: 14
 
@@ -146,11 +146,11 @@ jobs:
             io.github.k6ndgwhm5m-bit.piptrainer
           mkdir -p Payload
           cp -R Runner.app Payload/Runner.app
-          zip -qr -y "$GITHUB_WORKSPACE/PipTrainer.ipa" Payload
+          zip -qr -y "$GITHUB_WORKSPACE/PabTrainer.ipa" Payload
 
       - uses: actions/upload-artifact@v4
         with:
           name: trainer-iphone
-          path: PipTrainer.ipa
+          path: PabTrainer.ipa
           if-no-files-found: error
           retention-days: 14

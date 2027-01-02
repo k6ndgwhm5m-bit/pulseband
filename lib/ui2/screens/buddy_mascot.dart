@@ -1,4 +1,4 @@
-// THE BUDDY, DRAWN: Pip, one round dot with two eyes and a small smile. The app
+// THE BUDDY, DRAWN: Pab, one round dot with two eyes and a small smile. The app
 // icon is the same face (assets/images/icon.png).
 //
 // He breathes, blinks, looks where a finger is, plays when tapped and gives

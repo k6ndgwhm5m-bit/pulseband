@@ -123,7 +123,7 @@ const _maxZoom = 17;
 /// The policy's first requirement. A generic Dart user-agent is the one thing
 /// guaranteed to get an app blocked.
 const kTileUserAgent =
-    'Pip/1.0 (based on OpenStrap Edge; local-first '
+    'Pab/1.0 (based on OpenStrap Edge; local-first '
     'health app; map tiles for the live workout screen and shared cards)';
 
 /// A stitched basemap, and the route already projected onto it.

@@ -32,7 +32,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Pip</string>
+	<string>Pab</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -40,7 +40,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>Pip</string>
+	<string>Pab</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -91,9 +91,9 @@
 		<string>Bluetooth</string>
 	</array>
 	<key>NSFaceIDUsageDescription</key>
-	<string>Pip uses Face ID to unlock the app when App lock is on.</string>
+	<string>Pab uses Face ID to unlock the app when App lock is on.</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>Pip connects to your wearables and sensors over Bluetooth to sync your health data.</string>
+	<string>Pab connects to your wearables and sensors over Bluetooth to sync your health data.</string>
 	<!-- GENERATED (see above): service UUID -> ASK picker row label. Cosmetic
 	     only; AccessorySetup.swift falls back to a generic name. -->
 	<key>OSBandLabels</key>
@@ -164,36 +164,36 @@
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<true/>
 	<!-- Steps are NOT read from Apple Health any more: that number is the sum of
-	     every app that writes steps, and Pip will not put a figure it
+	     every app that writes steps, and Pab will not put a figure it
 	     cannot attribute into one of its own. Steps come from this iPhone's
 	     motion chip instead (NSMotionUsageDescription below). Do not put the
 	     step clause back into this string — it is review-visible, and it would
 	     be describing something the app no longer does. -->
 	<key>NSHealthShareUsageDescription</key>
-	<string>Pip reads your height, weight, date of birth and sex to set up your profile; your resting heart rate so it has a starting baseline; any blood pressure, blood glucose, body temperature or blood oxygen readings, so a device that is cleared to measure those can sit beside your own data with that device's name on it — never blended into a Pip number; and your workouts and their routes, so a run recorded by another app can be listed and drawn on a map here, named with the app that recorded it and never counted as one Pip measured. If you tap to import your WHOOP history, it reads the sleep, resting heart rate, breathing rate, blood oxygen and workouts the WHOOP app saved. It also reads back its own recent samples so it never writes duplicates.</string>
+	<string>Pab reads your height, weight, date of birth and sex to set up your profile; your resting heart rate so it has a starting baseline; any blood pressure, blood glucose, body temperature or blood oxygen readings, so a device that is cleared to measure those can sit beside your own data with that device's name on it — never blended into a Pab number; and your workouts and their routes, so a run recorded by another app can be listed and drawn on a map here, named with the app that recorded it and never counted as one Pab measured. If you tap to import your WHOOP history, it reads the sleep, resting heart rate, breathing rate, blood oxygen and workouts the WHOOP app saved. It also reads back its own recent samples so it never writes duplicates.</string>
 	<!-- REQUIRED, not optional: Apple documents that calling CoreMotion without
 	     this key CRASHES the app. See ios/Runner/AppDelegate.swift
 	     (PedometerBridge). -->
 	<key>NSMotionUsageDescription</key>
-	<string>Pip counts your daily steps from this iPhone's own motion chip, because a band on your wrist cannot tell walking from stirring a pot, and the phone in your pocket can. It reads step counts only — never your location or anything else the motion chip records — and only the last few days of them. Your steps stay on this device and are never uploaded.</string>
+	<string>Pab counts your daily steps from this iPhone's own motion chip, because a band on your wrist cannot tell walking from stirring a pot, and the phone in your pocket can. It reads step counts only — never your location or anything else the motion chip records — and only the last few days of them. Your steps stay on this device and are never uploaded.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Pip uses the camera for two things: to read the barcode on a food packet, and, when you check a position or take a body test, to see where your joints are. No photo or video is taken, kept, or sent anywhere.</string>
+	<string>Pab uses the camera for two things: to read the barcode on a food packet, and, when you check a position or take a body test, to see where your joints are. No photo or video is taken, kept, or sent anywhere.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Pip listens only while you are talking to your buddy. The sound is turned into text on your phone and is never kept or sent.</string>
+	<string>Pab listens only while you are talking to your buddy. The sound is turned into text on your phone and is never kept or sent.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Pip turns what you say to your buddy into text, on your phone.</string>
+	<string>Pab turns what you say to your buddy into text, on your phone.</string>
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>Pip writes your sleep, resting heart rate, HRV, respiratory rate, energy and workouts, and the weighings of a scale you have paired, into Apple Health.</string>
+	<string>Pab writes your sleep, resting heart rate, HRV, respiratory rate, energy and workouts, and the weighings of a scale you have paired, into Apple Health.</string>
 	<key>NSBluetoothPeripheralUsageDescription</key>
-	<string>Pip connects to your wearables and sensors over Bluetooth to sync your health data.</string>
+	<string>Pab connects to your wearables and sensors over Bluetooth to sync your health data.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Pip records your route during a run, ride or walk so you can see it, colored by heart-rate zone, when the workout ends. Recording continues while your screen is locked or you switch apps, but only while a workout is running — it stops the moment you finish. Your route stays on this device unless you send a workout to intervals.icu or export it. Unless you turn off Weather and air, your location rounded to about 11 km is used to look up the weather.</string>
+	<string>Pab records your route during a run, ride or walk so you can see it, colored by heart-rate zone, when the workout ends. Recording continues while your screen is locked or you switch apps, but only while a workout is running — it stops the moment you finish. Your route stays on this device unless you send a workout to intervals.icu or export it. Unless you turn off Weather and air, your location rounded to about 11 km is used to look up the weather.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>When you turn on Calendar in Connected apps, the AI coach can read your upcoming events to plan training and rest around them, and add events you approve.</string>
 	<key>NSCalendarsUsageDescription</key>
 	<string>When you turn on Calendar in Connected apps, the AI coach can read your upcoming events to plan training and rest around them, and add events you approve.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Pip talks to your Philips Hue bridge on your home network to brighten the lights before your alarm and dim them at wind-down.</string>
+	<string>Pab talks to your Philips Hue bridge on your home network to brighten the lights before your alarm and dim them at wind-down.</string>
 	<!-- NSLocationAlwaysAndWhenInUseUsageDescription: STILL not requested by app
 	     code. gps_source.dart asks for WHEN-IN-USE only; background delivery
 	     during a workout comes from the "location" UIBackgroundMode plus
@@ -205,14 +205,14 @@
 	     It must still describe the truth, because if it is ever shown, it is
 	     shown to a user deciding about location access. -->
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Pip never needs always-on location and does not ask for it. It records your route only while a run, ride or walk is actively running — including when your screen is locked — and stops as soon as you finish. Your route stays on this device unless you send a workout to intervals.icu or export it.</string>
+	<string>Pab never needs always-on location and does not ask for it. It records your route only while a run, ride or walk is actively running — including when your screen is locked — and stops as soon as you finish. Your route stays on this device unless you send a workout to intervals.icu or export it.</string>
 	<!-- NSPhotoLibraryUsageDescription: not used by app code — import_screen.dart's
 	     only FilePicker call uses FileType.any (Files app / UIDocumentPicker),
 	     never .image/.media. file_picker's iOS podspec unconditionally bundles
 	     DKImagePickerController/PhotoGallery + DKPhotoGallery, which link
 	     PHPhotoLibrary APIs and trip the same ITMS-90683 static scan. -->
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Pip does not access your photo library. This permission is linked by a dependency but unused — importing your own exported WHOOP data uses the Files app, not Photos.</string>
+	<string>Pab does not access your photo library. This permission is linked by a dependency but unused — importing your own exported WHOOP data uses the Files app, not Photos.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>OpenStrapAppGroupIdentifier</key>

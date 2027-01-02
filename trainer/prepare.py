@@ -2,7 +2,7 @@
 """Makes trainer/android and trainer/ios, which are not kept in the repo.
 
 `flutter create` writes the stock project of the pinned Flutter; this puts the
-trainer's own files (native/) and the parts shared with Pip on top. Run it after
+trainer's own files (native/) and the parts shared with Pab on top. Run it after
 `flutter pub get` in the folder above, which also writes the translations:
 
     python3 trainer/prepare.py
@@ -61,19 +61,19 @@ def ios():
     info = ios / "Runner/Info.plist"
     plist = plistlib.loads(info.read_bytes())
     plist.update({
-        "CFBundleDisplayName": "Pip Trainer",
-        "CFBundleName": "Pip Trainer",
+        "CFBundleDisplayName": "Pab Trainer",
+        "CFBundleName": "Pab Trainer",
         "CFBundleLocalizations": LANGUAGES,
         "NSCameraUsageDescription":
-            "Pip Trainer uses the camera to see where your joints are when you check a position or "
+            "Pab Trainer uses the camera to see where your joints are when you check a position or "
             "take a body test. No photo or video is taken, kept, or sent anywhere.",
         "NSMicrophoneUsageDescription":
-            "Pip Trainer listens only while you are talking to your buddy. The sound is turned into "
+            "Pab Trainer listens only while you are talking to your buddy. The sound is turned into "
             "text on your phone and is never kept or sent.",
         "NSSpeechRecognitionUsageDescription":
-            "Pip Trainer turns what you say to your buddy into text, on your phone.",
+            "Pab Trainer turns what you say to your buddy into text, on your phone.",
         "NSLocalNetworkUsageDescription":
-            "Pip Trainer connects to a model running on your own computer, if you choose one.",
+            "Pab Trainer connects to a model running on your own computer, if you choose one.",
     })
     info.write_bytes(plistlib.dumps(plist, sort_keys=False))
 

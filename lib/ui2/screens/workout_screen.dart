@@ -1187,10 +1187,10 @@ class _WorkoutScreenState extends State<WorkoutScreen> with RevisionReload {
           'Delete this ${w.activity.displayName(context).toLowerCase()}?',
       body: w.importedFrom == null
           ? (loc?.workoutDeleteBodyOwn(storeName) ??
-              'It disappears from Pip. A copy in $storeName, if there is '
+              'It disappears from Pab. A copy in $storeName, if there is '
                   'one, stays where it is.')
           : (loc?.workoutDeleteBodyImported(storeName) ??
-              'It disappears from Pip and will not be re-imported. '
+              'It disappears from Pab and will not be re-imported. '
                   'The original in $storeName stays.'),
     );
     if (!ok || !mounted) return;
@@ -1354,7 +1354,7 @@ class _WorkoutScreenState extends State<WorkoutScreen> with RevisionReload {
         final loc = AppLocalizations.of(context);
         setState(() {
           _importNote = loc?.workoutImportDenied(storeName) ??
-              'Allow Pip to read workouts in $storeName, then tap '
+              'Allow Pab to read workouts in $storeName, then tap '
                   'refresh.';
           _importFailed = true;
         });
@@ -1367,7 +1367,7 @@ class _WorkoutScreenState extends State<WorkoutScreen> with RevisionReload {
         setState(() {
           _importNote = loc?.workoutImportEmpty(storeName) ??
               'No workouts found in $storeName. If you expected some, check '
-                  'that Pip is allowed to read them.';
+                  'that Pab is allowed to read them.';
           _importFailed = false;
         });
         return;

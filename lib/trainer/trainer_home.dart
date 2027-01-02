@@ -217,7 +217,7 @@ class _TrainerHomeState extends State<TrainerHome> {
             ),
           ),
           const SizedBox(height: S.x4),
-          Text(name.isEmpty ? 'Pip' : name,
+          Text(name.isEmpty ? 'Pab' : name,
               textAlign: TextAlign.center, style: F.t1.copyWith(color: p.ink)),
           const SizedBox(height: S.x1),
           Text(l?.trainerCardAsk ?? 'Ask about exercises, workouts or food',

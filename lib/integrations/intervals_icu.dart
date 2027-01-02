@@ -20,7 +20,7 @@ import 'tcx.dart';
 // Public OAuth client (PKCE, no secret), so the id is not sensitive.
 // Cloudflare in front of intervals.icu refuses some default client strings
 // (error 1010), so say who we are.
-const String kIntervalsUserAgent = 'Pip';
+const String kIntervalsUserAgent = 'Pab';
 
 const String kIntervalsClientId = String.fromEnvironment('INTERVALS_CLIENT_ID', defaultValue: '2017');
 

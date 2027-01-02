@@ -7,7 +7,7 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// The real key when one is set up (key.properties, or the same variables Pip's
+// The real key when one is set up (key.properties, or the same variables Pab's
 // android/app/build.gradle.kts reads), otherwise the debug key.
 val key = Properties().apply {
     val f = rootProject.file("key.properties")
@@ -22,7 +22,7 @@ android {
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
-    // The buddy's camera and voice, shared with Pip.
+    // The buddy's camera and voice, shared with Pab.
     sourceSets.getByName("main").java.srcDir("../../../android/app/src/buddy/kotlin")
 
     compileOptions {

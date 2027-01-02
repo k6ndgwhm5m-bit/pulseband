@@ -1,7 +1,7 @@
 import Flutter
 import UIKit
 
-// prepare.py puts Pip's PoseCamera.swift and VoiceBridge.swift below this, so
+// prepare.py puts Pab's PoseCamera.swift and VoiceBridge.swift below this, so
 // the Xcode project needs no new files.
 
 @main

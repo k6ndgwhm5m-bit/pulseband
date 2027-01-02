@@ -185,140 +185,140 @@
         }
       }
     },
-    "Ask Pip for today's recovery.": {
+    "Ask Pab for today's recovery.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Frag Pip nach deiner heutigen Erholung."
+            "value": "Frag Pab nach deiner heutigen Erholung."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pregunta a Pip por tu recuperación de hoy."
+            "value": "Pregunta a Pab por tu recuperación de hoy."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demandez à Pip votre récupération du jour."
+            "value": "Demandez à Pab votre récupération du jour."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pip से आज की रिकवरी पूछें।"
+            "value": "Pab से आज की रिकवरी पूछें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Узнайте у Pip сегодняшнее восстановление."
+            "value": "Узнайте у Pab сегодняшнее восстановление."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ถาม Pip เรื่อง Recovery ของวันนี้"
+            "value": "ถาม Pab เรื่อง Recovery ของวันนี้"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "向 Pip 查询今天的恢复。"
+            "value": "向 Pab 查询今天的恢复。"
           }
         }
       }
     },
-    "Ask Pip for today's strain.": {
+    "Ask Pab for today's strain.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Frag Pip nach deinem heutigen Strain."
+            "value": "Frag Pab nach deinem heutigen Strain."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pregunta a Pip por tu esfuerzo de hoy."
+            "value": "Pregunta a Pab por tu esfuerzo de hoy."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demandez à Pip votre effort du jour."
+            "value": "Demandez à Pab votre effort du jour."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pip से आज का स्ट्रेन पूछें।"
+            "value": "Pab से आज का स्ट्रेन पूछें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Узнайте у Pip сегодняшнюю нагрузку."
+            "value": "Узнайте у Pab сегодняшнюю нагрузку."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ถาม Pip เรื่อง Strain ของวันนี้"
+            "value": "ถาม Pab เรื่อง Strain ของวันนี้"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "向 Pip 查询今天的消耗。"
+            "value": "向 Pab 查询今天的消耗。"
           }
         }
       }
     },
-    "Ask Pip how you slept.": {
+    "Ask Pab how you slept.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Frag Pip, wie du geschlafen hast."
+            "value": "Frag Pab, wie du geschlafen hast."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pregunta a Pip cómo dormiste."
+            "value": "Pregunta a Pab cómo dormiste."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demandez à Pip comment vous avez dormi."
+            "value": "Demandez à Pab comment vous avez dormi."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pip से पूछें कि आप कैसे सोए।"
+            "value": "Pab से पूछें कि आप कैसे सोए।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Узнайте у Pip, как вы спали."
+            "value": "Узнайте у Pab, как вы спали."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ถาม Pip ว่าคุณนอนเป็นอย่างไร"
+            "value": "ถาม Pab ว่าคุณนอนเป็นอย่างไร"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "问问 Pip 你睡得怎么样。"
+            "value": "问问 Pab 你睡得怎么样。"
           }
         }
       }
@@ -415,48 +415,48 @@
         }
       }
     },
-    "Buzz your band once over Pip's existing connection. Nothing happens if Pip isn't connected to the band at that moment.": {
+    "Buzz your band once over Pab's existing connection. Nothing happens if Pab isn't connected to the band at that moment.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lass dein Band einmal über die bestehende Verbindung von Pip vibrieren. Wenn Pip gerade nicht mit dem Band verbunden ist, passiert nichts."
+            "value": "Lass dein Band einmal über die bestehende Verbindung von Pab vibrieren. Wenn Pab gerade nicht mit dem Band verbunden ist, passiert nichts."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Haz vibrar tu banda una vez a través de la conexión actual de Pip. No pasa nada si Pip no está conectado a la banda en ese momento."
+            "value": "Haz vibrar tu banda una vez a través de la conexión actual de Pab. No pasa nada si Pab no está conectado a la banda en ese momento."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Faites vibrer votre bracelet une fois via la connexion existante d'Pip. Rien ne se passe si Pip n'est pas connecté au bracelet à ce moment-là."
+            "value": "Faites vibrer votre bracelet une fois via la connexion existante d'Pab. Rien ne se passe si Pab n'est pas connecté au bracelet à ce moment-là."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pip के मौजूदा कनेक्शन से अपना बैंड एक बार वाइब्रेट करें। अगर उस समय Pip बैंड से जुड़ा नहीं है तो कुछ नहीं होगा।"
+            "value": "Pab के मौजूदा कनेक्शन से अपना बैंड एक बार वाइब्रेट करें। अगर उस समय Pab बैंड से जुड़ा नहीं है तो कुछ नहीं होगा।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Браслет один раз завибрирует через текущее подключение Pip. Если Pip в этот момент не подключён к браслету, ничего не произойдёт."
+            "value": "Браслет один раз завибрирует через текущее подключение Pab. Если Pab в этот момент не подключён к браслету, ничего не произойдёт."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "สั่นสายรัดหนึ่งครั้งผ่านการเชื่อมต่อที่ Pip มีอยู่ ถ้าตอนนั้น Pip ไม่ได้เชื่อมต่อกับสายรัด จะไม่มีอะไรเกิดขึ้น"
+            "value": "สั่นสายรัดหนึ่งครั้งผ่านการเชื่อมต่อที่ Pab มีอยู่ ถ้าตอนนั้น Pab ไม่ได้เชื่อมต่อกับสายรัด จะไม่มีอะไรเกิดขึ้น"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "通过 Pip 现有的连接让手环振动一次。如果此时 Pip 未连接手环，则不会有任何反应。"
+            "value": "通过 Pab 现有的连接让手环振动一次。如果此时 Pab 未连接手环，则不会有任何反应。"
           }
         }
       }
@@ -691,48 +691,48 @@
         }
       }
     },
-    "I don't have today's numbers yet. Open Pip and sync your band.": {
+    "I don't have today's numbers yet. Open Pab and sync your band.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ich habe die heutigen Werte noch nicht. Öffne Pip und synchronisiere dein Band."
+            "value": "Ich habe die heutigen Werte noch nicht. Öffne Pab und synchronisiere dein Band."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Todavía no tengo los datos de hoy. Abre Pip y sincroniza tu banda."
+            "value": "Todavía no tengo los datos de hoy. Abre Pab y sincroniza tu banda."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Je n'ai pas encore les chiffres d'aujourd'hui. Ouvrez Pip et synchronisez votre bracelet."
+            "value": "Je n'ai pas encore les chiffres d'aujourd'hui. Ouvrez Pab et synchronisez votre bracelet."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "मेरे पास आज के आँकड़े अभी नहीं हैं। Pip खोलें और अपना बैंड सिंक करें।"
+            "value": "मेरे पास आज के आँकड़े अभी नहीं हैं। Pab खोलें और अपना बैंड सिंक करें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "У меня пока нет сегодняшних данных. Откройте Pip и синхронизируйте браслет."
+            "value": "У меня пока нет сегодняшних данных. Откройте Pab и синхронизируйте браслет."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ยังไม่มีตัวเลขของวันนี้ เปิด Pip แล้วซิงค์สายรัดของคุณ"
+            "value": "ยังไม่มีตัวเลขของวันนี้ เปิด Pab แล้วซิงค์สายรัดของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "我还没有今天的数据。打开 Pip 并同步你的手环。"
+            "value": "我还没有今天的数据。打开 Pab 并同步你的手环。"
           }
         }
       }
@@ -783,94 +783,94 @@
         }
       }
     },
-    "Open Pip and Sync": {
+    "Open Pab and Sync": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pip öffnen und synchronisieren"
+            "value": "Pab öffnen und synchronisieren"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir Pip y sincronizar"
+            "value": "Abrir Pab y sincronizar"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrir Pip et synchroniser"
+            "value": "Ouvrir Pab et synchroniser"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pip खोलें और सिंक करें"
+            "value": "Pab खोलें और सिंक करें"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Открыть Pip и синхронизировать"
+            "value": "Открыть Pab и синхронизировать"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปิด Pip แล้วซิงค์"
+            "value": "เปิด Pab แล้วซิงค์"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开 Pip 并同步"
+            "value": "打开 Pab 并同步"
           }
         }
       }
     },
-    "Open Pip and sync your paired band. Use this interactive action for catch-up that needs the app in front.": {
+    "Open Pab and sync your paired band. Use this interactive action for catch-up that needs the app in front.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Öffne Pip und synchronisiere dein gekoppeltes Band. Nutze diese interaktive Aktion zum Aufholen, wenn die App im Vordergrund sein muss."
+            "value": "Öffne Pab und synchronisiere dein gekoppeltes Band. Nutze diese interaktive Aktion zum Aufholen, wenn die App im Vordergrund sein muss."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre Pip y sincroniza tu banda emparejada. Usa esta acción interactiva para ponerte al día cuando la app tiene que estar en primer plano."
+            "value": "Abre Pab y sincroniza tu banda emparejada. Usa esta acción interactiva para ponerte al día cuando la app tiene que estar en primer plano."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrez Pip et synchronisez votre bracelet jumelé. Utilisez cette action interactive pour rattraper un retard qui demande l'application au premier plan."
+            "value": "Ouvrez Pab et synchronisez votre bracelet jumelé. Utilisez cette action interactive pour rattraper un retard qui demande l'application au premier plan."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pip खोलें और अपना जुड़ा हुआ बैंड सिंक करें। जब ऐप सामने होना ज़रूरी हो, तब बकाया डेटा के लिए यह इंटरैक्टिव ऐक्शन इस्तेमाल करें।"
+            "value": "Pab खोलें और अपना जुड़ा हुआ बैंड सिंक करें। जब ऐप सामने होना ज़रूरी हो, तब बकाया डेटा के लिए यह इंटरैक्टिव ऐक्शन इस्तेमाल करें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Откройте Pip и синхронизируйте сопряжённый браслет. Используйте это действие, когда для догрузки данных приложение должно быть на экране."
+            "value": "Откройте Pab и синхронизируйте сопряжённый браслет. Используйте это действие, когда для догрузки данных приложение должно быть на экране."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปิด Pip แล้วซิงค์สายรัดที่จับคู่ไว้ ใช้การทำงานแบบโต้ตอบนี้เมื่อต้องการตามข้อมูลที่ค้างโดยให้แอปอยู่ด้านหน้า"
+            "value": "เปิด Pab แล้วซิงค์สายรัดที่จับคู่ไว้ ใช้การทำงานแบบโต้ตอบนี้เมื่อต้องการตามข้อมูลที่ค้างโดยให้แอปอยู่ด้านหน้า"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开 Pip 并同步已配对的手环。需要应用在前台补同步时，使用这个交互操作。"
+            "value": "打开 Pab 并同步已配对的手环。需要应用在前台补同步时，使用这个交互操作。"
           }
         }
       }
@@ -921,48 +921,48 @@
         }
       }
     },
-    "Recovery, HRV, resting heart rate, sleep and strain from Pip's latest sync, as JSON for your own Shortcuts. A number that isn't there is null.": {
+    "Recovery, HRV, resting heart rate, sleep and strain from Pab's latest sync, as JSON for your own Shortcuts. A number that isn't there is null.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erholung, HRV, Ruhepuls, Schlaf und Strain aus der letzten Synchronisierung von Pip, als JSON für deine eigenen Kurzbefehle. Ein fehlender Wert ist null."
+            "value": "Erholung, HRV, Ruhepuls, Schlaf und Strain aus der letzten Synchronisierung von Pab, als JSON für deine eigenen Kurzbefehle. Ein fehlender Wert ist null."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recuperación, VFC, frecuencia cardiaca en reposo, sueño y esfuerzo de la última sincronización de Pip, en JSON para tus propios Atajos. Un dato que no existe es null."
+            "value": "Recuperación, VFC, frecuencia cardiaca en reposo, sueño y esfuerzo de la última sincronización de Pab, en JSON para tus propios Atajos. Un dato que no existe es null."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Récupération, VFC, fréquence cardiaque au repos, sommeil et effort issus de la dernière synchronisation d'Pip, en JSON pour vos propres Raccourcis. Une valeur absente vaut null."
+            "value": "Récupération, VFC, fréquence cardiaque au repos, sommeil et effort issus de la dernière synchronisation d'Pab, en JSON pour vos propres Raccourcis. Une valeur absente vaut null."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pip के आख़िरी सिंक से रिकवरी, HRV, विश्राम हृदय गति, नींद और स्ट्रेन, आपके अपने शॉर्टकट के लिए JSON में। जो संख्या मौजूद नहीं है वह null है।"
+            "value": "Pab के आख़िरी सिंक से रिकवरी, HRV, विश्राम हृदय गति, नींद और स्ट्रेन, आपके अपने शॉर्टकट के लिए JSON में। जो संख्या मौजूद नहीं है वह null है।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Восстановление, ВСР, пульс в покое, сон и нагрузка из последней синхронизации Pip в формате JSON для ваших быстрых команд. Отсутствующее значение равно null."
+            "value": "Восстановление, ВСР, пульс в покое, сон и нагрузка из последней синхронизации Pab в формате JSON для ваших быстрых команд. Отсутствующее значение равно null."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recovery, HRV, อัตราการเต้นหัวใจขณะพัก, การนอน และ Strain จากการซิงค์ล่าสุดของ Pip เป็น JSON สำหรับคำสั่งลัดของคุณเอง ค่าที่ไม่มีจะเป็น null"
+            "value": "Recovery, HRV, อัตราการเต้นหัวใจขณะพัก, การนอน และ Strain จากการซิงค์ล่าสุดของ Pab เป็น JSON สำหรับคำสั่งลัดของคุณเอง ค่าที่ไม่มีจะเป็น null"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "来自 Pip 最近一次同步的恢复、HRV、静息心率、睡眠和消耗，以 JSON 形式供你自己的快捷指令使用。缺失的数值为 null。"
+            "value": "来自 Pab 最近一次同步的恢复、HRV、静息心率、睡眠和消耗，以 JSON 形式供你自己的快捷指令使用。缺失的数值为 null。"
           }
         }
       }
@@ -1151,48 +1151,48 @@
         }
       }
     },
-    "Start a guided resonance-breathing session in Pip.": {
+    "Start a guided resonance-breathing session in Pab.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Starte in Pip eine geführte Resonanzatmung."
+            "value": "Starte in Pab eine geführte Resonanzatmung."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inicia en Pip una sesión guiada de respiración de resonancia."
+            "value": "Inicia en Pab una sesión guiada de respiración de resonancia."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Démarrez une séance guidée de respiration en résonance dans Pip."
+            "value": "Démarrez une séance guidée de respiration en résonance dans Pab."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pip में गाइडेड रेज़ोनेंस-ब्रीदिंग सत्र शुरू करें।"
+            "value": "Pab में गाइडेड रेज़ोनेंस-ब्रीदिंग सत्र शुरू करें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Начните в Pip сессию резонансного дыхания с подсказками."
+            "value": "Начните в Pab сессию резонансного дыхания с подсказками."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เริ่มเซสชันหายใจแบบ Resonance พร้อมคำแนะนำใน Pip"
+            "value": "เริ่มเซสชันหายใจแบบ Resonance พร้อมคำแนะนำใน Pab"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 Pip 中开始一次引导式共振呼吸练习。"
+            "value": "在 Pab 中开始一次引导式共振呼吸练习。"
           }
         }
       }
@@ -1381,48 +1381,48 @@
         }
       }
     },
-    "Sync your paired band into Pip without opening the app. Large backlogs may need more than one run.": {
+    "Sync your paired band into Pab without opening the app. Large backlogs may need more than one run.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Synchronisiere dein gekoppeltes Band mit Pip, ohne die App zu öffnen. Bei großen Rückständen kann mehr als ein Durchlauf nötig sein."
+            "value": "Synchronisiere dein gekoppeltes Band mit Pab, ohne die App zu öffnen. Bei großen Rückständen kann mehr als ein Durchlauf nötig sein."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sincroniza tu banda emparejada con Pip sin abrir la app. Si hay muchos datos pendientes, puede hacer falta más de una ejecución."
+            "value": "Sincroniza tu banda emparejada con Pab sin abrir la app. Si hay muchos datos pendientes, puede hacer falta más de una ejecución."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Synchronisez votre bracelet jumelé avec Pip sans ouvrir l'application. Un gros retard peut demander plusieurs exécutions."
+            "value": "Synchronisez votre bracelet jumelé avec Pab sans ouvrir l'application. Un gros retard peut demander plusieurs exécutions."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "ऐप खोले बिना अपना जुड़ा हुआ बैंड Pip में सिंक करें। बड़े बैकलॉग के लिए एक से ज़्यादा बार चलाना पड़ सकता है।"
+            "value": "ऐप खोले बिना अपना जुड़ा हुआ बैंड Pab में सिंक करें। बड़े बैकलॉग के लिए एक से ज़्यादा बार चलाना पड़ सकता है।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Синхронизируйте сопряжённый браслет с Pip, не открывая приложение. Для большого объёма может понадобиться несколько запусков."
+            "value": "Синхронизируйте сопряжённый браслет с Pab, не открывая приложение. Для большого объёма может понадобиться несколько запусков."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ซิงค์สายรัดที่จับคู่ไว้เข้ากับ Pip โดยไม่ต้องเปิดแอป ถ้าข้อมูลค้างเยอะอาจต้องเรียกใช้มากกว่าหนึ่งครั้ง"
+            "value": "ซิงค์สายรัดที่จับคู่ไว้เข้ากับ Pab โดยไม่ต้องเปิดแอป ถ้าข้อมูลค้างเยอะอาจต้องเรียกใช้มากกว่าหนึ่งครั้ง"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "无需打开应用，即可将已配对的手环同步到 Pip。积压较多时可能需要运行多次。"
+            "value": "无需打开应用，即可将已配对的手环同步到 Pab。积压较多时可能需要运行多次。"
           }
         }
       }
@@ -1519,48 +1519,48 @@
         }
       }
     },
-    "Turn on tomorrow's alarm at whatever time you already set for that weekday in Pip.": {
+    "Turn on tomorrow's alarm at whatever time you already set for that weekday in Pab.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schalte den Wecker für morgen zu der Uhrzeit ein, die du in Pip für diesen Wochentag schon eingestellt hast."
+            "value": "Schalte den Wecker für morgen zu der Uhrzeit ein, die du in Pab für diesen Wochentag schon eingestellt hast."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Activa la alarma de mañana a la hora que ya configuraste para ese día de la semana en Pip."
+            "value": "Activa la alarma de mañana a la hora que ya configuraste para ese día de la semana en Pab."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Activez l'alarme de demain à l'heure déjà réglée pour ce jour de la semaine dans Pip."
+            "value": "Activez l'alarme de demain à l'heure déjà réglée pour ce jour de la semaine dans Pab."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "कल का अलार्म उसी समय पर चालू करें जो आपने Pip में उस दिन के लिए पहले से रखा है।"
+            "value": "कल का अलार्म उसी समय पर चालू करें जो आपने Pab में उस दिन के लिए पहले से रखा है।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Включите будильник на завтра на время, уже заданное для этого дня недели в Pip."
+            "value": "Включите будильник на завтра на время, уже заданное для этого дня недели в Pab."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปิดนาฬิกาปลุกของพรุ่งนี้ตามเวลาที่คุณตั้งไว้แล้วสำหรับวันนั้นใน Pip"
+            "value": "เปิดนาฬิกาปลุกของพรุ่งนี้ตามเวลาที่คุณตั้งไว้แล้วสำหรับวันนั้นใน Pab"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "按照你在 Pip 中为该星期几设置的时间开启明天的闹钟。"
+            "value": "按照你在 Pab 中为该星期几设置的时间开启明天的闹钟。"
           }
         }
       }
@@ -1611,48 +1611,48 @@
         }
       }
     },
-    "Vitals only is on, so Pip isn't showing scores.": {
+    "Vitals only is on, so Pab isn't showing scores.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "„Nur Vitalwerte“ ist aktiv, daher zeigt Pip keine Scores an."
+            "value": "„Nur Vitalwerte“ ist aktiv, daher zeigt Pab keine Scores an."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Solo vitales está activado, así que Pip no muestra puntuaciones."
+            "value": "Solo vitales está activado, así que Pab no muestra puntuaciones."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vitaux uniquement est activé : Pip n'affiche pas de scores."
+            "value": "Vitaux uniquement est activé : Pab n'affiche pas de scores."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "केवल जीवन संकेत चालू है, इसलिए Pip स्कोर नहीं दिखा रहा।"
+            "value": "केवल जीवन संकेत चालू है, इसलिए Pab स्कोर नहीं दिखा रहा।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Включён режим «Только показатели», поэтому Pip не показывает оценки."
+            "value": "Включён режим «Только показатели», поэтому Pab не показывает оценки."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปิดโหมดเฉพาะสัญญาณชีพอยู่ Pip จึงไม่แสดงคะแนน"
+            "value": "เปิดโหมดเฉพาะสัญญาณชีพอยู่ Pab จึงไม่แสดงคะแนน"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已开启“仅生命体征”，所以 Pip 不显示评分。"
+            "value": "已开启“仅生命体征”，所以 Pab 不显示评分。"
           }
         }
       }

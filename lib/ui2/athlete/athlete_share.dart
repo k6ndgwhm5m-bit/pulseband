@@ -216,7 +216,7 @@ class AthleteCard extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      _line('Pip', F.cap,
+                      _line('Pab', F.cap,
                           size: 10, height: 14, weight: FontWeight.w700),
                       _line('openstrap.org', F.cap,
                           size: 9,

@@ -139,48 +139,48 @@
         }
       }
     },
-    "Open Pip on your iPhone and sync your band.": {
+    "Open Pab on your iPhone and sync your band.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Öffne Pip auf deinem iPhone und synchronisiere dein Band."
+            "value": "Öffne Pab auf deinem iPhone und synchronisiere dein Band."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre Pip en tu iPhone y sincroniza tu banda."
+            "value": "Abre Pab en tu iPhone y sincroniza tu banda."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrez Pip sur votre iPhone et synchronisez votre bracelet."
+            "value": "Ouvrez Pab sur votre iPhone et synchronisez votre bracelet."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अपने iPhone पर Pip खोलें और अपना बैंड सिंक करें।"
+            "value": "अपने iPhone पर Pab खोलें और अपना बैंड सिंक करें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Откройте Pip на iPhone и синхронизируйте браслет."
+            "value": "Откройте Pab на iPhone и синхронизируйте браслет."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปิด Pip บน iPhone แล้วซิงค์สายรัดของคุณ"
+            "value": "เปิด Pab บน iPhone แล้วซิงค์สายรัดของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 iPhone 上打开 Pip 并同步你的手环。"
+            "value": "在 iPhone 上打开 Pab 并同步你的手环。"
           }
         }
       }

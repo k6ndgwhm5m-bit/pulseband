@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Writes the update source that SideStore and AltStore read, from a built .ipa.
 
-    python3 -I tool/make_update_source.py Pip.ipa <download URL> \\
+    python3 -I tool/make_update_source.py Pab.ipa <download URL> \\
         <icon URL> source.json "What changed"
 
 Run it on a Mac (it uses codesign). It uploads nothing. Versions already in the
@@ -57,11 +57,11 @@ def main(ipa, url, icon, out, notes):
             older = json.load(f)["apps"][0]["versions"]
     same = (version["version"], version["buildVersion"])
     source = {
-        "name": "Pip",
+        "name": "Pab",
         "apps": [{
-            "name": "Pip",
+            "name": "Pab",
             "bundleIdentifier": main_info["CFBundleIdentifier"],
-            "developerName": "Pip",
+            "developerName": "Pab",
             "localizedDescription":
                 "Your own app for the band you wear. No account, no membership.",
             "iconURL": icon,

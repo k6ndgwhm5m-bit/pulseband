@@ -224,7 +224,7 @@ void main() {
   test('our own exported workouts are not imported back', () async {
     const app = 'wtf.openstrap.openstrap_edge';
     PackageInfo.setMockInitialValues(
-      appName: 'Pip',
+      appName: 'Pab',
       packageName: app,
       version: '1.0.0',
       buildNumber: '1',
@@ -237,12 +237,12 @@ void main() {
         'start_ts': 1,
         'end_ts': 2,
         'kind': 'RUNNING',
-        'source': 'Pip',
+        'source': 'Pab',
       },
     ]);
     final importer = HealthWorkoutImporter(
       health: _FakeHealth([
-        _w('ours-ios', sourceId: app, sourceName: 'Pip'),
+        _w('ours-ios', sourceId: app, sourceName: 'Pab'),
         _w('ours-android', sourceId: '', sourceName: app),
         _w('strava'),
       ]),
@@ -442,7 +442,7 @@ void main() {
         () async {
       const app = 'wtf.openstrap.openstrap_edge';
       PackageInfo.setMockInitialValues(
-        appName: 'Pip',
+        appName: 'Pab',
         packageName: app,
         version: '1.0.0',
         buildNumber: '1',
@@ -454,7 +454,7 @@ void main() {
 
       await HealthWorkoutImporter(
         health: _FakeHealth([
-          _w('ours', sourceId: app, sourceName: 'Pip'),
+          _w('ours', sourceId: app, sourceName: 'Pab'),
         ]),
         isApple: false,
       ).sync(now: now);

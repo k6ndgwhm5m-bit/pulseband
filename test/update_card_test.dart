@@ -8,7 +8,7 @@ import 'package:openstrap_edge/models/app_status.dart';
 import 'package:openstrap_edge/sync/update_service.dart';
 import 'package:openstrap_edge/ui2/update_card.dart';
 
-const _ipa = 'https://example.com/releases/a b/Pip.ipa?x=1&y=2';
+const _ipa = 'https://example.com/releases/a b/Pab.ipa?x=1&y=2';
 
 /// Stands in `opened` for the data copy, so the order of the two is checked.
 final _copy = Uri.parse('test:copy');
@@ -60,7 +60,7 @@ void main() {
       {'apps': []},
       {'apps': [{'versions': []}]},
       _source(build: 'x'),
-      _source(url: 'http://example.com/Pip.ipa'),
+      _source(url: 'http://example.com/Pab.ipa'),
       _source(url: 'sidestore://install'),
     ]) {
       expect(UpdateInfo.fromSource(bad), isNull, reason: '$bad');

@@ -144,8 +144,8 @@ Timed balance, strength and flexibility tests use the same camera view.
   The numbers are part of a backup you make yourself, and are erased with the
   rest of the App's data.
 
-**Pip Trainer (the separate trainer app)**
-Pip Trainer is the buddy on its own. It has no band, no account and no health
+**Pab Trainer (the separate trainer app)**
+Pab Trainer is the buddy on its own. It has no band, no account and no health
 records, and it sends no usage figures or crash reports of its own.
 
 - **Your chat goes only to the model you choose**, when you send a question: the

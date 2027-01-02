@@ -1,5 +1,5 @@
 // The buddy-only trainer app: no band, no account, no database. It shares the
-// buddy's screens with Pip and is built from trainer/ as an app of its own.
+// buddy's screens with Pab and is built from trainer/ as an app of its own.
 
 import 'dart:async';
 
@@ -59,7 +59,7 @@ class TrainerApp extends StatelessWidget {
   Widget build(BuildContext c) {
     final locale = c.watch<LocaleController>()..useForPresentation();
     return MaterialApp(
-      title: 'Pip Trainer',
+      title: 'Pab Trainer',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(Brightness.light),
       darkTheme: buildTheme(Brightness.dark),

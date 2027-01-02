@@ -66,7 +66,7 @@ android {
     }
 
     defaultConfig {
-        // Pip's own id, so it installs next to OpenStrap Edge, which it is a fork
+        // Pab's own id, so it installs next to OpenStrap Edge, which it is a fork
         // of. The namespace above (class names, broadcast actions) is unchanged.
         applicationId = "io.github.k6ndgwhm5m_bit.pip"
         // You can update the following values to match your application needs.

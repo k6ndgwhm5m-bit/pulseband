@@ -8,14 +8,14 @@
   "coachChatgptUsingPlanShort": "Используется подписка ChatGPT",
   "coachChatgptSharingNotAllowed": "Вход выполнен, но использование подписки ChatGPT не разрешено. Снова нажмите «Продолжить с ChatGPT» и разрешите использовать подписку здесь.",
   "coachChatgptSignedOut": "Вы вышли из ChatGPT.",
-  "coachChatgptSignOutUnconfirmed": "Вы вышли здесь, но ChatGPT этого не подтвердил. Отключить Pip можно также в настройках ChatGPT.",
+  "coachChatgptSignOutUnconfirmed": "Вы вышли здесь, но ChatGPT этого не подтвердил. Отключить Pab можно также в настройках ChatGPT.",
   "coachChatgptWelcomeTitle": "Вы используете свою подписку ChatGPT",
   "coachChatgptWelcomeBody": "Допустимое использование в этом приложении идёт за счёт вашей подписки ChatGPT. Управлять им можно в настройках ChatGPT.",
   "coachChatgptGotIt": "Понятно",
   "coachChatgptUseTitle": "Использовать подписку ChatGPT",
   "coachChatgptUsingTitle": "Используется ваша подписка ChatGPT",
   "coachChatgptNotAllowedTitle": "Использование подписки не разрешено",
-  "coachChatgptBlurb": "Выполняйте допустимые ИИ-запросы в этом приложении за счёт лимита вашей подписки ChatGPT или баланса кредитов. Pip никогда не берёт за это плату.",
+  "coachChatgptBlurb": "Выполняйте допустимые ИИ-запросы в этом приложении за счёт лимита вашей подписки ChatGPT или баланса кредитов. Pab никогда не берёт за это плату.",
   "coachChatgptCancelSignIn": "Отменить вход",
   "coachChatgptContinue": "Продолжить с ChatGPT",
   "coachChatgptManageUsage": "Управлять использованием",
@@ -168,7 +168,7 @@
   "dataBackUpNow": "Создать копию сейчас",
   "dataBringDataInGroup": "Импорт данных",
   "dataImportFile": "Импортировать файл",
-  "dataImportFileSub": "Резервная копия или экспорт Pip, экспорт сырых данных датчиков или CSV другого производителя. Дни, уже измеренные браслетом, никогда не перезаписываются",
+  "dataImportFileSub": "Резервная копия или экспорт Pab, экспорт сырых данных датчиков или CSV другого производителя. Дни, уже измеренные браслетом, никогда не перезаписываются",
   "dataFromYourPhone": "С телефона",
   "dataFromYourPhoneSub": "Пульс в покое, артериальное давление, глюкоза и температура тела.",
   "dataRebuildGroup": "Пересчёт",
@@ -369,7 +369,7 @@
   "devicesFindItByFeel": "Найти по вибрации",
   "devicesInstallImage": "Установить образ",
   "devicesInstallImageSub": "На ваш страх и риск",
-  "flashWarning": "Установка образа, который вы предоставляете сами, может безвозвратно повредить браслет, лишить его гарантии и вывести из строя. Отменить это из приложения нельзя. Pip не предоставляет, не проверяет и не одобряет никакие образы, а Pip и его участники не несут ответственности за любые потери или ущерб. Вы делаете это полностью на свой страх и риск.",
+  "flashWarning": "Установка образа, который вы предоставляете сами, может безвозвратно повредить браслет, лишить его гарантии и вывести из строя. Отменить это из приложения нельзя. Pab не предоставляет, не проверяет и не одобряет никакие образы, а Pab и его участники не несут ответственности за любые потери или ущерб. Вы делаете это полностью на свой страх и риск.",
   "flashAccept": "Я понимаю и принимаю риск",
   "flashFileInfo": "{name}\n{bytes} байт\nsha256 {sha}",
   "@flashFileInfo": {
@@ -628,7 +628,7 @@
   "welcomeSetUpMyBand": "Настроить браслет",
   "welcomeImporting": "Импорт…",
   "welcomeBringMyHistoryFirst": "Сначала импортировать историю",
-  "welcomeImportFooterNote": "Выгрузка датчиков, резервная копия Pip или CSV производителя. Импортированные дни учитываются в обычном диапазоне и не заменяют дни, измеренные браслетом.",
+  "welcomeImportFooterNote": "Выгрузка датчиков, резервная копия Pab или CSV производителя. Импортированные дни учитываются в обычном диапазоне и не заменяют дни, измеренные браслетом.",
   "welcomeChoosePassphrase": "Задайте парольную фразу",
   "welcomePassphrase": "Парольная фраза",
   "welcomePassphraseCreateNote": "Без неё файл не открыть. Ни аккаунта, ни сервера с копией нет, поэтому забытый пароль означает потерю резервной копии.",
@@ -4279,7 +4279,7 @@
     }
   },
   "workoutFetchNowLabel": "Загрузить тренировки сейчас",
-  "workoutImportDenied": "Разрешите Pip читать тренировки в {storeName}, затем нажмите «Обновить».",
+  "workoutImportDenied": "Разрешите Pab читать тренировки в {storeName}, затем нажмите «Обновить».",
   "@workoutImportDenied": {
     "placeholders": {
       "storeName": {
@@ -4287,7 +4287,7 @@
       }
     }
   },
-  "workoutImportEmpty": "В {storeName} тренировки не найдены. Если они должны быть, проверьте, разрешено ли Pip их читать.",
+  "workoutImportEmpty": "В {storeName} тренировки не найдены. Если они должны быть, проверьте, разрешено ли Pab их читать.",
   "@workoutImportEmpty": {
     "placeholders": {
       "storeName": {
@@ -4361,7 +4361,7 @@
       }
     }
   },
-  "workoutDeleteBodyOwn": "Тренировка исчезнет из Pip. Копия в {storeName}, если она есть, останется.",
+  "workoutDeleteBodyOwn": "Тренировка исчезнет из Pab. Копия в {storeName}, если она есть, останется.",
   "@workoutDeleteBodyOwn": {
     "placeholders": {
       "storeName": {
@@ -4369,7 +4369,7 @@
       }
     }
   },
-  "workoutDeleteBodyImported": "Тренировка исчезнет из Pip и не будет импортирована снова. Оригинал в {storeName} останется.",
+  "workoutDeleteBodyImported": "Тренировка исчезнет из Pab и не будет импортирована снова. Оригинал в {storeName} останется.",
   "@workoutDeleteBodyImported": {
     "placeholders": {
       "storeName": {
@@ -5402,7 +5402,7 @@
   "settingsAppLockRowSub": "Запрашивать Face ID, отпечаток или код при открытии приложения",
   "settingsAppLockUnavailable": "Сначала настройте блокировку экрана на этом телефоне.",
   "settingsAppLockSaveFailed": "Не удалось изменить блокировку приложения. Попробуйте ещё раз.",
-  "appLockReason": "Разблокировать Pip",
+  "appLockReason": "Разблокировать Pab",
   "appLockUnlock": "Разблокировать",
   "settingsContributeHealthDataRowTitle": "Передавать мои данные о здоровье",
   "settingsContributeHealthDataRowSub": "Загружает всю базу раз в день по Wi-Fi во время зарядки для улучшения алгоритмов",
@@ -5551,8 +5551,8 @@
   "settingsCopied": "Скопировано",
   "settingsCopyTheToken": "Скопировать токен",
   "bandStatusBluetoothDeniedTitle": "Bluetooth запрещён для приложения",
-  "bandStatusBluetoothDeniedReason": "Телефон не даёт Pip использовать Bluetooth, поэтому подключиться нельзя. Разрешите Bluetooth для Pip в настройках телефона.",
-  "bandStatusBluetoothDeniedFix": "Откройте «Настройки → Pip» и разрешите Bluetooth",
+  "bandStatusBluetoothDeniedReason": "Телефон не даёт Pab использовать Bluetooth, поэтому подключиться нельзя. Разрешите Bluetooth для Pab в настройках телефона.",
+  "bandStatusBluetoothDeniedFix": "Откройте «Настройки → Pab» и разрешите Bluetooth",
   "bandStatusBluetoothOffTitle": "Bluetooth выключен",
   "bandStatusBluetoothOffReason": "Bluetooth телефона выключен, поэтому ни одно приложение не может связаться с браслетом. Он продолжает запись, данные не теряются.",
   "bandStatusBluetoothOffFix": "Включить Bluetooth",
@@ -6390,7 +6390,7 @@
   "supplementADoseIsDue1543e3": "Пора принять дозу.",
   "supplementALocalModelCanTake62d4a8": "Локальной модели может понадобиться время на загрузку перед первым ответом. По умолчанию 5 минут (300 с). Облачные провайдеры всегда используют 2 минуты.",
   "supplementALowConfidenceOverlayA9fbabe": "Оценка с низкой уверенностью: датчик на запястье не видит медленные волны мозга. Глубокий сон здесь определяется по стабильности пульса внутри NREM.",
-  "supplementAMinuteOfNotesTonightac2cf6": "Минута вечерних записей помогает Pip узнать, что связано с вашим восстановлением.",
+  "supplementAMinuteOfNotesTonightac2cf6": "Минута вечерних записей помогает Pab узнать, что связано с вашим восстановлением.",
   "supplementAPossibleNapIsReady84b3cf": "Можно проверить возможный дневной сон.",
   "supplementAPossibleWorkoutIsReady2861bb": "Можно проверить возможную тренировку.",
   "supplementAStepGoalOf500f44746": "Цель по шагам должна быть от 500 до 100 000. Ничего не сохранено.",
@@ -6603,7 +6603,7 @@
   "supplementEveryDaya3fd74": "каждый день",
   "supplementFiguref85bdc": "график",
   "supplementG54fd17": "г",
-  "supplementIOSCanOnlyShowThe2139b2": "iOS показывает окно сопряжения, только пока приложение не использовало Bluetooth. Полностью закройте Pip и откройте снова.",
+  "supplementIOSCanOnlyShowThe2139b2": "iOS показывает окно сопряжения, только пока приложение не использовало Bluetooth. Полностью закройте Pab и откройте снова.",
   "supplementKcal72037b": "ккал",
   "supplementKg138984": "кг",
   "supplementKm08ec69": "км",
@@ -6825,7 +6825,7 @@
   "coachApiFormatLabel": "API",
   "settingsResetBackupWarning": "Данные приложения удалены. Очистка резервных копий завершилась не полностью: некоторые файлы или доступ к папке могут остаться.",
   "settingsResetPairingKeyWarning": "Данные приложения удалены, но ключ сопряжения датчика не удалось удалить из защищённого хранилища. Удалите всё ещё раз, чтобы повторить попытку.",
-  "settingsResetChatGptWarning": "Данные приложения удалены, но вход в ChatGPT, возможно, удалён не полностью. Отключите Pip в настройках ChatGPT, чтобы его доступ точно был отозван. Повторное удаление всего лишь ещё раз попробует убрать то, что осталось на этом устройстве.",
+  "settingsResetChatGptWarning": "Данные приложения удалены, но вход в ChatGPT, возможно, удалён не полностью. Отключите Pab в настройках ChatGPT, чтобы его доступ точно был отозван. Повторное удаление всего лишь ещё раз попробует убрать то, что осталось на этом устройстве.",
   "dataBackupFolder": "Папка резервных копий",
   "dataBackupFolderDefault": "Папка приложения (по умолчанию)",
   "dataBackupFolderSub": "Выберите, куда сохранять новые резервные копии. Существующие копии останутся на месте",
@@ -7247,7 +7247,7 @@
       }
     }
   },
-  "iosUninstallUnpairsWarning": "На iOS удаление Pip также снимает с телефона сопряжение всех браслетов и датчиков, сопряжённых здесь, поэтому другие приложения, включая приложение производителя, тоже их теряют.",
+  "iosUninstallUnpairsWarning": "На iOS удаление Pab также снимает с телефона сопряжение всех браслетов и датчиков, сопряжённых здесь, поэтому другие приложения, включая приложение производителя, тоже их теряют.",
   "logFoodEditTitle": "Изменить запись",
   "logFoodDateLabel": "Дата",
   "logFoodTimeLabel": "Время",
@@ -7936,8 +7936,8 @@
   "bandFirmwareLabel": "Прошивка браслета",
   "bandFirmwareUnavailable": "Недоступно",
   "whoopFirmwareWarningTitle": "Пользователям WHOOP: не подключайтесь снова к приложению WHOOP",
-  "whoopFirmwareWarningAction": "Если вы пользуетесь Pip или другим приложением с открытым кодом либо планируете перейти на него позже, не подключайте браслет к официальному приложению WHOOP снова. Оно может автоматически установить обновления прошивки. Удалите или отключите приложение WHOOP, чтобы оно не обновляло ваш браслет.",
-  "whoopFirmwareWarningDetails": "В сообщениях о прошивках WHOOP 5.0 / MG 50.43.1.0 и 50.43.2.0 описывается заблокированный доступ к данным. Bluetooth при этом может подключаться. Pip не может выпустить подписанный WHOOP токен членства, необходимый для разблокировки затронутых браслетов. Мы работаем над решением, но исправления пока нет.",
+  "whoopFirmwareWarningAction": "Если вы пользуетесь Pab или другим приложением с открытым кодом либо планируете перейти на него позже, не подключайте браслет к официальному приложению WHOOP снова. Оно может автоматически установить обновления прошивки. Удалите или отключите приложение WHOOP, чтобы оно не обновляло ваш браслет.",
+  "whoopFirmwareWarningDetails": "В сообщениях о прошивках WHOOP 5.0 / MG 50.43.1.0 и 50.43.2.0 описывается заблокированный доступ к данным. Bluetooth при этом может подключаться. Pab не может выпустить подписанный WHOOP токен членства, необходимый для разблокировки затронутых браслетов. Мы работаем над решением, но исправления пока нет.",
   "napAutoLogTitle": "Автоматически записывать явный дневной сон",
   "napAutoLogSub": "Обнаруженный дневной сон с убедительными признаками добавляется без запроса. Его по-прежнему можно изменить или удалить",
   "napAutoLogSaveFailed": "Не удалось сохранить настройку. Попробуйте ещё раз.",
@@ -7950,7 +7950,7 @@
     }
   },
   "bandStatusFirmwareLockedTitle": "Прошивка браслета, вероятно, удерживает его данные",
-  "bandStatusFirmwareLockedReason": "На этом браслете прошивка WHOOP 50.43/50.44: он может подключаться и отвечать приложению, но не передавать ни записи, ни пульс в реальном времени, пока на нём нет подписанного WHOOP токена подписки. Возможно, данные не приходят именно поэтому. Pip не может выпустить такой токен. Всё, что уже сохранено здесь, в безопасности.",
+  "bandStatusFirmwareLockedReason": "На этом браслете прошивка WHOOP 50.43/50.44: он может подключаться и отвечать приложению, но не передавать ни записи, ни пульс в реальном времени, пока на нём нет подписанного WHOOP токена подписки. Возможно, данные не приходят именно поэтому. Pab не может выпустить такой токен. Всё, что уже сохранено здесь, в безопасности.",
   "bandStatusFirmwareLockedFix": "Если дело в прошивке, приложение изменить это не может, и сообщение исчезнет, как только браслет снова начнёт передавать записи",
   "pairResetWhoop5Step1": "Снимите браслет с руки и подождите, пока погаснут зелёные огоньки.",
   "pairResetWhoop5Step2": "Держите браслет за боковые стороны и сильно постукивайте двумя пальцами по верхней части, пока не будет мигать только синий. Если горят синий и белый вместе, продолжайте стучать, пока не останется только синий.",
@@ -8781,7 +8781,7 @@
   "helpAllGuides": "Все руководства",
   "helpTopicEmpty": "Для этой вкладки пока нет руководств.",
   "importSourceEncryptedBackup": "Зашифрованная резервная копия",
-  "importSourceOpenStrapBackup": "Резервная копия Pip",
+  "importSourceOpenStrapBackup": "Резервная копия Pab",
   "importSourceRawSensor": "Экспорт сырых данных датчика",
   "importSourceVendorCsv": "Экспорт CSV от производителя",
   "importSourceJournalCsv": "CSV дневника",
@@ -8863,7 +8863,7 @@
       }
     }
   },
-  "notifSyncStaleBody": "Новых данных нет примерно {hours} ч. Откройте Pip, чтобы переподключиться, — фоновая синхронизация могла остановиться.",
+  "notifSyncStaleBody": "Новых данных нет примерно {hours} ч. Откройте Pab, чтобы переподключиться, — фоновая синхронизация могла остановиться.",
   "@notifSyncStaleBody": {
     "description": "OS notification body when the band has not synced for several hours.",
     "placeholders": {
@@ -9434,7 +9434,7 @@
   "devicesPhoneCountingBodyVitals": "Телефон считает только шаги. Подключите браслет для пульса, сна и температуры.",
   "advancedIntroVitals": "Исследовательские представления тех же данных. Здесь ничего не меняет ваши показатели.",
   "notifMorningBriefVitalsBody": "Нажмите, чтобы увидеть сон и ночные показатели по сравнению с обычным.",
-  "notifJournalVitalsBody": "Минута заметок вечером поможет Pip заметить закономерности в ваших показателях.",
+  "notifJournalVitalsBody": "Минута заметок вечером поможет Pab заметить закономерности в ваших показателях.",
   "notifWindDownVitalsBody": "Пора понемногу готовиться ко сну.",
   "homeComparisonUnavailable": "Сравнение недоступно",
   "workoutNoZonesNeedAgeBody": "Для зон пульса нужен ваш возраст, максимальный пульс, измеренный браслетом, или зоны, заданные вами. Укажите возраст в профиле или задайте свои зоны в разделе «Как определяются зоны», чтобы видеть здесь минуты в каждой зоне.",
@@ -9783,7 +9783,7 @@
   "@nudgeTelemetryTurnOffSemantics": {"description": "Screen reader label for the Turn off link on the diagnostics notice."},
   "bandNotifBuzzSubShort": "Браслет вибрирует, когда одно из приложений ниже присылает уведомление",
   "@bandNotifBuzzSubShort": {"description": "Sub line under the relay toggle on the band notifications screen"},
-  "bandNotifPermissionBodyShort": "Android запрашивает доступ к уведомлениям, чтобы Pip понимал, какое приложение прислало уведомление.",
+  "bandNotifPermissionBodyShort": "Android запрашивает доступ к уведомлениям, чтобы Pab понимал, какое приложение прислало уведомление.",
   "@bandNotifPermissionBodyShort": {"description": "Body of the permission card on the band notifications screen"},
   "dataBackupFolderReset": "Резервные копии снова сохраняются в папку приложения.",
   "@dataBackupFolderReset": {"description": "Confirmation after resetting the backup folder to the default app folder."},
@@ -9959,7 +9959,7 @@
   },
   "importSettingsAlreadySetShort": "Все настройки из файла уже заданы здесь, поэтому ничего не изменено",
   "importSettingsReenterShort": "Данные для входа никогда не экспортируются, введите их заново на этом телефоне",
-  "importSourceOwnSheet": "Таблица Pip",
+  "importSourceOwnSheet": "Таблица Pab",
   "importFileReadOnly": "Копия в виде таблицы, её нельзя импортировать обратно. Чтобы восстановить данные, импортируйте экспорт базы данных (.db)",
   "importFileVendor": "Прочитано как экспорт другого приложения",
   "importFileNotRecognised": "Не распознан как экспорт другого приложения, поэтому из него ничего не прочитано",
@@ -10165,7 +10165,7 @@
   "hueSearching": "Ищем ваш мост Hue.",
   "settingsQuietHoursRowSubHeld": "Уведомления в этом промежутке пропускаются. Будильник и включённые напоминания о лекарствах всё равно сработают",
   "settingsBuzzFromShortcutAndroidSteps": "Отправьте broadcast wtf.openstrap.openstrap_edge.BUZZ_STRAP, укажите Package io.github.k6ndgwhm5m_bit.pip и передайте этот токен в строковом поле «token». Без обоих ничего не произойдёт.",
-  "settingsBuzzFromShortcutIosSteps": "В приложении «Команды» добавьте действие «Buzz Band». Браслет вибрирует, только пока Pip подключён к нему.",
+  "settingsBuzzFromShortcutIosSteps": "В приложении «Команды» добавьте действие «Buzz Band». Браслет вибрирует, только пока Pab подключён к нему.",
   "coachBriefingNumbersSub": "Цифры, по которым составлена каждая сводка",
   "coachCloudSentNote": "Ваши вопросы, ваши заметки и строки данных, которые читает помощник, отправляются на этот адрес.",
   "coachChatgptDataNote": "Ваши вопросы и строки, которые читает тренер, отправляются в OpenAI от имени вашего аккаунта ChatGPT, где могут действовать ваши настройки данных ChatGPT, в том числе об обучении моделей. Проверьте их в настройках ChatGPT.",

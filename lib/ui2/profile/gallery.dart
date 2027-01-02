@@ -345,7 +345,7 @@ Map<String, Widget> componentCases() => {
         update: UpdateInfo(
           latestBuild: 2,
           version: '1.0.0',
-          downloadUrl: 'https://example.com/Pip.ipa',
+          downloadUrl: 'https://example.com/Pab.ipa',
         ),
       ),
       'status': const StatusCard(

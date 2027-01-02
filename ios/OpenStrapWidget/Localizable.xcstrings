@@ -967,140 +967,140 @@
         }
       }
     },
-    "Open Pip and sync your band.": {
+    "Open Pab and sync your band.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Öffne Pip und synchronisiere dein Band."
+            "value": "Öffne Pab und synchronisiere dein Band."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre Pip y sincroniza tu banda."
+            "value": "Abre Pab y sincroniza tu banda."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrez Pip et synchronisez votre bracelet."
+            "value": "Ouvrez Pab et synchronisez votre bracelet."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pip खोलें और अपना बैंड सिंक करें।"
+            "value": "Pab खोलें और अपना बैंड सिंक करें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Откройте Pip и синхронизируйте браслет."
+            "value": "Откройте Pab и синхронизируйте браслет."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปิด Pip แล้วซิงค์สายรัดของคุณ"
+            "value": "เปิด Pab แล้วซิงค์สายรัดของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开 Pip 并同步你的手环。"
+            "value": "打开 Pab 并同步你的手环。"
           }
         }
       }
     },
-    "Pip · HRV not measured": {
+    "Pab · HRV not measured": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pip · HRV nicht gemessen"
+            "value": "Pab · HRV nicht gemessen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pip · VFC no medida"
+            "value": "Pab · VFC no medida"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pip · VFC non mesurée"
+            "value": "Pab · VFC non mesurée"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pip · HRV नहीं मापा गया"
+            "value": "Pab · HRV नहीं मापा गया"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pip · ВСР не измерена"
+            "value": "Pab · ВСР не измерена"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pip · ยังไม่ได้วัด HRV"
+            "value": "Pab · ยังไม่ได้วัด HRV"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pip · 未测量 HRV"
+            "value": "Pab · 未测量 HRV"
           }
         }
       }
     },
-    "Pip · no recent data": {
+    "Pab · no recent data": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pip · keine aktuellen Daten"
+            "value": "Pab · keine aktuellen Daten"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pip · sin datos recientes"
+            "value": "Pab · sin datos recientes"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pip · aucune donnée récente"
+            "value": "Pab · aucune donnée récente"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pip · हाल का कोई डेटा नहीं"
+            "value": "Pab · हाल का कोई डेटा नहीं"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pip · нет свежих данных"
+            "value": "Pab · нет свежих данных"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pip · ไม่มีข้อมูลล่าสุด"
+            "value": "Pab · ไม่มีข้อมูลล่าสุด"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pip · 暂无最新数据"
+            "value": "Pab · 暂无最新数据"
           }
         }
       }

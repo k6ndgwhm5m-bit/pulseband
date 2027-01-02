@@ -23,6 +23,7 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../coach/coach_name.dart' show coachDisplayName, coachNameChanged;
+import '../../data/day_label.dart' show todayLabel;
 import '../../l10n/app_localizations.dart';
 import '../../l10n/decimal_text.dart';
 import '../../state/app_state.dart';
@@ -32,7 +33,14 @@ import '../screens/detail_load.dart';
 import '../skeleton/guide_plot.dart' show GuideDecoration;
 import '../ui2.dart';
 import '../guides/help_entry.dart' show helpScreenFor;
-import '../screens/home_screen.dart' show deviceBatteryOf;
+import '../screens/home_screen.dart'
+    show
+        deriveDayProgressOf,
+        deriveStatusProgress,
+        deviceBatteryOf,
+        downloadProgressOf,
+        syncStatusProgress,
+        syncingNowOf;
 import 'connected_apps.dart';
 import 'devices.dart';
 import 'report_issue.dart';
@@ -261,27 +269,97 @@ class ProfileButton extends StatelessWidget {
   /// The tab's own accent, so the avatar reads as part of the header it sits
   /// in.
   final Color accent;
-  const ProfileButton({super.key, this.accent = C.domHome});
 
+  /// A Sync was asked for and the band has not answered yet. Only the screen
+  /// that asked knows; the rest the ring reads itself.
+  final bool syncWaiting;
+  const ProfileButton(
+      {super.key, this.accent = C.domHome, this.syncWaiting = false});
+
+  // Reads the sync here, so a banked batch redraws this button and not the
+  // page it sits on.
   @override
-  Widget build(BuildContext c) => Pressable(
-    semanticLabel:
-        AppLocalizations.of(c)?.homeProfileSettings ?? 'Profile and settings',
-    onTap: () => openProfile(c),
-    child: AvatarCircle(size: 40, accent: accent),
-  );
+  Widget build(BuildContext c) {
+    final l = AppLocalizations.of(c);
+    if (syncingNowOf(c)) {
+      return _button(
+          c,
+          l?.homeSyncingTitle ?? 'Syncing with your band',
+          syncStatusProgress(
+              downloadProgressOf(c), todayLabel(DateTime.now()), l));
+    }
+    // Running, not queued: queued work can be held for hours.
+    var deriving = false;
+    try {
+      deriving = c.select<AppState, bool>((a) => a.deriving);
+    } catch (_) {
+      // No AppState above us (goldens): nothing is running.
+    }
+    if (deriving) {
+      final title =
+          l?.homeAnalyzingTitle ?? 'Crunching last night\'s numbers';
+      final days = deriveDayProgressOf(c);
+      if (days == null) return _button(c, title, null);
+      return ValueListenableBuilder<({int done, int total})?>(
+        valueListenable: days,
+        builder: (c, v, _) => _button(c, title, deriveStatusProgress(v, l)),
+      );
+    }
+    return _button(
+        c,
+        syncWaiting
+            ? (l?.homeConnectingTitle ?? 'Connecting to your band')
+            : null,
+        null);
+  }
+
+  /// [busy] is what the ring stands for, for a screen reader; null draws no
+  /// ring. The button is the same size either way.
+  Widget _button(BuildContext c, String? busy, StatusProgress? progress) {
+    final name =
+        AppLocalizations.of(c)?.homeProfileSettings ?? 'Profile and settings';
+    return Pressable(
+      semanticLabel: [name, ?busy, ?progress?.line].join('. '),
+      onTap: () => openProfile(c),
+      child: busy == null
+          ? AvatarCircle(size: 40, accent: accent)
+          : SizedBox.square(
+              dimension: S.tap,
+              child: Stack(alignment: Alignment.center, children: [
+                Positioned.fill(
+                  child: ExcludeSemantics(
+                    child: CircularProgressIndicator(
+                      key: const ValueKey('sync-ring'),
+                      // No count yet: it turns, or holds still for someone
+                      // who asked for less motion.
+                      value: progress?.fraction?.clamp(0.02, 1).toDouble() ??
+                          (MediaQuery.disableAnimationsOf(c) ? .25 : null),
+                      strokeWidth: 3,
+                      strokeCap: StrokeCap.round,
+                      color: P.of(c).on(C.blue),
+                      backgroundColor: P.of(c).card2,
+                    ),
+                  ),
+                ),
+                AvatarCircle(size: 34, accent: accent),
+              ]),
+            ),
+    );
+  }
 }
 
 /// The end of every tab's header: the coach, then the profile.
 class ProfileAvatar extends StatelessWidget {
   final Color accent;
-  const ProfileAvatar({super.key, required this.accent});
+  final bool syncWaiting;
+  const ProfileAvatar(
+      {super.key, required this.accent, this.syncWaiting = false});
 
   @override
   Widget build(BuildContext c) => Row(mainAxisSize: MainAxisSize.min, children: [
         const Flexible(child: CoachButton()),
         const SizedBox(width: S.x2),
-        ProfileButton(accent: accent),
+        ProfileButton(accent: accent, syncWaiting: syncWaiting),
       ]);
 }
 

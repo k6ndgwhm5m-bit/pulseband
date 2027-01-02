@@ -3356,8 +3356,16 @@ class _HomeScreenState extends State<HomeScreen>
         ),
       );
 
+  /// A Sync was asked for and the band has not answered yet.
+  bool _syncWaiting(BuildContext c) =>
+      _bandComing || Shown.waiting(c, HomeSection.sync);
+
   /// Offer retry even while the scheduler is still holding that work.
-  Widget? _phaseStatusCard(BuildContext c, AppLocalizations? l) {
+  ///
+  /// [inRing]: the header's ring ([ProfileButton]) already shows work in
+  /// flight, so only what needs the reader gets a card.
+  Widget? _phaseStatusCard(BuildContext c, AppLocalizations? l,
+      {bool inRing = false}) {
     final syncing = syncingNowOf(c);
     final deriving = derivingOf(c);
     final failed = Shown.failed(c, HomeSection.sync);
@@ -3368,6 +3376,7 @@ class _HomeScreenState extends State<HomeScreen>
     // It came: when these cards go, connecting is not what comes next. The timer
     // stays, to say why if the band is lost after all.
     if (syncing || showCalculation) _bandComing = false;
+    if (inRing && (syncing || showCalculation || _syncWaiting(c))) return null;
     final spinner = SizedBox(
       width: 16,
       height: 16,
@@ -3406,7 +3415,7 @@ class _HomeScreenState extends State<HomeScreen>
         builder: (_, v, _) => card(v),
       );
     }
-    if (_bandComing || Shown.waiting(c, HomeSection.sync)) {
+    if (_syncWaiting(c)) {
       var band = false;
       try {
         band = c.read<AppState>().isPaired;
@@ -3712,11 +3721,11 @@ class _HomeScreenState extends State<HomeScreen>
               'Nothing was deleted.',
           icon: LucideIcons.databaseZap,
         ),
-      // A sync or a derive in flight on an ordinary morning. It used to show
-      // only on a bare day, so yesterday's rings sat on screen during a sync
-      // with nothing but a grey "Synced through" line to say anything moved.
+      // A sync that did not work out, on an ordinary morning. One in flight is
+      // the ring around the avatar; only a bare day, with nothing else to
+      // show, spells it out in a card.
       if (!bare && isToday)
-        if (_phaseStatusCard(c, l) case final phase?) ...[
+        if (_phaseStatusCard(c, l, inRing: true) case final phase?) ...[
           phase,
           const SizedBox(height: S.x3),
         ],
@@ -4055,7 +4064,7 @@ class _HomeScreenState extends State<HomeScreen>
     final isToday = _day == null || _day == todayLabel();
     if (app != null && app.hasSource && isToday && widget.data == null) {
       // ponytail: the spinner lets go after 90 s; a long backlog keeps going
-      // in the background and the syncing card stays up until it ends.
+      // in the background and the avatar's ring stays until it ends.
       try {
         final sync = app.isPaired ? app.syncNow : syncPairedSensors;
         await _tapSync(sync).timeout(const Duration(seconds: 90));
@@ -4410,10 +4419,11 @@ class _HomeScreenState extends State<HomeScreen>
   /// The greeting beside the header buttons, or under them at large text,
   /// where side by side it broke a name over four lines.
   Widget _headerRow(BuildContext c, Widget greeting) {
-    const actions = ProfileAvatar(accent: C.domHome);
+    final actions =
+        ProfileAvatar(accent: C.domHome, syncWaiting: _syncWaiting(c));
     return bigText(c)
         ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            const Align(alignment: AlignmentDirectional.centerEnd, child: actions),
+            Align(alignment: AlignmentDirectional.centerEnd, child: actions),
             const SizedBox(height: S.x2),
             greeting,
           ])
