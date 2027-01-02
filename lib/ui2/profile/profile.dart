@@ -327,23 +327,62 @@ class ProfileButton extends StatelessWidget {
               dimension: S.tap,
               child: Stack(alignment: Alignment.center, children: [
                 Positioned.fill(
-                  child: ExcludeSemantics(
-                    child: CircularProgressIndicator(
-                      key: const ValueKey('sync-ring'),
-                      // No count yet: it turns, or holds still for someone
-                      // who asked for less motion.
-                      value: progress?.fraction?.clamp(0.02, 1).toDouble() ??
-                          (MediaQuery.disableAnimationsOf(c) ? .25 : null),
-                      strokeWidth: 3,
-                      strokeCap: StrokeCap.round,
-                      color: P.of(c).on(C.blue),
-                      backgroundColor: P.of(c).card2,
-                    ),
-                  ),
+                  child: _SyncRing(progress?.fraction),
                 ),
                 AvatarCircle(size: 34, accent: accent),
               ]),
             ),
+    );
+  }
+}
+
+/// How far a sync has come, around the avatar. Status of the transfer, not a
+/// reading: it hides nothing and holds no value back.
+class _SyncRing extends StatefulWidget {
+  /// Null when there is nothing to count yet: a quarter arc goes round.
+  final double? fraction;
+  const _SyncRing(this.fraction);
+
+  @override
+  State<_SyncRing> createState() => _SyncRingState();
+}
+
+class _SyncRingState extends State<_SyncRing>
+    with SingleTickerProviderStateMixin {
+  late final _clock = AnimationController(vsync: this);
+
+  void _configure() => Motion.configureSyncRing(_clock,
+      enabled: widget.fraction == null && Motion.enabled(context));
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _configure();
+  }
+
+  @override
+  void didUpdateWidget(_SyncRing old) {
+    super.didUpdateWidget(old);
+    _configure();
+  }
+
+  @override
+  void dispose() {
+    _clock.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext c) {
+    final p = P.of(c);
+    return RotationTransition(
+      turns: _clock,
+      child: CustomPaint(
+        key: const ValueKey('sync-ring'),
+        painter: Ring(widget.fraction?.clamp(.02, 1).toDouble() ?? .25,
+            p.on(C.blue), p.card2,
+            stroke: 3, solid: true),
+      ),
     );
   }
 }

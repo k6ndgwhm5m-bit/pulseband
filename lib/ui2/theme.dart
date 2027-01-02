@@ -497,6 +497,19 @@ class Motion {
     }
   }
 
+  /// One turn of the ring around the avatar while a sync has no count yet. It
+  /// stands still when motion is off and once there is a count to show.
+  static const syncRing = Duration(milliseconds: 1400);
+  static void configureSyncRing(AnimationController clock, {required bool enabled}) {
+    clock.duration = syncRing;
+    if (enabled) {
+      if (!clock.isAnimating) clock.repeat();
+    } else {
+      clock.stop();
+      clock.value = 0;
+    }
+  }
+
   /// The "Connected" card sliding up, and how long it stays by itself.
   static const connectedCard = Duration(milliseconds: 420);
   static const connectedStay = Duration(seconds: 6);

@@ -13,22 +13,24 @@ const _t0 = 1790000000;
 
 class _Syncing extends LoadingTabsApp {
   int frontier = 100;
-  bool on = true;
+  bool on = true, counted = true;
 
   @override
   bool get syncingNow => on;
 
   @override
   ({int? oldest, int? newest, int? frontier}) get downloadWindow =>
-      (oldest: _t0, newest: _t0 + 1000, frontier: _t0 + frontier);
+      counted
+          ? (oldest: _t0, newest: _t0 + 1000, frontier: _t0 + frontier)
+          : (oldest: null, newest: null, frontier: null);
 
   void moved() => notifyListeners();
 }
 
 void main() {
   final ring = find.byKey(const ValueKey('sync-ring'));
-  double? value(WidgetTester t) =>
-      t.widget<CircularProgressIndicator>(ring).value;
+  double value(WidgetTester t) =>
+      (t.widget<CustomPaint>(ring).painter! as Ring).v;
 
   testWidgets('a banked batch fills the ring and does not rebuild Home',
       (t) async {
@@ -46,6 +48,25 @@ void main() {
 
     expect(value(t), closeTo(.9, .001));
     expect(t.widget(find.byType(RingTrio)), same(rings));
+  });
+
+  testWidgets('with no count yet the ring turns, unless motion is reduced',
+      (t) async {
+    final app = _Syncing()..counted = false;
+    await mountLoadingTab(t, LoadingTabsRepo(), const HomeScreen(hour: 9),
+        providedApp: app);
+    final turning = find.ancestor(
+        of: ring, matching: find.byType(RotationTransition)).first;
+    bool spins() =>
+        t.widget<RotationTransition>(turning).turns.isAnimating;
+    expect(value(t), .25);
+    final still = MediaQuery.disableAnimationsOf(t.element(ring));
+    expect(spins(), !still);
+
+    app.counted = true;
+    app.moved();
+    await t.pump();
+    expect(spins(), isFalse);
   });
 
   testWidgets('the ring goes when the sync ends, and nothing moves',
