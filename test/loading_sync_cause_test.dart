@@ -28,6 +28,9 @@ class _SyncingApp extends LoadingTabsApp {
   Future<void> syncNow() => syncing.future;
 }
 
+/// The ring around the avatar: work in flight on an ordinary day.
+Finder get _ring => find.byKey(const ValueKey('sync-ring'));
+
 Finder get _masked =>
     find.byWidgetPredicate((w) => w is PendingContent && w.pending);
 
@@ -128,9 +131,9 @@ void main() {
         t.widget<RefreshIndicator>(find.byType(RefreshIndicator)).onRefresh();
     await loadingFrames(t);
     // A quiet link or a held calculation can outlast the old tap timer.
-    // # catches: dropping the pending card after twenty seconds.
+    // # catches: dropping the ring after twenty seconds.
     await t.pump(const Duration(seconds: 21));
-    expect(find.byType(CircularProgressIndicator), findsWidgets);
+    expect(_ring, findsOneWidget);
     final duringSync = repo.hold('today');
     app.bumpInsights(); // the revision the Sync's derive fires
     await loadingFrames(t);
@@ -163,23 +166,23 @@ void main() {
     final pull =
         t.widget<RefreshIndicator>(find.byType(RefreshIndicator)).onRefresh();
     await loadingFrames(t);
-    expect(find.byType(CircularProgressIndicator), findsWidgets);
+    expect(_ring, findsOneWidget);
     app.held = true;
     app.syncing.completeError(DeriveSaveTimeout(
         const Duration(seconds: 90), Completer<bool>().future));
     await pull;
     await loadingFrames(t);
-    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(_ring, findsNothing);
     const failure = 'The sync could not be completed. Please try syncing again.';
     expect(find.text(failure), findsOneWidget);
     app.held = false;
     app.syncing = Completer<void>();
     await t.tap(find.text('Try again'));
     await loadingFrames(t);
-    expect(find.byType(CircularProgressIndicator), findsWidgets);
+    expect(_ring, findsOneWidget);
     app.syncing.complete();
     await loadingFrames(t);
-    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(_ring, findsNothing);
     expect(find.text(failure), findsNothing);
     await t.pumpWidget(const SizedBox());
   });
@@ -218,13 +221,13 @@ void main() {
     await pull;
     await loadingFrames(t);
     expect(find.text('Try again'), findsNothing);
-    expect(find.byType(CircularProgressIndicator), findsWidgets);
+    expect(_ring, findsOneWidget);
     app.downloading = false;
     app.calculating = true;
     app.refreshStatus();
     await loadingFrames(t);
     expect(find.text('Try again'), findsNothing);
-    expect(find.byType(CircularProgressIndicator), findsWidgets);
+    expect(_ring, findsOneWidget);
     app.calculating = false;
     app.refreshStatus();
     await loadingFrames(t);
@@ -232,7 +235,7 @@ void main() {
     saved.complete(true);
     await loadingFrames(t);
     expect(find.text('Try again'), findsNothing);
-    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(_ring, findsNothing);
     await t.pumpWidget(const SizedBox());
   });
 

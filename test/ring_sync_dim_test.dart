@@ -8,9 +8,13 @@ import 'package:openstrap_edge/ui2/ui2.dart';
 import 'support/loading_tabs_repo.dart';
 import 'support/ring_harness.dart';
 
+/// Every score ring. The one around the avatar is the sync's own status and has
+/// no reading to dim.
 List<double> _opacities(WidgetTester t) => [
   for (final paint in t.widgetList<CustomPaint>(find.byType(CustomPaint)))
-    if (paint.painter case final Ring r)
+    if (paint.key == const ValueKey('sync-ring'))
+      ...const <double>[]
+    else if (paint.painter case final Ring r)
       r.opacity
     else if (paint.painter case final StageRing r)
       r.opacity,
