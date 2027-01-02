@@ -1,13 +1,22 @@
 {
-  "name": "Pip",
+  "name": "Pab",
   "apps": [
     {
-      "name": "Pip",
+      "name": "Pab",
       "bundleIdentifier": "com.example.openstrapEdge",
-      "developerName": "Pip",
+      "developerName": "Pab",
       "localizedDescription": "Your own app for the band you wear. No account, no membership.",
       "iconURL": "https://raw.githubusercontent.com/k6ndgwhm5m-bit/pulseband/main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
       "versions": [
+        {
+          "version": "0.19.0",
+          "buildVersion": "97",
+          "date": "2027-01-02",
+          "localizedDescription": "The app is now called Pab, and syncing shows as a ring around your profile picture.",
+          "downloadURL": "https://github.com/k6ndgwhm5m-bit/pulseband/releases/download/pab-0.19.0/Pab.ipa",
+          "size": 29199696,
+          "minOSVersion": "15.0"
+        },
         {
           "version": "0.18.0",
           "buildVersion": "96",
@@ -34,21 +43,21 @@
           "com.apple.security.application-groups"
         ],
         "privacy": {
-          "NSBluetoothAlwaysUsageDescription": "Pip connects to your wearables and sensors over Bluetooth to sync your health data.",
-          "NSBluetoothPeripheralUsageDescription": "Pip connects to your wearables and sensors over Bluetooth to sync your health data.",
+          "NSBluetoothAlwaysUsageDescription": "Pab connects to your wearables and sensors over Bluetooth to sync your health data.",
+          "NSBluetoothPeripheralUsageDescription": "Pab connects to your wearables and sensors over Bluetooth to sync your health data.",
           "NSCalendarsFullAccessUsageDescription": "When you turn on Calendar in Connected apps, the AI coach can read your upcoming events to plan training and rest around them, and add events you approve.",
           "NSCalendarsUsageDescription": "When you turn on Calendar in Connected apps, the AI coach can read your upcoming events to plan training and rest around them, and add events you approve.",
-          "NSCameraUsageDescription": "Pip uses the camera for two things: to read the barcode on a food packet, and, when you check a position or take a body test, to see where your joints are. No photo or video is taken, kept, or sent anywhere.",
-          "NSFaceIDUsageDescription": "Pip uses Face ID to unlock the app when App lock is on.",
-          "NSHealthShareUsageDescription": "Pip reads your height, weight, date of birth and sex to set up your profile; your resting heart rate so it has a starting baseline; any blood pressure, blood glucose, body temperature or blood oxygen readings, so a device that is cleared to measure those can sit beside your own data with that device's name on it — never blended into a Pip number; and your workouts and their routes, so a run recorded by another app can be listed and drawn on a map here, named with the app that recorded it and never counted as one Pip measured. If you tap to import your WHOOP history, it reads the sleep, resting heart rate, breathing rate, blood oxygen and workouts the WHOOP app saved. It also reads back its own recent samples so it never writes duplicates.",
-          "NSHealthUpdateUsageDescription": "Pip writes your sleep, resting heart rate, HRV, respiratory rate, energy and workouts, and the weighings of a scale you have paired, into Apple Health.",
-          "NSLocalNetworkUsageDescription": "Pip talks to your Philips Hue bridge on your home network to brighten the lights before your alarm and dim them at wind-down.",
-          "NSLocationAlwaysAndWhenInUseUsageDescription": "Pip never needs always-on location and does not ask for it. It records your route only while a run, ride or walk is actively running — including when your screen is locked — and stops as soon as you finish. Your route stays on this device unless you send a workout to intervals.icu or export it.",
-          "NSLocationWhenInUseUsageDescription": "Pip records your route during a run, ride or walk so you can see it, colored by heart-rate zone, when the workout ends. Recording continues while your screen is locked or you switch apps, but only while a workout is running — it stops the moment you finish. Your route stays on this device unless you send a workout to intervals.icu or export it. Unless you turn off Weather and air, your location rounded to about 11 km is used to look up the weather.",
-          "NSMicrophoneUsageDescription": "Pip listens only while you are talking to your buddy. The sound is turned into text on your phone and is never kept or sent.",
-          "NSMotionUsageDescription": "Pip counts your daily steps from this iPhone's own motion chip, because a band on your wrist cannot tell walking from stirring a pot, and the phone in your pocket can. It reads step counts only — never your location or anything else the motion chip records — and only the last few days of them. Your steps stay on this device and are never uploaded.",
-          "NSPhotoLibraryUsageDescription": "Pip does not access your photo library. This permission is linked by a dependency but unused — importing your own exported WHOOP data uses the Files app, not Photos.",
-          "NSSpeechRecognitionUsageDescription": "Pip turns what you say to your buddy into text, on your phone."
+          "NSCameraUsageDescription": "Pab uses the camera for two things: to read the barcode on a food packet, and, when you check a position or take a body test, to see where your joints are. No photo or video is taken, kept, or sent anywhere.",
+          "NSFaceIDUsageDescription": "Pab uses Face ID to unlock the app when App lock is on.",
+          "NSHealthShareUsageDescription": "Pab reads your height, weight, date of birth and sex to set up your profile; your resting heart rate so it has a starting baseline; any blood pressure, blood glucose, body temperature or blood oxygen readings, so a device that is cleared to measure those can sit beside your own data with that device's name on it — never blended into a Pab number; and your workouts and their routes, so a run recorded by another app can be listed and drawn on a map here, named with the app that recorded it and never counted as one Pab measured. If you tap to import your WHOOP history, it reads the sleep, resting heart rate, breathing rate, blood oxygen and workouts the WHOOP app saved. It also reads back its own recent samples so it never writes duplicates.",
+          "NSHealthUpdateUsageDescription": "Pab writes your sleep, resting heart rate, HRV, respiratory rate, energy and workouts, and the weighings of a scale you have paired, into Apple Health.",
+          "NSLocalNetworkUsageDescription": "Pab talks to your Philips Hue bridge on your home network to brighten the lights before your alarm and dim them at wind-down.",
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "Pab never needs always-on location and does not ask for it. It records your route only while a run, ride or walk is actively running — including when your screen is locked — and stops as soon as you finish. Your route stays on this device unless you send a workout to intervals.icu or export it.",
+          "NSLocationWhenInUseUsageDescription": "Pab records your route during a run, ride or walk so you can see it, colored by heart-rate zone, when the workout ends. Recording continues while your screen is locked or you switch apps, but only while a workout is running — it stops the moment you finish. Your route stays on this device unless you send a workout to intervals.icu or export it. Unless you turn off Weather and air, your location rounded to about 11 km is used to look up the weather.",
+          "NSMicrophoneUsageDescription": "Pab listens only while you are talking to your buddy. The sound is turned into text on your phone and is never kept or sent.",
+          "NSMotionUsageDescription": "Pab counts your daily steps from this iPhone's own motion chip, because a band on your wrist cannot tell walking from stirring a pot, and the phone in your pocket can. It reads step counts only — never your location or anything else the motion chip records — and only the last few days of them. Your steps stay on this device and are never uploaded.",
+          "NSPhotoLibraryUsageDescription": "Pab does not access your photo library. This permission is linked by a dependency but unused — importing your own exported WHOOP data uses the Files app, not Photos.",
+          "NSSpeechRecognitionUsageDescription": "Pab turns what you say to your buddy into text, on your phone."
         }
       }
     }
