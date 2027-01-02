@@ -47,6 +47,7 @@ import '../../data/med_store.dart';
 import '../../data/nutrition_store.dart';
 import '../../ai/nightly_sweep.dart' show SweepFinding;
 import '../../compute/findings.dart';
+import '../../models/app_status.dart' show UpdateInfo;
 import '../../models/metric.dart';
 import '../../state/app_state.dart' show AppState;
 import '../../models/activity_suggestion.dart';
@@ -338,6 +339,13 @@ Map<String, Widget> componentCases() => {
               ReservedRows(section: 'activities', extent: S.tap),
             ],
           ),
+        ),
+      ),
+      'update ready': const UpdateCard(
+        update: UpdateInfo(
+          latestBuild: 2,
+          version: '1.0.0',
+          downloadUrl: 'https://example.com/Pip.ipa',
         ),
       ),
       'status': const StatusCard(

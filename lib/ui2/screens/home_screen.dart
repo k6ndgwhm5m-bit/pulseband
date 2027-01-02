@@ -102,7 +102,6 @@ import '../profile/wearable_numbers.dart'
 import '../ui2.dart';
 import '../skeleton/async_section.dart';
 import '../guides/help_entry.dart';
-import '../update_card.dart';
 import 'ai_briefing.dart' show AiBriefingScreen;
 import 'day_timeline.dart' show DayTimelineScreen;
 import 'health_screen.dart' show skinTempText;

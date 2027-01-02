@@ -24,4 +24,5 @@ export 'ring_bar.dart';
 export 'ring_dial.dart';
 export 'theme.dart';
 export 'trend.dart';
+export 'update_card.dart';
 export 'whats_new.dart';

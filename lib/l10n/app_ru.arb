@@ -10973,6 +10973,13 @@
   "trainerLocalNote": "Ваш чат остаётся на вашем компьютере, если Ollama или LM Studio не используют на нём облачную модель.",
   "trainerNotesHelp": "Отправляется с каждым вопросом. Расскажите тренеру о цели, оборудовании или старой травме. Сохраняется при вводе.",
   "updateReadyTitle": "Версия {version} готова",
+  "@updateReadyTitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "updateReadyBody": "Ваши данные сохранятся. Сначала копия сохраняется в «Файлы».",
   "updateReadyAction": "Обновить",
   "updateSetupTitle": "Настройте обновления один раз",
