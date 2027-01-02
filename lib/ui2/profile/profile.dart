@@ -103,7 +103,10 @@ class SetRow extends StatelessWidget {
     final style = F.cap.copyWith(
         color: p.ink3, fontWeight: large ? FontWeight.w600 : null);
     final rendered = valueSection == null
-        ? Text(value, style: style)
+        ? Text(value,
+            style: style,
+            textAlign: large ? null : TextAlign.end,
+            textWidthBasis: TextWidthBasis.longestLine)
         : Slow(section: valueSection, child: Figure(value, style: style));
     final label = sub.isEmpty ? title : '$title. $sub';
     return Pressable(
@@ -157,7 +160,13 @@ class SetRow extends StatelessWidget {
               value.isNotEmpty &&
               !large) ...[
             const SizedBox(width: S.x2),
-            rendered,
+            // Half the screen at most, then it wraps: a German date with its
+            // year ran 60 px off the row at 1.3x.
+            ConstrainedBox(
+              constraints:
+                  BoxConstraints(maxWidth: MediaQuery.sizeOf(c).width / 2),
+              child: rendered,
+            ),
           ],
           if (trailing == null && toggle == null && chevron && !danger) ...[
             const SizedBox(width: S.x2),
