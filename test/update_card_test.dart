@@ -10,6 +10,9 @@ import 'package:openstrap_edge/ui2/update_card.dart';
 
 const _ipa = 'https://example.com/releases/a b/Pip.ipa?x=1&y=2';
 
+/// Stands in `opened` for the data copy, so the order of the two is checked.
+final _copy = Uri.parse('test:copy');
+
 Map<String, Object?> _source({Object? build = '96', String url = _ipa}) => {
       'apps': [
         {
@@ -22,13 +25,18 @@ Map<String, Object?> _source({Object? build = '96', String url = _ipa}) => {
     };
 
 Future<void> _pump(WidgetTester t, UpdateInfo? update, List<Uri> opened,
-        {required bool opens}) =>
+        {required bool opens, bool copies = true, bool? installed}) =>
     t.pumpWidget(MaterialApp(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(
         body: UpdateCard(
           update: update,
+          canOpen: (_) async => installed ?? opens,
+          saveCopy: () async {
+            opened.add(_copy);
+            return copies;
+          },
           open: (u) async {
             opened.add(u);
             return opens;
@@ -75,15 +83,26 @@ void main() {
     expect(find.text('Update'), findsNothing);
   });
 
-  testWidgets('one tap hands the file to SideStore', (t) async {
+  testWidgets('one tap saves a copy, then hands the file to SideStore', (t) async {
     final opened = <Uri>[];
     final u = UpdateInfo.fromSource(_source())!;
     await _pump(t, u, opened, opens: true);
     expect(find.text('Version 0.18.0 is ready'), findsOneWidget);
     await t.tap(find.text('Update'));
     await t.pumpAndSettle();
-    expect(opened, [sideStoreInstallLink(u.downloadUrl!)]);
+    expect(opened, [_copy, sideStoreInstallLink(u.downloadUrl!)]);
     expect(find.text('Set up updates once'), findsNothing);
+  });
+
+  testWidgets('no copy, no update; the next tap can still do it', (t) async {
+    final opened = <Uri>[];
+    await _pump(t, UpdateInfo.fromSource(_source()), opened,
+        opens: true, copies: false);
+    await t.tap(find.text('Update'));
+    await t.pumpAndSettle();
+    expect(opened, [_copy]);
+    expect(find.textContaining('Not updated'), findsOneWidget);
+    expect(find.text('Update'), findsOneWidget);
   });
 
   testWidgets('without SideStore it explains the one-time setup', (t) async {

@@ -5229,9 +5229,11 @@
   "trainerLocalNote": "Sua conversa fica no seu próprio computador, a menos que o Ollama ou o LM Studio use um modelo na nuvem.",
   "trainerNotesHelp": "Enviado com cada pergunta. Conte ao treinador seu objetivo, seus equipamentos ou uma lesão antiga. Salvo enquanto você digita.",
   "updateReadyTitle": "A versão {version} está pronta",
-  "updateReadyBody": "Ela é instalada por cima desta, e seus dados continuam aqui.",
+  "updateReadyBody": "Seus dados continuam aqui. Antes, uma cópia é salva em Arquivos.",
   "updateReadyAction": "Atualizar",
   "updateSetupTitle": "Configure as atualizações uma vez",
   "updateSetupBody": "O iPhone precisa de um app auxiliar gratuito, o SideStore, para instalar atualizações. Você o configura uma única vez com um computador. Não apague este app, para manter seus dados.",
-  "updateSetupAction": "Ver como fazer"
+  "updateSetupAction": "Ver como fazer",
+  "updateSavingCopy": "Salvando primeiro uma cópia dos seus dados…",
+  "updateCopyFailed": "Não atualizado: não foi possível salvar uma cópia dos seus dados. Libere espaço e tente de novo."
 }

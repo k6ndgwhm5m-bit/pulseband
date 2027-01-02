@@ -3,6 +3,8 @@
 // An iPhone app cannot install an update by itself, so without SideStore the
 // card explains the one-time setup instead.
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -24,15 +26,75 @@ Future<bool> _open(Uri uri) async {
   }
 }
 
-class UpdateCard extends StatelessWidget {
-  /// [update] and [open] are for tests; the app reads AppState and opens links.
-  const UpdateCard({super.key, this.update, this.open = _open});
+Future<bool> _canOpen(Uri uri) async {
+  try {
+    return await canLaunchUrl(uri);
+  } catch (_) {
+    return false;
+  }
+}
+
+class UpdateCard extends StatefulWidget {
+  /// All of these are for tests; the app reads AppState and opens links.
+  const UpdateCard(
+      {super.key,
+      this.update,
+      this.open = _open,
+      this.canOpen = _canOpen,
+      this.saveCopy});
   final UpdateInfo? update;
-  final Future<bool> Function(Uri) open;
+  final Future<bool> Function(Uri) open, canOpen;
+
+  /// Saves a full copy of the data; true only when a file was written.
+  final Future<bool> Function()? saveCopy;
+
+  @override
+  State<UpdateCard> createState() => _UpdateCardState();
+}
+
+class _UpdateCardState extends State<UpdateCard> {
+  bool _busy = false, _copyFailed = false;
+
+  Future<bool> _saveCopy() async {
+    try {
+      final save = widget.saveCopy;
+      if (save != null) return await save();
+      return (await context.read<AppState>().runBackupNow()).succeeded;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// The copy comes first, and no copy means no update: the install replaces
+  /// the app, and the data must be recoverable whatever happens to it.
+  Future<void> _update(String url) async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _copyFailed = false;
+    });
+    try {
+      final link = sideStoreInstallLink(url);
+      if (!await widget.canOpen(link)) {
+        if (mounted) unawaited(_showSetup(context, widget.open));
+        return;
+      }
+      if (!await _saveCopy()) {
+        _copyFailed = true;
+        return;
+      }
+      if (!await widget.open(link) && mounted) {
+        unawaited(_showSetup(context, widget.open));
+      }
+    } finally {
+      _busy = false;
+      if (mounted) setState(() {});
+    }
+  }
 
   @override
   Widget build(BuildContext c) {
-    var u = update;
+    var u = widget.update;
     try {
       u ??= c.select<AppState, UpdateInfo?>((a) => a.installableUpdate);
     } catch (_) {
@@ -45,14 +107,17 @@ class UpdateCard extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: S.x3),
       child: StatusCard(
         l?.updateReadyTitle(u.version) ?? 'Version ${u.version} is ready',
-        l?.updateReadyBody ??
-            'It installs over this one, so your data stays.',
-        fix: l?.updateReadyAction ?? 'Update',
+        _busy
+            ? (l?.updateSavingCopy ?? 'Saving a copy of your data first…')
+            : _copyFailed
+                ? (l?.updateCopyFailed ??
+                    'Not updated: a copy of your data could not be saved. '
+                        'Free up some space and try again.')
+                : (l?.updateReadyBody ??
+                    'Your data stays. A copy is saved in Files first.'),
+        fix: _busy ? '' : (l?.updateReadyAction ?? 'Update'),
         icon: LucideIcons.download,
-        onFix: () async {
-          final ok = await open(sideStoreInstallLink(url));
-          if (!ok && c.mounted) await _showSetup(c, open);
-        },
+        onFix: _busy ? null : () => _update(url),
       ),
     );
   }

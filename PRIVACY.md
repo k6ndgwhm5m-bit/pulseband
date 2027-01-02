@@ -56,6 +56,8 @@ App. It runs when the App starts and when you bring it back to the foreground.
 On iPhone the file is this project's public update list on GitHub
 (raw.githubusercontent.com). If you tap Update, the App passes the download
 link to SideStore, a separate app, which downloads and installs the new version.
+Before that it saves a backup of your data in the App's folder on the phone,
+visible in Files. The copy is not encrypted and is not sent anywhere.
 
 You can turn it off in Settings › Privacy › "Check for updates", and then the
 App makes no network request of its own accord at all, apart from the live

@@ -51,7 +51,8 @@ a free separate app. It is set up once, with a computer.
 1. Back up first in Pip, and keep the file outside the app. **Do not delete Pip.**
 2. Install SideStore as [its own guide](https://docs.sidestore.io/docs/installation/install)
    describes. Use the same Apple ID that Pip was installed with.
-3. In Pip, tap **Update**. SideStore opens and installs the new version over
+3. In Pip, tap **Update**. Pip first saves a copy of your data in its folder in
+   Files, and stops if it cannot. Then SideStore opens and installs the new version over
    this one. Its VPN must be on, and the phone must be on Wi-Fi.
 
 If you end up with two Pips, keep the old one until the new one has your data.

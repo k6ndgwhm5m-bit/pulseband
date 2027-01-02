@@ -5243,9 +5243,11 @@
   "trainerLocalNote": "Ta discussion reste sur ta propre machine, sauf si Ollama ou LM Studio y utilise un modèle dans le cloud.",
   "trainerNotesHelp": "Envoyé avec chaque question. Indique à ton coach ton objectif, ton matériel ou une ancienne blessure. Enregistré pendant la saisie.",
   "updateReadyTitle": "La version {version} est prête",
-  "updateReadyBody": "Elle s’installe par-dessus celle-ci, vos données restent.",
+  "updateReadyBody": "Vos données restent. Une copie est d’abord enregistrée dans Fichiers.",
   "updateReadyAction": "Mettre à jour",
   "updateSetupTitle": "Configurer les mises à jour une fois",
   "updateSetupBody": "L’iPhone a besoin d’une app gratuite, SideStore, pour installer les mises à jour. Vous la configurez une seule fois avec un ordinateur. Gardez cette app installée pour conserver vos données.",
-  "updateSetupAction": "Voir comment faire"
+  "updateSetupAction": "Voir comment faire",
+  "updateSavingCopy": "Enregistrement d’une copie de vos données…",
+  "updateCopyFailed": "Mise à jour non effectuée : impossible d’enregistrer une copie de vos données. Libérez de l’espace et réessayez."
 }

@@ -289,6 +289,7 @@
 	</array>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
+		<string>sidestore</string>
 		<string>x-apple-health</string>
 		<string>app-settings</string>
 	</array>

@@ -5243,9 +5243,11 @@
   "trainerLocalNote": "Dein Chat bleibt auf deinem eigenen Rechner, außer Ollama oder LM Studio nutzt dort ein Cloud-Modell.",
   "trainerNotesHelp": "Wird mit jeder Frage gesendet. Nenne deinem Trainer dein Ziel, deine Geräte oder eine alte Verletzung. Wird beim Tippen gespeichert.",
   "updateReadyTitle": "Version {version} ist bereit",
-  "updateReadyBody": "Sie wird über diese installiert, deine Daten bleiben erhalten.",
+  "updateReadyBody": "Deine Daten bleiben erhalten. Vorher wird eine Kopie in „Dateien“ gespeichert.",
   "updateReadyAction": "Aktualisieren",
   "updateSetupTitle": "Updates einmal einrichten",
   "updateSetupBody": "Das iPhone braucht zum Installieren von Updates die kostenlose Hilfs-App SideStore. Du richtest sie einmal mit einem Computer ein. Lass diese App installiert, damit deine Daten bleiben.",
-  "updateSetupAction": "So geht es"
+  "updateSetupAction": "So geht es",
+  "updateSavingCopy": "Zuerst wird eine Kopie deiner Daten gespeichert…",
+  "updateCopyFailed": "Nicht aktualisiert: Es konnte keine Kopie deiner Daten gespeichert werden. Schaffe etwas Speicherplatz und versuche es erneut."
 }

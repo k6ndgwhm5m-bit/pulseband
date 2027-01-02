@@ -21214,7 +21214,7 @@
       }
     }
   },
-  "updateReadyBody": "It installs over this one, so your data stays.",
+  "updateReadyBody": "Your data stays. A copy is saved in Files first.",
   "@updateReadyBody": {
     "description": "Home card body under updateReadyTitle"
   },
@@ -21233,5 +21233,13 @@
   "updateSetupAction": "Show me how",
   "@updateSetupAction": {
     "description": "Sheet button that opens the setup guide"
+  },
+  "updateSavingCopy": "Saving a copy of your data first…",
+  "@updateSavingCopy": {
+    "description": "Home card body while the data copy is written, before an update"
+  },
+  "updateCopyFailed": "Not updated: a copy of your data could not be saved. Free up some space and try again.",
+  "@updateCopyFailed": {
+    "description": "Home card body when the data copy failed, so the update was not started"
   }
 }
