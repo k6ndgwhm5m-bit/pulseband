@@ -9,6 +9,15 @@
       "iconURL": "https://raw.githubusercontent.com/k6ndgwhm5m-bit/pulseband/main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
       "versions": [
         {
+          "version": "0.19.1",
+          "buildVersion": "98",
+          "date": "2027-01-02",
+          "localizedDescription": "The \"Sync your device\" card no longer appears over your day on Home.",
+          "downloadURL": "https://github.com/k6ndgwhm5m-bit/pulseband/releases/download/pab-0.19.1/Pab.ipa",
+          "size": 29200137,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.19.0",
           "buildVersion": "97",
           "date": "2027-01-02",
