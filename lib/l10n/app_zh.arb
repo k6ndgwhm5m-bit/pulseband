@@ -5241,5 +5241,11 @@
   "trainerBuddyHelp": "名字和性格会改变教练的说话方式，并随每个问题发送给你选择的模型。",
   "trainerCloudNote": "你的聊天和备注会发送到此地址。",
   "trainerLocalNote": "你的聊天留在你自己的电脑上，除非 Ollama 或 LM Studio 在那里运行云端模型。",
-  "trainerNotesHelp": "随每个问题一起发送。告诉教练你的目标、器械或旧伤。输入时自动保存。"
+  "trainerNotesHelp": "随每个问题一起发送。告诉教练你的目标、器械或旧伤。输入时自动保存。",
+  "updateReadyTitle": "版本 {version} 已可用",
+  "updateReadyBody": "它会覆盖安装在当前版本上，你的数据会保留。",
+  "updateReadyAction": "更新",
+  "updateSetupTitle": "设置一次更新",
+  "updateSetupBody": "iPhone 需要一款免费的辅助应用 SideStore 来安装更新。只需用电脑设置一次。请不要删除本应用，这样数据才会保留。",
+  "updateSetupAction": "查看方法"
 }

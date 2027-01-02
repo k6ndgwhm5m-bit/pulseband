@@ -2,8 +2,9 @@
 // there's no app store in the loop, so the app asks the companion's update
 // pointer whether a newer build is out. Installing it is up to the user.
 //
-// iOS can't sideload-install, so [supported] is false there regardless of the
-// flag below.
+// An iPhone app can't install anything itself. A build that knows its update
+// source ([kUpdateSourceUrl]) reads the newest version from there and hands the
+// file to SideStore, which installs it over the running app.
 //
 // Store builds (Play Store, and any future App Store build) must NOT offer
 // self-update at all — see [kSideloadOtaEnabled].
@@ -30,10 +31,24 @@ import '../models/app_status.dart';
 const bool kSideloadOtaEnabled =
     bool.fromEnvironment('ENABLE_SIDELOAD_OTA', defaultValue: false);
 
+/// The public update source an iPhone build reads (updates/source.json).
+/// Empty by default, so a build that did not opt in contacts nothing.
+const String kUpdateSourceUrl = String.fromEnvironment('UPDATE_SOURCE_URL');
+
+/// The link that asks SideStore to download and install [ipaUrl].
+Uri sideStoreInstallLink(String ipaUrl) => Uri(
+    scheme: 'sidestore', host: 'install', queryParameters: {'url': ipaUrl});
+
 class UpdateService {
-  /// Only Android can install an APK, and only on a sideload build that opted
-  /// into [kSideloadOtaEnabled].
-  static bool get supported => Platform.isAndroid && kSideloadOtaEnabled;
+  static bool get _fromSource => Platform.isIOS && kUpdateSourceUrl.isNotEmpty;
+
+  /// Android on a sideload build that opted into [kSideloadOtaEnabled], or an
+  /// iPhone build that has an update source.
+  static bool get supported =>
+      (Platform.isAndroid && kSideloadOtaEnabled) || _fromSource;
+
+  /// Whether this build can contact an update server at all.
+  static bool get canCheck => kSideloadOtaEnabled || _fromSource;
 
   /// Fetch the OTA update pointer from the companion
   /// backend's public, UNAUTHENTICATED `GET /app/status` — the single URL the app
@@ -50,6 +65,7 @@ class UpdateService {
     // health data, but it still hands the operator an IP, a rough location
     // and a timestamp for every single app open, which is neither disclosed
     // nor refusable. The per-user off switch is [AppState.updateChecksEnabled].
+    if (_fromSource) return _fetchSource();
     if (!kSideloadOtaEnabled) return null;
     final base = CompanionClient.effectiveBase;
     if (base.isEmpty) return null;
@@ -61,6 +77,19 @@ class UpdateService {
       final decoded = jsonDecode(resp.body);
       if (decoded is! Map) return null;
       return AppStatus.fromJson(decoded.cast<String, dynamic>());
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static Future<AppStatus?> _fetchSource() async {
+    try {
+      final resp = await http
+          .get(Uri.parse(kUpdateSourceUrl))
+          .timeout(const Duration(seconds: 12));
+      if (resp.statusCode != 200) return null;
+      final update = UpdateInfo.fromSource(jsonDecode(resp.body));
+      return update == null ? null : AppStatus(update: update);
     } catch (_) {
       return null;
     }

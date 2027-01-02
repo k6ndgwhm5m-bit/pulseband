@@ -21204,5 +21204,34 @@
   "trainerBuddyHelp": "The name and personality change how your trainer talks. They are sent with each question to the model you chose.",
   "trainerCloudNote": "Your chat and your note are sent to this endpoint.",
   "trainerLocalNote": "Your chat stays on your own machine, unless Ollama or LM Studio is running a cloud model there.",
-  "trainerNotesHelp": "Sent with every question. Tell your trainer your goal, your equipment or an old injury. Saved as you type."
+  "trainerNotesHelp": "Sent with every question. Tell your trainer your goal, your equipment or an old injury. Saved as you type.",
+  "updateReadyTitle": "Version {version} is ready",
+  "@updateReadyTitle": {
+    "description": "Home card title: a newer version can be installed",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateReadyBody": "It installs over this one, so your data stays.",
+  "@updateReadyBody": {
+    "description": "Home card body under updateReadyTitle"
+  },
+  "updateReadyAction": "Update",
+  "@updateReadyAction": {
+    "description": "Home card button that installs the newer version"
+  },
+  "updateSetupTitle": "Set up updates once",
+  "@updateSetupTitle": {
+    "description": "Sheet title: one-time setup for updates"
+  },
+  "updateSetupBody": "iPhone needs a free helper app, SideStore, to install updates. You set it up once with a computer. Keep this app installed, so your data stays.",
+  "@updateSetupBody": {
+    "description": "Sheet body: why SideStore is needed. Keep the name SideStore"
+  },
+  "updateSetupAction": "Show me how",
+  "@updateSetupAction": {
+    "description": "Sheet button that opens the setup guide"
+  }
 }

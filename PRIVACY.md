@@ -53,6 +53,9 @@ check is a plain request for a small file: it carries no health data, no
 account and no identifier, but like any network request it discloses your IP
 address (and therefore your approximate location) and the time you opened the
 App. It runs when the App starts and when you bring it back to the foreground.
+On iPhone the file is this project's public update list on GitHub
+(raw.githubusercontent.com). If you tap Update, the App passes the download
+link to SideStore, a separate app, which downloads and installs the new version.
 
 You can turn it off in Settings › Privacy › "Check for updates", and then the
 App makes no network request of its own accord at all, apart from the live

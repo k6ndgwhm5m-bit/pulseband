@@ -2469,15 +2469,19 @@ class AppState extends ChangeNotifier {
 
   /// A newer build is published (we're behind latest_build).
   ///
-  /// Gated on [UpdateService.supported] (Android + [kSideloadOtaEnabled]):
-  /// store builds (Play Store / App Store) and any non-Android build must
-  /// never surface a self-update prompt at all, not just fall back to a
-  /// browser link — see update_service.dart.
+  /// Gated on [UpdateService.supported]: a store build (Play Store / App
+  /// Store) must never surface a self-update prompt at all, not just fall back
+  /// to a browser link — see update_service.dart.
   bool get updateAvailable =>
       UpdateService.supported &&
       _update != null &&
       _currentBuild > 0 &&
       _update!.latestBuild > _currentBuild;
+
+  /// The newer version to offer with one tap, or null when there is none or
+  /// the pointer names no file to install.
+  UpdateInfo? get installableUpdate =>
+      updateAvailable && _update!.downloadUrl != null ? _update : null;
 
   /// We're below the mandatory floor — the prompt can't be dismissed.
   bool get updateMandatory =>
@@ -2524,7 +2528,7 @@ class AppState extends ChangeNotifier {
 
   /// Whether the update-check row should appear at all: a build with the
   /// feature compiled out has nothing to switch.
-  bool get updateChecksAvailable => kSideloadOtaEnabled;
+  bool get updateChecksAvailable => UpdateService.canCheck;
 
   Future<void> setUpdateChecksEnabled(bool on) async {
     Prefs.setBool(_kUpdateChecks, on);

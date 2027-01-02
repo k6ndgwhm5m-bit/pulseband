@@ -5227,5 +5227,11 @@
   "trainerBuddyHelp": "O nome e a personalidade mudam o jeito de falar do seu treinador. São enviados com cada pergunta ao modelo que você escolheu.",
   "trainerCloudNote": "Sua conversa e sua nota são enviadas para este endereço.",
   "trainerLocalNote": "Sua conversa fica no seu próprio computador, a menos que o Ollama ou o LM Studio use um modelo na nuvem.",
-  "trainerNotesHelp": "Enviado com cada pergunta. Conte ao treinador seu objetivo, seus equipamentos ou uma lesão antiga. Salvo enquanto você digita."
+  "trainerNotesHelp": "Enviado com cada pergunta. Conte ao treinador seu objetivo, seus equipamentos ou uma lesão antiga. Salvo enquanto você digita.",
+  "updateReadyTitle": "A versão {version} está pronta",
+  "updateReadyBody": "Ela é instalada por cima desta, e seus dados continuam aqui.",
+  "updateReadyAction": "Atualizar",
+  "updateSetupTitle": "Configure as atualizações uma vez",
+  "updateSetupBody": "O iPhone precisa de um app auxiliar gratuito, o SideStore, para instalar atualizações. Você o configura uma única vez com um computador. Não apague este app, para manter seus dados.",
+  "updateSetupAction": "Ver como fazer"
 }

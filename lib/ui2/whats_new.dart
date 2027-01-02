@@ -22,6 +22,10 @@ import 'ui2.dart';
 ///
 /// MAINTAINERS: add the current release here when it ships. No entry = no sheet.
 const Map<String, List<String>> kWhatsNew = {
+  '0.18.0': [
+    'Home now tells you when a new version is ready. Tap Update to install it, and your data stays.',
+    'It needs a one-time setup of SideStore with a computer. The card shows you how.',
+  ],
   '0.17.5': [
     'Pairing has a new look: a picture of your band, rings while it searches, and a card when it is paired.',
     'Name your buddy and that name replaces Coach across the app.',

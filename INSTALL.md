@@ -41,18 +41,25 @@ If the app can't see Apple Health after installing, the sideloading tool did not
 
 Based on [OpenStrap Edge](https://github.com/OpenStrap/edge) (AGPL-3.0). Unofficial, not made or endorsed by OpenStrap or WHOOP, and not a medical device.
 
-## Updates on the phone, without a computer
+## Updates with one tap
 
-[SideStore](https://docs.sidestore.io/docs/installation/prerequisites) can show
-each new version on the iPhone and install it with a tap. It needs a computer
-once, to put SideStore itself on the phone.
+When a new version is published, Pip shows a card on Home. Tap **Update** and
+SideStore installs it over the old one. An iPhone app is not allowed to install
+its own updates, so this needs [SideStore](https://docs.sidestore.io/docs/installation/prerequisites),
+a free separate app. It is set up once, with a computer.
 
-1. Back up first: SideStore may install Pip as a second app, with its own
-   empty data. Keep the old one until the new one has your data.
-2. Set up SideStore as its own guide describes, with its VPN switched on.
-3. In SideStore, open Sources, tap +, and add
-   `https://raw.githubusercontent.com/k6ndgwhm5m-bit/pulseband/main/updates/source.json`
-4. Install Pip from there. New versions then appear under My Apps.
+1. Back up first in Pip, and keep the file outside the app. **Do not delete Pip.**
+2. Install SideStore as [its own guide](https://docs.sidestore.io/docs/installation/install)
+   describes. Use the same Apple ID that Pip was installed with.
+3. In Pip, tap **Update**. SideStore opens and installs the new version over
+   this one. Its VPN must be on, and the phone must be on Wi-Fi.
+
+If you end up with two Pips, keep the old one until the new one has your data.
+SideStore can also renew the 7-day limit on the phone. A free Apple ID allows
+three sideloaded apps at a time, and SideStore is one of them.
+
+To see every version, open Sources in SideStore, tap +, and add
+`https://raw.githubusercontent.com/k6ndgwhm5m-bit/pulseband/main/updates/source.json`
 
 For each release: upload the `.ipa` to a GitHub release whose tag does not start
 with `v`, then run `tool/make_update_source.py` and push `updates/source.json`.

@@ -48,6 +48,7 @@ jobs:
         run: |
           echo "COMPANION_URL=" > .env
           echo "ENABLE_HEALTH_DATA_CONTRIBUTION=false" >> .env
+          echo "UPDATE_SOURCE_URL=https://raw.githubusercontent.com/k6ndgwhm5m-bit/pulseband/main/updates/source.json" >> .env
 
       - name: Install flutterfire (an Xcode build phase calls it)
         run: dart pub global activate flutterfire_cli 1.4.0
