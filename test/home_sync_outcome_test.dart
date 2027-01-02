@@ -66,6 +66,24 @@ void main() {
     await t.pumpWidget(const SizedBox());
   });
 
+  // # catches: hiding an unreachable band along with a sync that fell short.
+  testWidgets('with a day on screen an unreachable band still says why',
+      (t) async {
+    final app = _OutOfRange()
+      ..paired = PairedDevice('AA:BB:CC:DD:EE:FF', 'SER1');
+    await mountLoadingTab(t, LoadingTabsRepo(), const HomeScreen(hour: 9),
+        providedApp: app);
+    final pull =
+        t.widget<RefreshIndicator>(find.byType(RefreshIndicator)).onRefresh();
+    await loadingFrames(t);
+    await pull;
+    await loadingFrames(t);
+
+    expect(find.text('Not connected'), findsOneWidget);
+    expect(find.text('Try again'), findsNothing);
+    await t.pumpWidget(const SizedBox());
+  });
+
   testWidgets('rings missing for one reason share one row', (t) async {
     const why = 'Nothing from last night has reached the app yet.';
     await t.pumpWidget(MaterialApp(

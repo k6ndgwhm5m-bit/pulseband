@@ -3362,8 +3362,10 @@ class _HomeScreenState extends State<HomeScreen>
 
   /// Offer retry even while the scheduler is still holding that work.
   ///
-  /// [inRing]: the header's ring ([ProfileButton]) already shows work in
-  /// flight, so only what needs the reader gets a card.
+  /// [inRing]: the day is already on screen. The header's ring
+  /// ([ProfileButton]) shows work in flight and its "Synced through" line says
+  /// how far the data goes, so a sync that fell short gets no card. Only a band
+  /// that cannot be reached does, because that needs the reader.
   Widget? _phaseStatusCard(BuildContext c, AppLocalizations? l,
       {bool inRing = false}) {
     final syncing = syncingNowOf(c);
@@ -3439,6 +3441,7 @@ class _HomeScreenState extends State<HomeScreen>
         onFix: _syncOf(c),
       );
     }
+    if (inRing) return null;
     // After the band's own reason, which says more.
     if (failed) {
       // Still looking for the band when the sync gave up: say it was never
@@ -3721,9 +3724,9 @@ class _HomeScreenState extends State<HomeScreen>
               'Nothing was deleted.',
           icon: LucideIcons.databaseZap,
         ),
-      // A sync that did not work out, on an ordinary morning. One in flight is
-      // the ring around the avatar; only a bare day, with nothing else to
-      // show, spells it out in a card.
+      // A band that cannot be reached, on an ordinary morning. A sync in
+      // flight is the ring around the avatar, and one that fell short says
+      // nothing; only a bare day, with nothing else to show, spells them out.
       if (!bare && isToday)
         if (_phaseStatusCard(c, l, inRing: true) case final phase?) ...[
           phase,

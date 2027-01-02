@@ -173,17 +173,19 @@ void main() {
     await pull;
     await loadingFrames(t);
     expect(_ring, findsNothing);
-    const failure = 'The sync could not be completed. Please try syncing again.';
-    expect(find.text(failure), findsOneWidget);
+    // The day is on screen, so a sync that fell short puts no card over it.
+    expect(find.text('Sync your device'), findsNothing);
+    expect(find.text('Try again'), findsNothing);
     app.held = false;
     app.syncing = Completer<void>();
-    await t.tap(find.text('Try again'));
+    final again =
+        t.widget<RefreshIndicator>(find.byType(RefreshIndicator)).onRefresh();
     await loadingFrames(t);
     expect(_ring, findsOneWidget);
     app.syncing.complete();
+    await again;
     await loadingFrames(t);
     expect(_ring, findsNothing);
-    expect(find.text(failure), findsNothing);
     await t.pumpWidget(const SizedBox());
   });
 
@@ -208,7 +210,9 @@ void main() {
 
   testWidgets('active work takes precedence over a timed-out Sync', (t) async {
     final app = _SyncingApp();
-    await mountLoadingTab(t, LoadingTabsRepo(), const HomeScreen(hour: 9),
+    // An empty day: the only one that still spells out a failed sync.
+    await mountLoadingTab(t, LoadingTabsRepo()..empty = true,
+        const HomeScreen(hour: 9),
         providedApp: app);
     final pull =
         t.widget<RefreshIndicator>(find.byType(RefreshIndicator)).onRefresh();
