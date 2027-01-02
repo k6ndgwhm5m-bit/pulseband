@@ -660,7 +660,7 @@ void main() {
       expect(dates, days.sublist(2, 5));
 
       final path = await exportHeartRateCsv(days.first, days.last,
-          now: DateTime(2028, 1, 2));
+          now: DateTime(2101, 1, 2));
       final bytes = await File(path!).readAsBytes();
       expect(bytes.take(3), [0xEF, 0xBB, 0xBF]);
       final lines = utf8.decode(bytes).trim().split('\n');
